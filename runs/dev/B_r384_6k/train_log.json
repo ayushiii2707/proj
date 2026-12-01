@@ -1,0 +1,119 @@
+{
+ "args": {
+  "condition": "sawyer_only",
+  "seed": 17,
+  "budget": 0,
+  "heldout": "red,right",
+  "steps": 6000,
+  "bs_s": 64,
+  "bs_p": 64,
+  "lr": 0.001,
+  "eval_every": 1000,
+  "out": "runs/dev/B_r384_6k",
+  "overfit": false
+ },
+ "info": {
+  "condition": "sawyer_only",
+  "heldout": [
+   "red",
+   "right"
+  ],
+  "budget": 0,
+  "n_sawyer_eps": 120,
+  "sawyer_layouts": [
+   "S000",
+   "S001",
+   "S002",
+   "S003",
+   "S004",
+   "S005",
+   "S006",
+   "S007",
+   "S008",
+   "S009",
+   "S010",
+   "S011",
+   "S012",
+   "S013",
+   "S014",
+   "S015",
+   "S016",
+   "S017",
+   "S018",
+   "S019",
+   "S020",
+   "S021",
+   "S022",
+   "S023",
+   "S024",
+   "S025",
+   "S026",
+   "S027",
+   "S028",
+   "S029",
+   "S030",
+   "S031",
+   "S032",
+   "S033",
+   "S034",
+   "S035",
+   "S036",
+   "S037",
+   "S038",
+   "S039"
+  ]
+ },
+ "trainable_params": 3815432,
+ "device": "mps",
+ "curve": [
+  {
+   "step": 1000,
+   "train_loss": 0.05364514887332916,
+   "dev_seen_huber": 0.04577195956641778,
+   "test_heldout_huber": NaN,
+   "t": 93.19012498855591
+  },
+  {
+   "step": 2000,
+   "train_loss": 0.026018958538770676,
+   "dev_seen_huber": 0.036143278597174804,
+   "test_heldout_huber": NaN,
+   "t": 180.25358891487122
+  },
+  {
+   "step": 3000,
+   "train_loss": 0.021119799464941025,
+   "dev_seen_huber": 0.028580522389418318,
+   "test_heldout_huber": NaN,
+   "t": 271.1200489997864
+  },
+  {
+   "step": 4000,
+   "train_loss": 0.029570702463388443,
+   "dev_seen_huber": 0.025091288775821674,
+   "test_heldout_huber": NaN,
+   "t": 359.1369688510895
+  },
+  {
+   "step": 5000,
+   "train_loss": 0.01711033098399639,
+   "dev_seen_huber": 0.02289861973432378,
+   "test_heldout_huber": NaN,
+   "t": 451.70426297187805
+  },
+  {
+   "step": 6000,
+   "train_loss": 0.01777564361691475,
+   "dev_seen_huber": 0.022023134757633882,
+   "test_heldout_huber": NaN,
+   "t": 541.4290957450867
+  }
+ ],
+ "best_step": 6000,
+ "best_dev_seen_huber": 0.022023134757633882,
+ "optimizer_steps": 6000,
+ "samples_per_step": 64,
+ "wall_s": 541.7643949985504,
+ "mps_driver_alloc_mb_end": 2198.828125,
+ "heldout_action_huber_at_best": NaN
+}

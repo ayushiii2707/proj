@@ -1,0 +1,80 @@
+{
+ "Panda": {
+  "controller": "OperationalSpaceController",
+  "action_dim": 4,
+  "arm_dof": 7,
+  "gripper": "PandaGripper",
+  "input_range": [
+   -1.0,
+   1.0
+  ],
+  "output_max_m": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "control_freq_hz": 20,
+  "base_xpos": [
+   -0.56,
+   0.0,
+   0.0
+  ],
+  "gripper_qpos_open": [
+   0.039,
+   -0.039
+  ],
+  "gripper_qpos_closed": [
+   0.0012,
+   -0.0012
+  ],
+  "eef_disp_one_step_ax_plus1": [
+   0.0049,
+   -0.0,
+   -0.0004
+  ],
+  "init_eef": [
+   -0.104,
+   -0.0,
+   1.01
+  ]
+ },
+ "Sawyer": {
+  "controller": "OperationalSpaceController",
+  "action_dim": 4,
+  "arm_dof": 7,
+  "gripper": "RethinkGripper",
+  "input_range": [
+   -1.0,
+   1.0
+  ],
+  "output_max_m": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "control_freq_hz": 20,
+  "base_xpos": [
+   -0.56,
+   0.0,
+   0.0
+  ],
+  "gripper_qpos_open": [
+   0.0106,
+   -0.0106
+  ],
+  "gripper_qpos_closed": [
+   -0.0118,
+   0.0118
+  ],
+  "eef_disp_one_step_ax_plus1": [
+   0.0044,
+   -0.0,
+   -0.0004
+  ],
+  "init_eef": [
+   -0.111,
+   0.159,
+   1.019
+  ]
+ }
+}

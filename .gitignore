@@ -1,0 +1,13 @@
+.venv/
+.libero/
+__pycache__/
+*.pyc
+data/episodes/
+data/features*/
+data/_invalid_v1/
+runs/**/*.pt
+logs/
+results/videos/
+results/pilot/
+results/_invalid_v1_rollouts/
+.DS_Store

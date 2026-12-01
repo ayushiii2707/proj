@@ -1,0 +1,1126 @@
+{
+ "dev": [
+  {
+   "layout_id": "D000",
+   "seed": 300000,
+   "red_xy": [
+    0.10862,
+    0.01884
+   ],
+   "blue_xy": [
+    0.07615,
+    -0.08186
+   ],
+   "init_state_hash": {
+    "Panda": "df7fa2c183e8c171",
+    "Sawyer": "0edb9272f878c147"
+   }
+  },
+  {
+   "layout_id": "D001",
+   "seed": 300001,
+   "red_xy": [
+    0.11563,
+    0.01603
+   ],
+   "blue_xy": [
+    0.09082,
+    0.10063
+   ],
+   "init_state_hash": {
+    "Panda": "db666eb94517abb9",
+    "Sawyer": "07966c6c5684934b"
+   }
+  },
+  {
+   "layout_id": "D002",
+   "seed": 300002,
+   "red_xy": [
+    0.00887,
+    -0.08266
+   ],
+   "blue_xy": [
+    0.13674,
+    -0.01289
+   ],
+   "init_state_hash": {
+    "Panda": "aa336c4dcc671e5c",
+    "Sawyer": "d89501fcc6d16c2a"
+   }
+  },
+  {
+   "layout_id": "D003",
+   "seed": 300003,
+   "red_xy": [
+    0.02072,
+    0.0209
+   ],
+   "blue_xy": [
+    0.00629,
+    -0.08353
+   ],
+   "init_state_hash": {
+    "Panda": "a57028fd525de584",
+    "Sawyer": "0d881531f52c51bc"
+   }
+  },
+  {
+   "layout_id": "D004",
+   "seed": 300004,
+   "red_xy": [
+    0.14914,
+    -0.02331
+   ],
+   "blue_xy": [
+    0.02456,
+    -0.07124
+   ],
+   "init_state_hash": {
+    "Panda": "3734441605afff02",
+    "Sawyer": "96404e82f2d181d0"
+   }
+  },
+  {
+   "layout_id": "D005",
+   "seed": 300005,
+   "red_xy": [
+    0.0444,
+    0.0689
+   ],
+   "blue_xy": [
+    0.0524,
+    -0.10578
+   ],
+   "init_state_hash": {
+    "Panda": "9b80d34d4307c8c6",
+    "Sawyer": "4020e2dcb0fbd1fd"
+   }
+  },
+  {
+   "layout_id": "D006",
+   "seed": 300006,
+   "red_xy": [
+    0.08806,
+    0.11731
+   ],
+   "blue_xy": [
+    0.1395,
+    0.03734
+   ],
+   "init_state_hash": {
+    "Panda": "7f7b0ddd9d5084db",
+    "Sawyer": "714a765cf6cd8242"
+   }
+  },
+  {
+   "layout_id": "D007",
+   "seed": 300007,
+   "red_xy": [
+    0.07645,
+    0.04639
+   ],
+   "blue_xy": [
+    0.01005,
+    -0.03637
+   ],
+   "init_state_hash": {
+    "Panda": "7b7d7c9c466d9ee5",
+    "Sawyer": "668fcc1f4ead402c"
+   }
+  },
+  {
+   "layout_id": "D008",
+   "seed": 300008,
+   "red_xy": [
+    0.15535,
+    0.01076
+   ],
+   "blue_xy": [
+    0.091,
+    -0.08727
+   ],
+   "init_state_hash": {
+    "Panda": "7bf8cca5f5ef11cf",
+    "Sawyer": "2271014eff300829"
+   }
+  },
+  {
+   "layout_id": "D009",
+   "seed": 300009,
+   "red_xy": [
+    0.1638,
+    -0.05088
+   ],
+   "blue_xy": [
+    0.06177,
+    0.04127
+   ],
+   "init_state_hash": {
+    "Panda": "04a7b6a59cc5bd7f",
+    "Sawyer": "d33579f9d02570af"
+   }
+  },
+  {
+   "layout_id": "D010",
+   "seed": 300010,
+   "red_xy": [
+    0.12804,
+    -0.01951
+   ],
+   "blue_xy": [
+    0.16314,
+    -0.09274
+   ],
+   "init_state_hash": {
+    "Panda": "eb36af80f03d0a88",
+    "Sawyer": "89beb5a774835843"
+   }
+  },
+  {
+   "layout_id": "D011",
+   "seed": 300011,
+   "red_xy": [
+    0.00445,
+    -0.0836
+   ],
+   "blue_xy": [
+    0.11921,
+    -0.02407
+   ],
+   "init_state_hash": {
+    "Panda": "2b3849aa9b0f866a",
+    "Sawyer": "81e939686dd80d58"
+   }
+  },
+  {
+   "layout_id": "D012",
+   "seed": 300012,
+   "red_xy": [
+    0.12276,
+    0.0222
+   ],
+   "blue_xy": [
+    0.16164,
+    0.09744
+   ],
+   "init_state_hash": {
+    "Panda": "3ee9e02fe814c717",
+    "Sawyer": "2b9d9941e74e6a7a"
+   }
+  },
+  {
+   "layout_id": "D013",
+   "seed": 300013,
+   "red_xy": [
+    0.01787,
+    0.11722
+   ],
+   "blue_xy": [
+    0.13599,
+    0.07598
+   ],
+   "init_state_hash": {
+    "Panda": "46da6c940f5ac555",
+    "Sawyer": "9fe0791a69d4d011"
+   }
+  },
+  {
+   "layout_id": "D014",
+   "seed": 300014,
+   "red_xy": [
+    0.04457,
+    -0.11132
+   ],
+   "blue_xy": [
+    0.01258,
+    0.0839
+   ],
+   "init_state_hash": {
+    "Panda": "a23b1bf4ebfb3463",
+    "Sawyer": "1e10daee67dbc7a6"
+   }
+  },
+  {
+   "layout_id": "D015",
+   "seed": 300015,
+   "red_xy": [
+    0.01919,
+    -0.04599
+   ],
+   "blue_xy": [
+    0.07384,
+    0.08507
+   ],
+   "init_state_hash": {
+    "Panda": "9875cef26584925a",
+    "Sawyer": "62e2062e288182f3"
+   }
+  },
+  {
+   "layout_id": "D016",
+   "seed": 300016,
+   "red_xy": [
+    0.13721,
+    -0.00545
+   ],
+   "blue_xy": [
+    0.01919,
+    0.08881
+   ],
+   "init_state_hash": {
+    "Panda": "efd634873acf5f3b",
+    "Sawyer": "657b892e528599cf"
+   }
+  },
+  {
+   "layout_id": "D017",
+   "seed": 300017,
+   "red_xy": [
+    0.13036,
+    -0.05751
+   ],
+   "blue_xy": [
+    0.09009,
+    0.07545
+   ],
+   "init_state_hash": {
+    "Panda": "5ee3e41147d09d1e",
+    "Sawyer": "2ce7d87741067899"
+   }
+  },
+  {
+   "layout_id": "D018",
+   "seed": 300018,
+   "red_xy": [
+    0.1545,
+    0.05391
+   ],
+   "blue_xy": [
+    0.08554,
+    -0.02951
+   ],
+   "init_state_hash": {
+    "Panda": "d566b428af038a1e",
+    "Sawyer": "1ccdb05a13a086ce"
+   }
+  },
+  {
+   "layout_id": "D019",
+   "seed": 300019,
+   "red_xy": [
+    0.00323,
+    0.05336
+   ],
+   "blue_xy": [
+    0.1112,
+    -0.10632
+   ],
+   "init_state_hash": {
+    "Panda": "84e96857d1f5912f",
+    "Sawyer": "2cbe938ac402fd94"
+   }
+  }
+ ],
+ "test": [
+  {
+   "layout_id": "T000",
+   "seed": 400000,
+   "red_xy": [
+    0.05495,
+    0.08041
+   ],
+   "blue_xy": [
+    0.15135,
+    -0.11242
+   ],
+   "init_state_hash": {
+    "Panda": "4e660927de6bda6f",
+    "Sawyer": "15553c2b0b5183d2"
+   }
+  },
+  {
+   "layout_id": "T001",
+   "seed": 400001,
+   "red_xy": [
+    0.07298,
+    0.07987
+   ],
+   "blue_xy": [
+    0.06035,
+    -0.01833
+   ],
+   "init_state_hash": {
+    "Panda": "70608b3d36ae59cb",
+    "Sawyer": "dd4d8c300c9ea883"
+   }
+  },
+  {
+   "layout_id": "T002",
+   "seed": 400002,
+   "red_xy": [
+    0.1023,
+    -0.10853
+   ],
+   "blue_xy": [
+    0.16369,
+    0.00153
+   ],
+   "init_state_hash": {
+    "Panda": "bc532616e4946171",
+    "Sawyer": "d22cb621cb9eeb79"
+   }
+  },
+  {
+   "layout_id": "T003",
+   "seed": 400003,
+   "red_xy": [
+    0.16334,
+    0.08386
+   ],
+   "blue_xy": [
+    0.06013,
+    -0.10347
+   ],
+   "init_state_hash": {
+    "Panda": "796ad8785d53ad66",
+    "Sawyer": "3231dbb5bcfa153a"
+   }
+  },
+  {
+   "layout_id": "T004",
+   "seed": 400004,
+   "red_xy": [
+    0.16283,
+    0.09211
+   ],
+   "blue_xy": [
+    0.13485,
+    -0.08044
+   ],
+   "init_state_hash": {
+    "Panda": "e4e003e65492078a",
+    "Sawyer": "299125562d780613"
+   }
+  },
+  {
+   "layout_id": "T005",
+   "seed": 400005,
+   "red_xy": [
+    0.00151,
+    -0.03258
+   ],
+   "blue_xy": [
+    0.13014,
+    -0.08773
+   ],
+   "init_state_hash": {
+    "Panda": "bad456edd5751f65",
+    "Sawyer": "630b54c0a678d45d"
+   }
+  },
+  {
+   "layout_id": "T006",
+   "seed": 400006,
+   "red_xy": [
+    0.05332,
+    -0.06884
+   ],
+   "blue_xy": [
+    0.14112,
+    0.0665
+   ],
+   "init_state_hash": {
+    "Panda": "1a41f0ff6c9ba9f6",
+    "Sawyer": "c5234b3b7f91429a"
+   }
+  },
+  {
+   "layout_id": "T007",
+   "seed": 400007,
+   "red_xy": [
+    0.16305,
+    -0.00778
+   ],
+   "blue_xy": [
+    0.02772,
+    -0.0737
+   ],
+   "init_state_hash": {
+    "Panda": "9ba773d1ff81ebf2",
+    "Sawyer": "0dd8303be038b1fd"
+   }
+  },
+  {
+   "layout_id": "T008",
+   "seed": 400008,
+   "red_xy": [
+    0.00575,
+    0.01315
+   ],
+   "blue_xy": [
+    0.03093,
+    -0.0919
+   ],
+   "init_state_hash": {
+    "Panda": "2fc7b94b429310c2",
+    "Sawyer": "3bc5a9979b0e7bf8"
+   }
+  },
+  {
+   "layout_id": "T009",
+   "seed": 400009,
+   "red_xy": [
+    0.07199,
+    -0.0662
+   ],
+   "blue_xy": [
+    0.10397,
+    0.11572
+   ],
+   "init_state_hash": {
+    "Panda": "b78db54a8523e88d",
+    "Sawyer": "fae419959ad3992e"
+   }
+  },
+  {
+   "layout_id": "T010",
+   "seed": 400010,
+   "red_xy": [
+    0.11937,
+    -0.0221
+   ],
+   "blue_xy": [
+    0.13094,
+    0.09987
+   ],
+   "init_state_hash": {
+    "Panda": "ed4fe85af89493ec",
+    "Sawyer": "3304b226800a32b0"
+   }
+  },
+  {
+   "layout_id": "T011",
+   "seed": 400011,
+   "red_xy": [
+    0.13959,
+    -0.0814
+   ],
+   "blue_xy": [
+    0.07512,
+    0.03737
+   ],
+   "init_state_hash": {
+    "Panda": "84ad8333479a1395",
+    "Sawyer": "c9c5d754481124a3"
+   }
+  },
+  {
+   "layout_id": "T012",
+   "seed": 400012,
+   "red_xy": [
+    0.11701,
+    0.04888
+   ],
+   "blue_xy": [
+    0.08195,
+    -0.10342
+   ],
+   "init_state_hash": {
+    "Panda": "79a1eccc2577b1d4",
+    "Sawyer": "489899f41a9a63f9"
+   }
+  },
+  {
+   "layout_id": "T013",
+   "seed": 400013,
+   "red_xy": [
+    0.14653,
+    0.06787
+   ],
+   "blue_xy": [
+    0.12961,
+    -0.06012
+   ],
+   "init_state_hash": {
+    "Panda": "2f178142efa87a84",
+    "Sawyer": "7c902ec6baeef857"
+   }
+  },
+  {
+   "layout_id": "T014",
+   "seed": 400014,
+   "red_xy": [
+    0.04162,
+    0.11508
+   ],
+   "blue_xy": [
+    0.16436,
+    -0.03027
+   ],
+   "init_state_hash": {
+    "Panda": "851effbf91582b57",
+    "Sawyer": "24b7b4e5158689ed"
+   }
+  },
+  {
+   "layout_id": "T015",
+   "seed": 400015,
+   "red_xy": [
+    0.10511,
+    0.07595
+   ],
+   "blue_xy": [
+    0.15098,
+    -0.08279
+   ],
+   "init_state_hash": {
+    "Panda": "46ea9c0e5a1be784",
+    "Sawyer": "fb064208780941a8"
+   }
+  },
+  {
+   "layout_id": "T016",
+   "seed": 400016,
+   "red_xy": [
+    0.02004,
+    -0.00923
+   ],
+   "blue_xy": [
+    0.1101,
+    0.06257
+   ],
+   "init_state_hash": {
+    "Panda": "1087940e85ca2865",
+    "Sawyer": "b8acf042e2bb4b99"
+   }
+  },
+  {
+   "layout_id": "T017",
+   "seed": 400017,
+   "red_xy": [
+    0.07728,
+    0.00182
+   ],
+   "blue_xy": [
+    0.03283,
+    0.06865
+   ],
+   "init_state_hash": {
+    "Panda": "223b10161dbbf6ed",
+    "Sawyer": "0769fe28ca26ceb6"
+   }
+  },
+  {
+   "layout_id": "T018",
+   "seed": 400018,
+   "red_xy": [
+    0.11278,
+    0.09166
+   ],
+   "blue_xy": [
+    0.09802,
+    -0.04832
+   ],
+   "init_state_hash": {
+    "Panda": "5145e94d24755c7f",
+    "Sawyer": "b18b3a416900fc30"
+   }
+  },
+  {
+   "layout_id": "T019",
+   "seed": 400019,
+   "red_xy": [
+    0.12481,
+    0.02254
+   ],
+   "blue_xy": [
+    0.01623,
+    -0.0553
+   ],
+   "init_state_hash": {
+    "Panda": "49457996a8c62a7b",
+    "Sawyer": "17f2e8c9f4f43bcb"
+   }
+  },
+  {
+   "layout_id": "T020",
+   "seed": 400020,
+   "red_xy": [
+    0.02791,
+    -0.06877
+   ],
+   "blue_xy": [
+    0.12446,
+    0.03309
+   ],
+   "init_state_hash": {
+    "Panda": "657c8e11b3d93a7c",
+    "Sawyer": "050deb96b3dad3f0"
+   }
+  },
+  {
+   "layout_id": "T021",
+   "seed": 400021,
+   "red_xy": [
+    0.01219,
+    -0.01518
+   ],
+   "blue_xy": [
+    0.04036,
+    -0.09794
+   ],
+   "init_state_hash": {
+    "Panda": "4726dc40620bcd87",
+    "Sawyer": "3363842085131eb0"
+   }
+  },
+  {
+   "layout_id": "T022",
+   "seed": 400022,
+   "red_xy": [
+    0.09681,
+    0.05337
+   ],
+   "blue_xy": [
+    0.01439,
+    -0.06368
+   ],
+   "init_state_hash": {
+    "Panda": "c3c0f1fd90475c10",
+    "Sawyer": "e2b0fe566c7dfdd0"
+   }
+  },
+  {
+   "layout_id": "T023",
+   "seed": 400023,
+   "red_xy": [
+    0.15113,
+    0.09538
+   ],
+   "blue_xy": [
+    0.05898,
+    -0.04711
+   ],
+   "init_state_hash": {
+    "Panda": "38fe38960b783b71",
+    "Sawyer": "6adc5e96d6ada19f"
+   }
+  },
+  {
+   "layout_id": "T024",
+   "seed": 400024,
+   "red_xy": [
+    0.0678,
+    0.02382
+   ],
+   "blue_xy": [
+    0.07879,
+    -0.10305
+   ],
+   "init_state_hash": {
+    "Panda": "7e1e9fc428342361",
+    "Sawyer": "a7ab3c188155b339"
+   }
+  },
+  {
+   "layout_id": "T025",
+   "seed": 400025,
+   "red_xy": [
+    0.15699,
+    -0.10643
+   ],
+   "blue_xy": [
+    0.03382,
+    -0.09748
+   ],
+   "init_state_hash": {
+    "Panda": "10c2430e50e82bd1",
+    "Sawyer": "06983d1cc4e81d34"
+   }
+  },
+  {
+   "layout_id": "T026",
+   "seed": 400026,
+   "red_xy": [
+    0.14562,
+    0.11221
+   ],
+   "blue_xy": [
+    0.05078,
+    0.01137
+   ],
+   "init_state_hash": {
+    "Panda": "bc5c73a6ed851ca8",
+    "Sawyer": "4d4cc8733c61ebf4"
+   }
+  },
+  {
+   "layout_id": "T027",
+   "seed": 400027,
+   "red_xy": [
+    0.02247,
+    0.03637
+   ],
+   "blue_xy": [
+    0.11696,
+    -0.02734
+   ],
+   "init_state_hash": {
+    "Panda": "0056678102474b4a",
+    "Sawyer": "a49c2f292a70ed97"
+   }
+  },
+  {
+   "layout_id": "T028",
+   "seed": 400028,
+   "red_xy": [
+    0.13701,
+    0.03315
+   ],
+   "blue_xy": [
+    0.04916,
+    -0.06829
+   ],
+   "init_state_hash": {
+    "Panda": "a21a3149fc094658",
+    "Sawyer": "0dcccccbe25aae97"
+   }
+  },
+  {
+   "layout_id": "T029",
+   "seed": 400029,
+   "red_xy": [
+    0.07523,
+    -0.09844
+   ],
+   "blue_xy": [
+    0.07762,
+    -0.00057
+   ],
+   "init_state_hash": {
+    "Panda": "7828b4ceb589d7b7",
+    "Sawyer": "0bab6de2fcf696d5"
+   }
+  },
+  {
+   "layout_id": "T030",
+   "seed": 400030,
+   "red_xy": [
+    0.10483,
+    -0.11554
+   ],
+   "blue_xy": [
+    0.1523,
+    -0.00393
+   ],
+   "init_state_hash": {
+    "Panda": "2f57a55e90ead324",
+    "Sawyer": "332c3a0fc108d695"
+   }
+  },
+  {
+   "layout_id": "T031",
+   "seed": 400031,
+   "red_xy": [
+    0.14236,
+    0.00221
+   ],
+   "blue_xy": [
+    0.14246,
+    -0.07794
+   ],
+   "init_state_hash": {
+    "Panda": "b1c5e710bf2ae358",
+    "Sawyer": "93f233c5a1377742"
+   }
+  },
+  {
+   "layout_id": "T032",
+   "seed": 400032,
+   "red_xy": [
+    0.05643,
+    0.07947
+   ],
+   "blue_xy": [
+    0.16599,
+    -0.02801
+   ],
+   "init_state_hash": {
+    "Panda": "8e99420618da2a07",
+    "Sawyer": "22b235607b404e4c"
+   }
+  },
+  {
+   "layout_id": "T033",
+   "seed": 400033,
+   "red_xy": [
+    0.02014,
+    0.09224
+   ],
+   "blue_xy": [
+    0.04314,
+    -0.04816
+   ],
+   "init_state_hash": {
+    "Panda": "5b77cc78f64fc449",
+    "Sawyer": "d00362ec45cbe5bb"
+   }
+  },
+  {
+   "layout_id": "T034",
+   "seed": 400034,
+   "red_xy": [
+    0.16756,
+    0.08042
+   ],
+   "blue_xy": [
+    0.09625,
+    -0.00742
+   ],
+   "init_state_hash": {
+    "Panda": "8d2d50e602a32059",
+    "Sawyer": "9ec0e40087502577"
+   }
+  },
+  {
+   "layout_id": "T035",
+   "seed": 400035,
+   "red_xy": [
+    0.13757,
+    0.00368
+   ],
+   "blue_xy": [
+    0.15893,
+    -0.08134
+   ],
+   "init_state_hash": {
+    "Panda": "f0fb8abb30b80b7c",
+    "Sawyer": "08759922125aba9c"
+   }
+  },
+  {
+   "layout_id": "T036",
+   "seed": 400036,
+   "red_xy": [
+    0.07793,
+    0.03397
+   ],
+   "blue_xy": [
+    0.10389,
+    -0.05279
+   ],
+   "init_state_hash": {
+    "Panda": "df78bb6d794358d8",
+    "Sawyer": "5a50e3bc9b1d01d6"
+   }
+  },
+  {
+   "layout_id": "T037",
+   "seed": 400037,
+   "red_xy": [
+    0.10401,
+    0.10859
+   ],
+   "blue_xy": [
+    0.05667,
+    -0.01053
+   ],
+   "init_state_hash": {
+    "Panda": "744cc60c83f01147",
+    "Sawyer": "415184f9bd0da625"
+   }
+  },
+  {
+   "layout_id": "T038",
+   "seed": 400038,
+   "red_xy": [
+    0.10637,
+    0.01721
+   ],
+   "blue_xy": [
+    0.08567,
+    -0.09092
+   ],
+   "init_state_hash": {
+    "Panda": "6e9df6e53187fedc",
+    "Sawyer": "0e977ec03fe8d01d"
+   }
+  },
+  {
+   "layout_id": "T039",
+   "seed": 400039,
+   "red_xy": [
+    0.15749,
+    0.06511
+   ],
+   "blue_xy": [
+    0.15486,
+    -0.04749
+   ],
+   "init_state_hash": {
+    "Panda": "af9013a0c7bb1275",
+    "Sawyer": "2886a0acbc9d7bb2"
+   }
+  },
+  {
+   "layout_id": "T040",
+   "seed": 400040,
+   "red_xy": [
+    0.13968,
+    0.07824
+   ],
+   "blue_xy": [
+    0.0721,
+    -0.0087
+   ],
+   "init_state_hash": {
+    "Panda": "e4da827ea0b2558d",
+    "Sawyer": "5fefe2759cd68ade"
+   }
+  },
+  {
+   "layout_id": "T041",
+   "seed": 400041,
+   "red_xy": [
+    0.07876,
+    -0.01474
+   ],
+   "blue_xy": [
+    0.1377,
+    0.09799
+   ],
+   "init_state_hash": {
+    "Panda": "c944b8497b8dbc8e",
+    "Sawyer": "41fc6b00917e5e85"
+   }
+  },
+  {
+   "layout_id": "T042",
+   "seed": 400042,
+   "red_xy": [
+    0.06359,
+    0.0819
+   ],
+   "blue_xy": [
+    0.14454,
+    -0.05477
+   ],
+   "init_state_hash": {
+    "Panda": "69d711da560feffe",
+    "Sawyer": "a6ea507d72665e69"
+   }
+  },
+  {
+   "layout_id": "T043",
+   "seed": 400043,
+   "red_xy": [
+    0.02292,
+    0.05468
+   ],
+   "blue_xy": [
+    0.15145,
+    -0.06962
+   ],
+   "init_state_hash": {
+    "Panda": "f6740de166c8eea3",
+    "Sawyer": "bbead65090627d32"
+   }
+  },
+  {
+   "layout_id": "T044",
+   "seed": 400044,
+   "red_xy": [
+    0.14598,
+    -0.11442
+   ],
+   "blue_xy": [
+    0.0316,
+    0.10814
+   ],
+   "init_state_hash": {
+    "Panda": "a8207b05e39ef2c5",
+    "Sawyer": "e1639e72f868f20c"
+   }
+  },
+  {
+   "layout_id": "T045",
+   "seed": 400045,
+   "red_xy": [
+    0.10231,
+    -0.0227
+   ],
+   "blue_xy": [
+    0.07873,
+    0.09338
+   ],
+   "init_state_hash": {
+    "Panda": "6039bc3888522ff7",
+    "Sawyer": "84fb3460bd204b43"
+   }
+  },
+  {
+   "layout_id": "T046",
+   "seed": 400046,
+   "red_xy": [
+    0.05842,
+    0.08967
+   ],
+   "blue_xy": [
+    0.03376,
+    -0.04822
+   ],
+   "init_state_hash": {
+    "Panda": "16081e6b2746ef58",
+    "Sawyer": "3dff82f66af8c542"
+   }
+  },
+  {
+   "layout_id": "T047",
+   "seed": 400047,
+   "red_xy": [
+    0.08111,
+    -0.01142
+   ],
+   "blue_xy": [
+    0.12762,
+    0.06112
+   ],
+   "init_state_hash": {
+    "Panda": "105c7fa98ddd0e63",
+    "Sawyer": "84a8a99588e86b71"
+   }
+  },
+  {
+   "layout_id": "T048",
+   "seed": 400048,
+   "red_xy": [
+    0.0567,
+    -0.08096
+   ],
+   "blue_xy": [
+    0.00955,
+    -0.00426
+   ],
+   "init_state_hash": {
+    "Panda": "a2ccffb5891316c2",
+    "Sawyer": "5adb20f67a1a8565"
+   }
+  },
+  {
+   "layout_id": "T049",
+   "seed": 400049,
+   "red_xy": [
+    0.15388,
+    -0.0751
+   ],
+   "blue_xy": [
+    0.08085,
+    0.08423
+   ],
+   "init_state_hash": {
+    "Panda": "853c010e6e2ebec4",
+    "Sawyer": "cc1e509d9743fc62"
+   }
+  }
+ ]
+}

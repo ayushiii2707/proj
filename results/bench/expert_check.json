@@ -1,0 +1,32 @@
+{
+ "Panda": {
+  "reach_err_m": {
+   "spawn_+0.00_-0.12": 0.0004,
+   "spawn_+0.00_+0.12": 0.0004,
+   "spawn_+0.17_-0.12": 0.0067,
+   "spawn_+0.17_+0.12": 0.0067,
+   "tray_left": 0.0005,
+   "tray_right": 0.0005
+  },
+  "max_reach_err": 0.0067,
+  "expert_success": "20/20",
+  "mean_steps_success": 109.3,
+  "failures": [],
+  "s_per_ep": 0.4737057089805603
+ },
+ "Sawyer": {
+  "reach_err_m": {
+   "spawn_+0.00_-0.12": 0.0005,
+   "spawn_+0.00_+0.12": 0.0008,
+   "spawn_+0.17_-0.12": 0.0018,
+   "spawn_+0.17_+0.12": 0.0013,
+   "tray_left": 0.0012,
+   "tray_right": 0.0008
+  },
+  "max_reach_err": 0.0018,
+  "expert_success": "20/20",
+  "mean_steps_success": 120.4,
+  "failures": [],
+  "s_per_ep": 0.5854995012283325
+ }
+}
