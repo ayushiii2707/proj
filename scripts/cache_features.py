@@ -17,7 +17,7 @@ def load_frames(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--manifest", default="data/manifests/train_episodes.json"); ap.add_argument("--bs", type=int, default=48); ap.add_argument("--only", default=None, help="e.g. Sawyer:SD")
+    ap = argparse.ArgumentParser(); ap.add_argument("--manifest", default="data/manifests/train_episodes.json"); ap.add_argument("--bs", type=int, default=48); ap.add_argument("--only", default=None, help="e.g. Sawyer:SD"); ap.add_argument("--combo", default=None, help="e.g. red,right")
     a = ap.parse_args()
     bb = FrozenBackbone()
     texts = [instruction_text(c, t) for c, t in COMBOS] + [BLANK_INSTRUCTION]
@@ -29,6 +29,8 @@ def main():
     eps = [e for e in json.load(open(a.manifest))["episodes"] if not (e["robot"] == "Panda" and e["layout_id"].startswith("T"))]
     if a.only:
         rb, pre = a.only.split(":"); eps = [e for e in eps if e["robot"] == rb and e["layout_id"][0] in pre]
+    if a.combo:
+        c0, t0_ = a.combo.split(","); eps = [e for e in eps if (e["color"], e["tray"]) == (c0, t0_)]
     eps.sort(key=lambda e: (e["robot"] != "Sawyer", e["path"]))  # Sawyer first so pilots can start early
     t0, nfr = time.time(), 0
     for i, e in enumerate(eps):

@@ -36,7 +36,7 @@ def eval_pool(model, pool, tt, tm, bs=512):
     tot, n = 0.0, 0.0
     for k in range(0, len(pool), bs):
         b = pool.batch(np.arange(k, min(k + bs, len(pool))), tt, tm, DEV)
-        pred = model(b["vis"], b["txt"], b["txt_mask"], b["prop"], b["emb"])
+        pred = model(b["vis"], b["txt"], b["txt_mask"], b["prop"], b["emb"], b.get("img"))
         tgt = model.norm_actions(b["target"], b["emb"])
         tot += float(masked_huber(pred, tgt, b["mask"])) * float(b["mask"].sum()); n += float(b["mask"].sum())
     model.train()
@@ -56,21 +56,22 @@ def main():
     ap.add_argument("--eval_every", type=int, default=500)
     ap.add_argument("--out", default=None)
     ap.add_argument("--overfit", action="store_true")
+    ap.add_argument("--cnn", action="store_true", help="add the trained spatial-softmax keypoint branch")
     ap.add_argument("--d", type=int, default=256); ap.add_argument("--layers", type=int, default=4)
     a = ap.parse_args()
     heldout = tuple(a.heldout.split(","))
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     text = torch.load(f"{FEAT_DIR}/text.pt")
     tt, tm = text["tokens"], text["mask"]
-    pools, info = build_pools(a.condition, heldout, a.budget)
+    pools, info = build_pools(a.condition, heldout, a.budget, with_img=a.cnn)
     man = json.load(open("data/manifests/train_episodes.json"))
     seen = [c for c in COMBOS if c != heldout]
     dev_eps = select_episodes(man, "D", "Sawyer", seen)
-    dev_pool = Pool(dev_eps, [combo_idx(e) for e in dev_eps], emb=1)
+    dev_pool = Pool(dev_eps, [combo_idx(e) for e in dev_eps], emb=1, with_img=a.cnn)
     test_ho = select_episodes(man, "T", "Sawyer", [heldout])
     have = all(os.path.exists(e["path"].replace("data/episodes", FEAT_DIR).replace(".npz", ".npy")) for e in test_ho)
-    test_ho_pool = Pool(test_ho, [combo_idx(e) for e in test_ho], emb=1) if have else None
-    model = XEmbPolicy(d=a.d, layers=a.layers, heads=a.d // 64, n_vis=pools["sawyer"].feats.shape[1], dropout=0.0 if a.overfit else 0.1).to(DEV)
+    test_ho_pool = Pool(test_ho, [combo_idx(e) for e in test_ho], emb=1, with_img=a.cnn) if (have and (not a.cnn or all(os.path.exists(e['path'].replace('data/episodes','data/img_small').replace('.npz','.npy')) for e in test_ho))) else None
+    model = XEmbPolicy(d=a.d, layers=a.layers, heads=a.d // 64, n_vis=pools["sawyer"].feats.shape[1], dropout=0.0 if a.overfit else 0.1, use_cnn=a.cnn).to(DEV)
     fit_norm(model, pools)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 200) * 0.5 * (1 + np.cos(np.pi * min(s, a.steps) / a.steps)))
@@ -86,7 +87,7 @@ def main():
         fixed = pools["sawyer"].batch(rng_s.integers(0, len(pools["sawyer"]), 64), tt, tm, DEV)
         before = {n: p.detach().clone() for n, p in model.named_parameters()}
         for s in range(600):
-            pred = model(fixed["vis"], fixed["txt"], fixed["txt_mask"], fixed["prop"], fixed["emb"])
+            pred = model(fixed["vis"], fixed["txt"], fixed["txt_mask"], fixed["prop"], fixed["emb"], fixed.get("img"))
             loss = masked_huber(pred, model.norm_actions(fixed["target"], fixed["emb"]), fixed["mask"])
             opt.zero_grad(); loss.backward(); opt.step()
             if s % 100 == 0 or s == 599:
@@ -105,7 +106,7 @@ def main():
             bs.append(pools["panda"].batch(rng_p.integers(0, len(pools["panda"]), a.bs_p), tt, tm, DEV))
         # different text lengths are padded to the same L (text.pt is padded jointly)
         b = {k: torch.cat([x[k] for x in bs]) for k in bs[0]}
-        pred = model(b["vis"], b["txt"], b["txt_mask"], b["prop"], b["emb"])
+        pred = model(b["vis"], b["txt"], b["txt_mask"], b["prop"], b["emb"], b.get("img"))
         loss = masked_huber(pred, model.norm_actions(b["target"], b["emb"]), b["mask"])
         opt.zero_grad(); loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -121,8 +122,8 @@ def main():
     # checkpoint selection on DEV seen-combination action error only
     import shutil
     shutil.copy(f"{out}/step{best[1]}.pt", f"{out}/best.pt")
-    for f in os.listdir(out):
-        if f.startswith("step") and f != f"step{best[1]}.pt" and f != f"step{a.steps}.pt":
+    for f in os.listdir(out):  # keep only the selected checkpoint (best.pt)
+        if f.startswith("step") and f.endswith(".pt"):
             os.remove(f"{out}/{f}")
     peak = torch.mps.driver_allocated_memory() / 2**20 if DEV == "mps" else None
     log.update(best_step=best[1], best_dev_seen_huber=best[0], optimizer_steps=a.steps, samples_per_step=bs_s + (a.bs_p if use_p else 0),

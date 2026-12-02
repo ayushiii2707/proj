@@ -18,6 +18,7 @@ from xemb.env import TwoCubeTrays, Layout, Evaluator, COMBOS, HORIZON, image, pr
 from xemb.backbone import FrozenBackbone  # noqa: E402
 from xemb.policy import XEmbPolicy, EXEC  # noqa: E402
 from xemb.data import BLANK  # noqa: E402
+from xemb.imgprep import prep  # noqa: E402
 
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
 
@@ -77,7 +78,10 @@ def main():
                     vis = bb.encode_images(imgs).float()
                     prop = torch.from_numpy(np.stack([proprio(obs[i]) for i in need])).to(DEV)
                     emb = torch.full((len(need),), emb_id, device=DEV, dtype=torch.long)
-                    an = pol(vis, tt[tidx].to(DEV), tm[tidx].to(DEV), prop, emb)
+                    small = None
+                    if pol.use_cnn:
+                        small = torch.from_numpy(np.stack([prep(x) for x in imgs])).to(DEV).permute(0, 3, 1, 2).float() / 255.0
+                    an = pol(vis, tt[tidx].to(DEV), tm[tidx].to(DEV), prop, emb, small)
                     act = pol.denorm(an, emb).clamp(-1, 1).cpu().numpy()
                 if DEV == "mps": torch.mps.synchronize()
                 dt = (time.perf_counter() - ts) * 1000 / len(need)

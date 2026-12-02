@@ -127,6 +127,24 @@ def main(pilot_note=None):
         P("LIBERO Spatial full evaluation: **Not run**\n")
     lf = "results/libero/finetune/summary.json"
     P("LIBERO fine-tune check: " + (open(lf).read() if os.path.exists(lf) else "**Not run**") + "\n")
+    # ---------------- recipe selection on DEV layouts
+    P("## A2. Recipe selection on development layouts (not the test set)\n")
+    P("Sawyer, training seed 17, 10 dev layouts x the 3 seen instructions = 30 rollouts per row. Held-out-combination dev rollouts exist but were "
+      "deliberately **not** used for selection. One seed and 30 rollouts: differences of a few rollouts are not established.\n")
+    P("| Run | Setup | Seen-combination success | Failure labels (seen) |\n|---|---|---|---|")
+    names = {"A_r256_6k": "Sawyer-only, 256 px (16 tokens), small head, 6k steps", "B_r384_6k": "Sawyer-only, 384 px (36 tokens), small head, 6k steps",
+             "C_r384_d384_8k": "Sawyer-only, 384 px, larger head (d=384, 6 layers), 8k steps", "D_joint_r384_d384_8k": "Joint (Panda+Sawyer, correct labels), same as C",
+             "E_cnn_r384_d384_8k": "C + trained spatial-softmax keypoint branch (interrupted at step 6k of 8k by a power loss; step-6k checkpoint)"}
+    from collections import Counter
+    for f in sorted(glob.glob("results/rollouts/dev_Sawyer_dev_*.jsonl")):
+        key = os.path.basename(f)[len("dev_Sawyer_dev_"):-len(".jsonl")]
+        rr = [json.loads(l) for l in open(f)]; se = [r for r in rr if not r["is_heldout"]]
+        c = Counter(r["primary"] for r in se if not r["success"])
+        P(f"| {key} | {names.get(key, key)} | {frac(sum(r['success'] for r in se), len(se))} | {dict(c)} |")
+    P("\nWhy the sweep uses recipe C/D: it is the simplest setup that reached the best seen-combination dev success (11/30). Two things were tried and did **not** help: "
+      "adding Panda data (D, 11/30) and a trained keypoint branch (E, 8/30). Diagnosis on dev (scripts/diag_close.py): grasps succeed when the gripper is within about 2 cm "
+      "sideways of the cube when it closes (median 1.5 cm); failed grasps close at a median 4 cm off, so the remaining failures are mostly imprecise approach, not premature closing. "
+      "The keypoint branch did not reduce that error (median 4.4 cm). The Sawyer set has only 40 distinct layouts, so limited layout diversity is the leading, untested explanation.\n")
     # ---------------- expert readiness
     P("## B. Scripted-expert readiness (engineering check, not a model result)\n")
     em = "data/manifests/train_episodes.json"
@@ -225,7 +243,13 @@ def main(pilot_note=None):
     P("| Run | Trainable params | Optimizer steps | Samples/step | Best step (dev) | Wall-clock (min) | Held-out action Huber (diag.) |\n|---|---|---|---|---|---|---|")
     tot = 0
     for f in sorted(glob.glob("runs/**/train_log.json", recursive=True)):
-        g = json.load(open(f)); tot += g["wall_s"]
+        if "_invalid" in f or "libero_finetune" in f or "overfit" in f:
+            continue
+        g = json.load(open(f))
+        if g.get("partial") or "wall_s" not in g:
+            P(f"| {f.replace('runs/','').replace('/train_log.json','')} (interrupted, partial) | n/a | {g.get('optimizer_steps','n/a')} | n/a | {g.get('best_step','n/a')} | n/a | n/a |")
+            continue
+        tot += g["wall_s"]
         P(f"| {f.replace('runs/','').replace('/train_log.json','')} | {g['trainable_params']:,} | {g['optimizer_steps']} | {g['samples_per_step']} | "
           f"{g['best_step']} | {g['wall_s']/60:.1f} | {g['heldout_action_huber_at_best']:.4f} |")
     P(f"\nTotal training wall-clock: {tot/3600:.2f} h on one Apple M2 GPU (MPS); GPU-hours ≈ wall-clock hours. "

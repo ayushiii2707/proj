@@ -15,19 +15,35 @@ task×embodiment cell with a matched source-language-label control, which is the
 | Item | Result |
 |---|---|
 | LIBERO Spatial, public `lerobot/smolvla_libero@1611e7b`, 10 tasks × 10 episodes, seed 1000 | **85/100 (85%)** |
-| Scripted expert on the 50 frozen test layouts × 4 instructions, first attempt | Panda **200/200**, Sawyer **200/200** |
+| LIBERO small fine-tune (40 steps, expert only) | only the intended tensors changed (expert/projection 122/156; language model 0/147; vision encoder 0/197); reload in a fresh process drove a closed-loop rollout (1/1) |
+| Scripted expert, 50 frozen test layouts × 4 instructions, first attempt | Panda **200/200**, Sawyer **200/200** |
 | Demonstrations (scripted simulation data, data v2) | 1,040/1,040 accepted, 0 rejected attempts |
 | Overfit check, fixed 64-sample batch | Huber 0.588 → 0.061; only the intended robot's parameters update |
-| Dev layouts, Sawyer-only, seed 17, seen combinations (30 rollouts each) | 256 px / small head **3/30** · 384 px / small head **7/30** · 384 px / larger head, 8k steps **11/30** |
 
-Dev numbers are for recipe selection only (seen combinations; the held-out combination is not used for selection).
-They come from one training seed and 10 layouts, so differences between rows are suggestive, not established.
+### Recipe selection on dev layouts (seen combinations, 30 rollouts per row, one seed)
 
-## Not run yet
+| Setup | Success |
+|---|---|
+| 256 px (16 tokens), small head | 3/30 |
+| 384 px (36 tokens), small head | 7/30 |
+| 384 px, larger head (d=384, 6 layers), 8k steps | **11/30** |
+| + Panda data (joint, correct labels) | 11/30 |
+| + trained keypoint branch (interrupted at 6k/8k steps) | 8/30 |
 
-The main comparison (conditions 1–5, 3 seeds, 50 test layouts), the LoRA ablation, the 5/20-demo data-efficiency
-curve, the world-model recovery experiment, and the small LIBERO fine-tune check. **There is no result on the research
-question yet.** The joint (Panda + Sawyer, correct labels) dev test is in progress.
+Panda data and the keypoint branch did **not** help. Failed grasps close a median 4 cm sideways of the cube, successful ones 1.5 cm
+(`scripts/diag_close.py`), so the weak point is approach precision. The Sawyer set has only 40 distinct layouts, so limited layout
+diversity is the leading, untested explanation. The sweep therefore runs at ~37% seen-combination competence, a stated limitation:
+the held-out comparison has a low ceiling and its power is limited.
+
+## Main experiment
+
+The pre-registered sweep (conditions 1–5 × seeds 17/29/43 × 50 test layouts, then the 5/20-demo budgets) is running with
+`scripts/sweep.sh`. **Results are in `results/REPORT.md`, generated from the rollout logs. Anything not yet in that report was not run.**
+
+## Not run
+
+The LoRA ablation (needs an online, trainable vision encoder; not built) and the world-model recovery experiment (its precondition,
+a working main comparison, was not met). The other three held-out splits.
 
 ## A bug that invalidated the first data
 
@@ -39,5 +55,5 @@ earlier data, features, runs and pilot numbers were discarded and regenerated (d
 ## Limits
 
 - Fusion is late (frozen image and text encoded separately, fused by a trained head), unlike SmolVLA's joint prefix.
-- Compute is one Apple M2 (8 GB, MPS); the full sweep has not been re-timed with the final recipe.
-- Only the red→right split is defined so far; the other three held-out splits are not run.
+- Compute is one Apple M2 (8 GB, MPS). A power loss interrupted one dev run.
+- Recipe selection used one seed and 30 rollouts per setting.

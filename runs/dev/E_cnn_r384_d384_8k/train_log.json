@@ -1,0 +1,16 @@
+{
+ "partial": true,
+ "note": "run interrupted (machine ran out of battery) at step 6000 of 8000; evaluating the step-6000 checkpoint, LR schedule unfinished",
+ "args": {
+  "condition": "sawyer_only",
+  "seed": 17,
+  "heldout": "red,right",
+  "budget": 0,
+  "steps": 8000,
+  "cnn": true,
+  "d": 384,
+  "layers": 6
+ },
+ "best_step": 6000,
+ "optimizer_steps": 6000
+}

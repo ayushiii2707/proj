@@ -10,7 +10,7 @@ lerobot-train --policy.path="$BASE" --policy.device=mps --policy.push_to_hub=fal
   --policy.train_expert_only=true --policy.freeze_vision_encoder=true \
   --dataset.repo_id=lerobot/libero --dataset.revision=$DREV --dataset.episodes="[0,1]" \
   --rename_map='{"observation.images.image": "observation.images.camera1", "observation.images.image2": "observation.images.camera2"}' \
-  --batch_size=2 --steps=40 --save_freq=40 --log_freq=10 --eval_freq=0 --num_workers=0 --seed=1000 \
+  --batch_size=2 --steps=40 --save_freq=40 --log_freq=10 --num_workers=0 --seed=1000 \
   --output_dir=$OUT --job_name=libero_ft_smoke
 CK=$OUT/checkpoints/last/pretrained_model
 python scripts/libero_param_diff.py "$BASE/model.safetensors" "$CK/model.safetensors" > results/libero/finetune_param_diff.json
