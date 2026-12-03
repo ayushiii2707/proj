@@ -4,66 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LangBridge Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#07080d;--panel:#0e1018;--panel2:#141726;--line:#232842;--text:#e8eaf6;--mute:#8b90b0;--cy:#22e6ff;--vi:#9b5cff;--pk:#ff4fa3;--gr:#38f2a0;--am:#ffb84a;--rd:#ff5a6e}
+:root{--bg:#0b0a1f;--bg2:#14123a;--bg3:#1d1a52;--ink:#f4f0ff;--mute:#a49ed6;--y:#ffd23f;--m:#5cf2c2;--c:#ff6b81;--b:#6c8cff;--px:"Press Start 2P",ui-monospace,Menlo,monospace;--sg:"Space Grotesk",system-ui,sans-serif;--rd:#ff6b81;--gr:#5cf2c2;--am:#ffd23f;--line:#3a3680;--cy:#5cf2c2}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sg);min-height:100vh;
+ background-image:radial-gradient(#f4f0ff 1px,transparent 1.5px),radial-gradient(#ffd23f 1px,transparent 1.5px);background-size:97px 89px,151px 131px;background-position:0 0,40px 55px}
 header,main{position:relative;z-index:1}
-header{display:flex;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(7,8,13,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
-header b{background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin-right:auto}
-header a{color:var(--mute);text-decoration:none;font-size:14px}header a:hover{color:#fff}
-main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
-h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
-.grad{background:linear-gradient(100deg,var(--cy),var(--vi) 45%,var(--pk));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
-@keyframes flow{to{background-position:-200% 0}}
-.sub{color:var(--mute);margin:4px 0 18px;max-width:780px}
+header{position:sticky;top:0;z-index:30;display:flex;gap:12px;align-items:center;padding:8px 12px;font:10px/1 var(--px);background:var(--bg);border-bottom:4px solid var(--y);flex-wrap:wrap}
+header b{background:var(--y);color:var(--bg);padding:7px 9px;box-shadow:3px 3px 0 var(--c);margin-right:auto}
+header a,.hs{color:var(--ink);text-decoration:none;border:3px solid var(--ink);background:var(--bg2);padding:7px 9px;box-shadow:3px 3px 0 #000}
+header a:hover{background:var(--c);color:#000}
+.hs{color:var(--y);border-color:var(--y)}
+main{max-width:1180px;margin:0 auto;padding:22px 14px 60px}
+h1{font:clamp(22px,4.4vw,44px)/1.2 var(--px);text-shadow:5px 5px 0 #000;color:var(--y)}
+.grad{color:var(--m);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.sub{color:#cfc9f5;margin:12px 0 18px;max-width:780px;text-shadow:2px 2px 0 #000}
 .layout{display:grid;grid-template-columns:330px 1fr;gap:16px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px}
-.card h3{font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card{background:var(--bg2);border:4px solid var(--ink);box-shadow:6px 6px 0 #000;padding:16px}
+.card h3{font:10px/1.4 var(--px);color:var(--m);margin-bottom:10px}
 label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 select,input[type=range]{width:100%}
-select{background:#0a0c14;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px}
-.btn{cursor:pointer;border:0;border-radius:11px;padding:10px 16px;font-weight:700;color:#06070c;background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));background-size:200% 100%;transition:.25s;width:100%;margin-top:12px}
-.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 8px 26px rgba(155,92,255,.4)}
-.btn.s{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:wait;transform:none}
+select{background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:8px;font:inherit}
+input[type=range]{accent-color:var(--y)}
+.btn{cursor:pointer;border:4px solid var(--ink);padding:13px 14px;font:11px/1.2 var(--px);color:#000;background:var(--y);box-shadow:5px 5px 0 #000;width:100%;margin-top:12px}
+.btn:hover{background:var(--m)}.btn:active{transform:translate(5px,5px);box-shadow:none}.btn:disabled{opacity:.5;cursor:wait}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:14px;transition:.2s}
-.tab.on{color:#fff;border-color:var(--vi);background:rgba(155,92,255,.22);box-shadow:0 0 16px rgba(155,92,255,.3)}
-.view{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1}
-.view img{width:100%;height:100%;display:block;object-fit:contain}
-.badge{position:absolute;left:10px;top:10px;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(7,8,13,.8);border:1px solid var(--line)}
-.badge.ok{color:var(--gr);border-color:var(--gr)}.badge.bad{color:var(--rd);border-color:var(--rd)}.badge.run{color:var(--cy);border-color:var(--cy);animation:p 1.4s infinite}
-@keyframes p{50%{box-shadow:0 0 14px var(--cy)}}
+.tab{cursor:pointer;padding:10px 12px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);font:9px/1 var(--px);box-shadow:3px 3px 0 #000}
+.tab:hover{background:var(--c);color:#000}.tab.on{background:var(--m);color:#000}
+.view{position:relative;background:#000;border:6px solid var(--ink);box-shadow:8px 8px 0 #000;aspect-ratio:1;overflow:hidden}
+.view::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none}
+.view img{width:100%;height:100%;display:block;object-fit:contain;image-rendering:auto}
+.badge{position:absolute;left:8px;top:8px;z-index:2;padding:6px 8px;font:9px/1 var(--px);background:var(--bg);border:3px solid var(--ink);color:var(--ink)}
+.badge.ok{color:#000;background:var(--m);border-color:#000}.badge.bad{color:#000;background:var(--c);border-color:#000}.badge.run{color:var(--y);animation:blink 1s steps(2) infinite}
 .res{margin-top:10px;font-size:14px;min-height:22px}
-.ok{color:var(--gr)}.bad{color:var(--rd)}.no{color:var(--am)}
-.note{border-left:3px solid var(--am);padding:8px 12px;background:rgba(255,184,74,.07);border-radius:0 10px 10px 0;color:#f0dcb5;font-size:13px;margin-top:12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mute)}
-.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}
-.chip.ok{border-color:var(--gr);background:rgba(56,242,160,.08)}.chip.bad{border-color:var(--rd);background:rgba(255,90,110,.08)}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.key{padding:8px;text-align:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;color:var(--mute);user-select:none;transition:.1s}
-.key.down{background:rgba(34,230,255,.25);color:#fff;border-color:var(--cy)}
+.ok{color:var(--m)}.bad{color:var(--c)}.no{color:var(--y)}
+.note{border:3px solid var(--y);padding:8px 12px;background:#241f55;font-size:13px;margin-top:12px;box-shadow:4px 4px 0 #000}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-align:left;border-bottom:2px dashed var(--line)}th{color:var(--m);font:8px/1.4 var(--px)}
+.chip{display:inline-block;padding:3px 8px;font:8px/1.4 var(--px);border:3px solid}
+.chip.ok{border-color:var(--m);color:var(--m)}.chip.bad{border-color:var(--c);color:var(--c)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.key{padding:9px 4px;text-align:center;border:3px solid var(--ink);background:var(--bg);font:8px/1.4 var(--px);color:var(--ink);user-select:none;box-shadow:3px 3px 0 #000}
+.key.down{background:var(--y);color:#000;transform:translate(3px,3px);box-shadow:none}
 .hidden{display:none}
-code{background:#05060a;padding:1px 6px;border-radius:6px;font-size:12.5px;color:#b7f5ff}
-.warn{padding:14px;border:1px dashed var(--am);border-radius:12px;color:#f0dcb5;background:rgba(255,184,74,.06)}
-.pr{height:6px;background:#0a0c14;border-radius:9px;overflow:hidden;margin-top:8px}.pr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .3s}
+code{background:#05040f;padding:1px 6px;font-size:12.5px;color:var(--m)}
+.warn{padding:14px;border:4px dashed var(--y);color:#f6e7a8;background:#241f55}
+.pr{height:14px;background:var(--bg);border:3px solid var(--ink);margin-top:10px;position:relative}
+.pr i{display:block;height:100%;width:0;background:var(--m);transition:width .3s steps(6)}
+.pr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--bg) 6px 8px)}
+.score{font:12px/1.4 var(--px);color:var(--y);margin-top:12px;text-shadow:2px 2px 0 #000}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<header><b>LANGBRIDGE · PLAYGROUND</b><a href="index.html">← Dashboard</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">GitHub</a></header>
+<header><b>LANGBRIDGE ARCADE</b><span class="hs">HI <span id="hi">0000</span></span><span class="hs">SCORE <span id="score">0000</span></span><a href="index.html">◀ WORLD MAP</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">SOURCE</a></header>
 <main>
-<h1><span class="grad">Test it yourself</span></h1>
-<p class="sub">This page drives the <b>real simulator and the real trained policies</b> on your machine. Pick a scene, run a robot, compare training conditions on the exact same scene, take the controls yourself, or audit every headline number from the raw logs.</p>
+<h1>INSERT COIN <span class="grad">▮</span></h1>
+<p class="sub">Four game modes, all running the <b>real simulator and the real trained policies</b> on your machine. Watch a robot play, put conditions head to head on the same scene, grab the controls yourself, or audit every number from the raw logs. Success scores <b>1000 + speed bonus</b>.</p>
 
-<div id="offline" class="warn hidden"><b>Playground server not running.</b> This page needs the local simulator. In the project folder run <code>python scripts/serve.py</code> and open <code>http://localhost:8770/playground.html</code>. The <a href="index.html" style="color:var(--cy)">static dashboard</a> works without it.</div>
+<div id="offline" class="warn hidden"><b>Playground server not running.</b> This page needs the local simulator. In the project folder run <code>python scripts/serve.py</code> and open <code>http://localhost:8770/playground.html</code>. The <a href="index.html" style="color:var(--m)">world map</a> works without it.</div>
 
 <div id="app" class="hidden">
-<div class="tabs" id="tabs"><div class="tab on" data-t="run">Run a policy</div><div class="tab" data-t="cmp">Compare conditions</div><div class="tab" data-t="tele">Drive it yourself</div><div class="tab" data-t="aud">Audit the numbers</div></div>
+<div class="tabs" id="tabs"><div class="tab on" data-t="run">WATCH A ROBOT</div><div class="tab" data-t="cmp">VERSUS</div><div class="tab" data-t="tele">YOU DRIVE</div><div class="tab" data-t="aud">AUDIT</div></div>
 <div class="layout">
  <div>
   <div class="card" id="scene">
@@ -145,7 +150,7 @@ function verdict(j){const r=j.result,s=r.success;let t=s?`<span class="ok"><b>Su
  if(j.recorded){const same=j.recorded.success===s;t+=`<br><span class="${same?"ok":"no"}">Recorded result in the experiment logs: ${j.recorded.success?"success":"failed ("+j.recorded.primary.replace("_"," ")+")"}, ${j.recorded.steps} steps. ${same?"Your live run reproduces it.":"Differs from the log (device/precision or the scene changed)."}</span>`}return t}
 async function go(){if(busy)return;busy=true;$("#go").disabled=true;
  try{ if(mode==="run"){const run=$("#run").value;if(!run)throw new Error("no trained run found; train one first");$("#res0").textContent="running…";
-   const j=await runJob(payload({run}),$("#img0"),$("#b0"),$("#pr0"));$("#b0").className="badge "+(j.result.success?"ok":"bad");$("#b0").textContent=j.result.success?"success":"fail";$("#res0").innerHTML=verdict(j)}
+   const j=await runJob(payload({run}),$("#img0"),$("#b0"),$("#pr0"));$("#b0").className="badge "+(j.result.success?"ok":"bad");$("#b0").textContent=j.result.success?"success":"fail";$("#res0").innerHTML=verdict(j)+score(j.result)}
   else if(mode==="cmp"){const runs=[...document.querySelectorAll("#cmpList input:checked")].map(x=>x.value);if(!runs.length)throw new Error("tick at least one condition");
    $("#cmpGrid").innerHTML=runs.map((r,i)=>`<div class="card"><b style="font-size:13px">${name(META.runs.find(x=>x.run===r))}</b><div class="view" style="margin-top:8px"><img id="ci${i}" alt=""><span class="badge" id="cb${i}">waiting</span></div><div class="pr"><i id="cp${i}"></i></div><div class="res" id="cr${i}"></div></div>`).join("");
    for(let i=0;i<runs.length;i++){const j=await runJob(payload({run:runs[i]}),$("#ci"+i),$("#cb"+i),$("#cp"+i));$("#cb"+i).className="badge "+(j.result.success?"ok":"bad");$("#cb"+i).textContent=j.result.success?"success":"fail";$("#cr"+i).innerHTML=verdict(j)}}
@@ -158,7 +163,7 @@ async function teleStart(){teleStop();try{const r=await api("/api/tele/start",pa
 function teleStop(){if(timer)clearInterval(timer);timer=null;T=null}
 async function tick(){if(!T||tbusy)return;const f=keys.has("Shift")?.3:1;const a=[(keys.has("ArrowUp")?1:0)-(keys.has("ArrowDown")?1:0),(keys.has("ArrowLeft")?1:0)-(keys.has("ArrowRight")?1:0),(keys.has("q")?1:0)-(keys.has("e")?1:0)].map(v=>v*f);a.push(grip);
  tbusy=true;try{const r=await api("/api/tele/step",{session:T,action:a});if(r.frame)$("#img0").src="data:image/jpeg;base64,"+r.frame;$("#pr0").style.width=(100*(r.step||0)/META.horizon)+"%";$("#b0").textContent=`step ${r.step||0}/${META.horizon}`;
-  if(r.done){const s=r.result;teleStop();$("#b0").className="badge "+(s.success?"ok":"bad");$("#b0").textContent=s.success?"you did it":"fail";$("#res0").innerHTML=s.success?`<span class="ok"><b>Success</b></span> in ${s.steps} steps. Try the held-out instruction on the other robot.`:`<span class="bad"><b>Failed</b></span> (${s.primary.replace("_"," ")}). The robots fail the same way about two times in three.`}}catch(e){teleStop();$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}tbusy=false}
+  if(r.done){const s=r.result;teleStop();$("#b0").className="badge "+(s.success?"ok":"bad");$("#b0").textContent=s.success?"you did it":"fail";score(s);$("#res0").innerHTML=s.success?`<span class="ok"><b>Success</b></span> in ${s.steps} steps. Try the held-out instruction on the other robot.`:`<span class="bad"><b>Game over</b></span> (${s.primary.replace("_"," ")}). The robots fail the same way about two times in three.`}}catch(e){teleStop();$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}tbusy=false}
 addEventListener("keydown",e=>{if(mode!=="tele")return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
  if(k===" "){if(!e.repeat){grip=grip<0?1:-1;$("#gripk").textContent=grip>0?"Gripper: closed (Space)":"Gripper: open (Space)"}return}keys.add(k);document.querySelectorAll(`.key[data-k="${k}"]`).forEach(x=>x.classList.add("down"))});
 addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);document.querySelectorAll(`.key[data-k="${k}"]`).forEach(x=>x.classList.remove("down"))});
@@ -167,9 +172,9 @@ document.querySelectorAll(".key").forEach(x=>{const k=x.dataset.k;if(k===" "){x.
 async function audit(){const a=await api("/api/audit");const man=Object.entries(a.manifests).map(([f,h])=>{const ok=h===a.expected[f];return `<tr><td>${f}</td><td><code>${h.slice(0,24)}…</code></td><td><span class="chip ${ok?"ok":"bad"}">${ok?"matches the hash recorded at collection":"DIFFERENT"}</span></td></tr>`}).join("");
  const rows=a.rows.map(r=>{const c=r.file.replace("test_Sawyer_red-right_b0_","").replace(".jsonl","");return `<tr><td>${c}</td><td>${r.n}</td><td><b>${r.held}/${r.held_n}</b> (${(100*r.held/r.held_n).toFixed(1)}%)</td><td>${r.seen}/${r.seen_n}</td><td><code>${r.sha256}</code></td></tr>`}).join("");
  $("#audBody").innerHTML=`<p class="sub" style="margin-bottom:8px">Counted right now from <code>results/rollouts/*.jsonl</code>, one row per rollout. Compare with the report and dashboard.</p><table><tr><th>Run</th><th>Rollouts</th><th>Held-out success</th><th>Seen success</th><th>File hash</th></tr>${rows}</table><h3 style="margin:18px 0 8px">Data manifests</h3><table><tr><th>File</th><th>SHA-256</th><th>Check</th></tr>${man}</table>`}
-// bg
-(function(){const c=$("#bg"),g=c.getContext("2d");let w,h,p=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight;p=Array.from({length:50},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}rs();addEventListener("resize",rs);
- (function d(){g.clearRect(0,0,w,h);p.forEach(a=>{a.x=(a.x+a.vx+w)%w;a.y=(a.y+a.vy+h)%h;g.fillStyle="rgba(34,230,255,.5)";g.fillRect(a.x,a.y,1.6,1.6)});for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const dd=Math.hypot(p[i].x-p[j].x,p[i].y-p[j].y);if(dd<120){g.strokeStyle=`rgba(155,92,255,${.22*(1-dd/120)})`;g.beginPath();g.moveTo(p[i].x,p[i].y);g.lineTo(p[j].x,p[j].y);g.stroke()}}requestAnimationFrame(d)})()})();
+// score + high score
+function score(r){const v=r.success?1000+Math.max(0,200-r.steps)*5:0;$("#score").textContent=String(v).padStart(4,"0");let hi=0;try{hi=+localStorage.getItem("lb_hi")||0;if(v>hi){hi=v;localStorage.setItem("lb_hi",hi)}}catch(e){}$("#hi").textContent=String(hi).padStart(4,"0");return r.success?`<div class="score">+${v} PTS${v>=hi?" · NEW HIGH SCORE":""}</div>`:""}
+try{$("#hi").textContent=String(+localStorage.getItem("lb_hi")||0).padStart(4,"0")}catch(e){}
 init();
 </script>
 </body>
