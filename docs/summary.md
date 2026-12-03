@@ -54,7 +54,7 @@ Sawyer-only meets the pre-registered +10 pp target but is not consistent across 
 varies from 10% to 34% across seeds.
 
 **What it does not show.** The CIs reflect layout uncertainty for three trained seeds, not training-seed variation. Absolute competence is
-modest (about 35% on seen combinations). The vision-only and matched-compute controls and the 5/20-demo budgets were **not run**, so the
+modest (about 26-33% mean seen-combination success on the test scenes). The vision-only and matched-compute controls were still running when this was written (the README shows the current state), and the 5/20-demo budgets were **not run**, so the
 "labels, not extra trajectories" claim rests on the shuffled and blank controls alone. Full tables, failure labels and denominators: `results/REPORT.md`.
 
 ## Side experiments
@@ -66,7 +66,7 @@ modest (about 35% on seen combinations). The vision-only and matched-compute con
 
 ## Not run
 
-Vision-only and matched-compute controls, the 5/20-demo data-efficiency curve, and the other three held-out splits.
+The 5/20-demo data-efficiency curve, and the other three held-out splits.
 
 ## A bug that invalidated the first data
 
