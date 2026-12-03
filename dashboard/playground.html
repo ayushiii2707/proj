@@ -60,7 +60,7 @@ code{background:#05040f;padding:1px 6px;font-size:12.5px;color:var(--m)}
 </style>
 </head>
 <body>
-<header><b>LANGBRIDGE ARCADE</b><span class="hs">HI <span id="hi">0000</span></span><span class="hs">SCORE <span id="score">0000</span></span><a href="index.html">◀ WORLD MAP</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">SOURCE</a></header>
+<header><b>LANGBRIDGE ARCADE</b><span class="hs">HI <span id="hi">0000</span></span><span class="hs">SCORE <span id="score">0000</span></span><a href="#" id="tourbtn">? TOUR</a><a href="index.html">◀ WORLD MAP</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">SOURCE</a></header>
 <main>
 <h1>INSERT COIN <span class="grad">▮</span></h1>
 <p class="sub">Four game modes, all running the <b>real simulator and the real trained policies</b> on your machine. Watch a robot play, put conditions head to head on the same scene, grab the controls yourself, or audit every number from the raw logs. Success scores <b>1000 + speed bonus</b>.</p>
@@ -176,6 +176,20 @@ async function audit(){const a=await api("/api/audit");const man=Object.entries(
 function score(r){const v=r.success?1000+Math.max(0,200-r.steps)*5:0;$("#score").textContent=String(v).padStart(4,"0");let hi=0;try{hi=+localStorage.getItem("lb_hi")||0;if(v>hi){hi=v;localStorage.setItem("lb_hi",hi)}}catch(e){}$("#hi").textContent=String(hi).padStart(4,"0");return r.success?`<div class="score">+${v} PTS${v>=hi?" · NEW HIGH SCORE":""}</div>`:""}
 try{$("#hi").textContent=String(+localStorage.getItem("lb_hi")||0).padStart(4,"0")}catch(e){}
 init();
+</script>
+<script src="tour.js"></script>
+<script>
+const PTOUR=[
+ {title:"WELCOME TO THE ARCADE",text:"Here you run the <b>real simulator and trained robots</b>. Quick tour: pointer shows where to click. <b>Enter</b> = next, <b>Esc</b> = skip."},
+ {title:"FOUR GAME MODES",text:"<b>Watch a robot</b> plays one policy. <b>Versus</b> runs several conditions on the same scene. <b>You drive</b> gives you the keyboard. <b>Audit</b> recounts every number from the raw logs.",target:"#tabs"},
+ {title:"PICK A SCENE",text:"Choose one of the 50 frozen test layouts and an instruction. <b>red-&gt;right</b> is the held-out combination. Pick <b>custom</b> to place the cubes yourself.",target:"#scene"},
+ {title:"PICK A PLAYER",text:"Choose a trained run: condition and training seed. Try <b>Joint · correct labels</b>, then <b>Joint · shuffled labels</b> on the same scene.",target:"#runCard"},
+ {title:"PRESS RUN",text:"The robot plays live in the real simulator. On CPU a run takes 20 s to 2 min.",target:"#go",act:()=>{}},
+ {title:"WATCH AND SCORE",text:"Frames stream here. At the end you get the referee verdict, whether it reproduces the logged result, and points: <b>1000 + a speed bonus</b> for success.",target:".view"},
+ {title:"NOW YOU",text:"Open <b>YOU DRIVE</b> for keyboard control: arrows move, Q and E go up and down, Space toggles the gripper. Good luck."}
+];
+$("#tourbtn").onclick=e=>{e.preventDefault();LBTour.start(PTOUR,"lb_tour_pg",true)};
+addEventListener("load",()=>setTimeout(()=>LBTour.start(PTOUR,"lb_tour_pg"),1800));
 </script>
 </body>
 </html>

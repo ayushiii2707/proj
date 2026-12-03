@@ -92,7 +92,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
 <body>
 <canvas id="sky"></canvas>
 <canvas id="road"></canvas>
-<div class="hud"><a class="logo" href="#t0">LANGBRIDGE</a><span class="lvl-name" id="lname">PRESS START</span><div class="xp" title="Progress"><i id="xp"></i></div><span class="coins"><b></b><span id="coins">000</span></span><button class="hbtn" id="mapbtn">MAP [M]</button><a class="hbtn go" href="playground.html">ARCADE ▶</a></div>
+<div class="hud"><a class="logo" href="#t0">LANGBRIDGE</a><span class="lvl-name" id="lname">PRESS START</span><div class="xp" title="Progress"><i id="xp"></i></div><span class="coins"><b></b><span id="coins">000</span></span><button class="hbtn" id="tourbtn">? TOUR</button><button class="hbtn" id="mapbtn">MAP [M]</button><a class="hbtn go" href="playground.html">ARCADE ▶</a></div>
 <div class="toast" id="toast"></div>
 <div class="map" id="map"><button class="hbtn close" id="mapx">CLOSE [ESC]</button><div class="lvl" style="padding-top:20px"><div style="text-align:center"><span class="chip">LEVEL SELECT</span><h2>Where to?</h2></div><div class="tiles" id="tiles"></div></div></div>
 
@@ -198,6 +198,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
 <footer>LANGBRIDGE · simulation only (robosuite / MuJoCo) · scripted-expert data · single Apple M2 · anything not shown here was not run.</footer>
 
 <script src="data.js"></script>
+<script src="tour.js"></script>
 <script>
 const D=window.DATA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NAMES={sawyer_only:["Sawyer only","baseline, no Panda data","#a49ed6"],joint_correct:["Joint · correct labels","Panda data, right instructions","#5cf2c2"],joint_shuffled:["Joint · shuffled labels","Panda data, wrong instructions","#ff6b81"],joint_blank:["Joint · blank labels","Panda data, instructions erased","#ffd23f"],vision_only:["Vision only","no language at all","#6c8cff"],sawyer_only_matched:["Sawyer only · matched compute","same update count as joint","#b583ff"]};
@@ -271,6 +272,22 @@ $("#tiles").innerHTML="";addEventListener("load",()=>{rs();scrollY=window.scroll
 $("#mapbtn").onclick=()=>$("#map").classList.add("on");$("#mapx").onclick=()=>$("#map").classList.remove("on");
 addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="m"||e.key==="M")$("#map").classList.toggle("on");if(e.key==="Escape")$("#map").classList.remove("on");
  if(e.key==="ArrowRight"||e.key==="n"){e.preventDefault();const n=Math.min(curLv+1,stops.length-1);stops[n].el.scrollIntoView({behavior:"smooth"})}if(e.key==="ArrowLeft"||e.key==="p"){e.preventDefault();const n=Math.max(curLv-1,0);stops[n].el.scrollIntoView({behavior:"smooth"})}});
+
+// ===== guided tour (plays once, replay with ? TOUR) =====
+const TOUR=[
+ {title:"WELCOME, PLAYER 1",text:"This site is a game that explains a robot-learning experiment. A 30-second tour first: watch the pointer, press <b>Enter</b> for next, <b>Esc</b> to skip."},
+ {title:"SCROLL = DRIVE",text:"Scrolling drives the rover. Watch it go: every sign on the road is a level, coins pile up, the XP bar fills.",demo:async()=>{document.documentElement.style.scrollBehavior="smooth";const t=document.querySelector("#l1").getBoundingClientRect().top+scrollY-70;window.scrollTo({top:t,behavior:"smooth"});await new Promise(r=>setTimeout(r,2600))}},
+ {title:"YOUR HUD",text:"Top bar: the level you are in, scroll progress, and coins collected. Nothing here is a score you must chase, it is just for fun.",target:".hud"},
+ {title:"LEVEL SELECT",text:"<b>MAP</b> (or press <b>M</b>) opens level select. Jump anywhere. Left and right arrow keys hop between levels too.",target:"#mapbtn",act:()=>document.querySelector("#map").classList.add("on"),undo:()=>document.querySelector("#map").classList.remove("on")},
+ {title:"THE RESULT",text:"Each bar is the success rate on the task the Sawyer never saw (red cube to the right tray). Longer is better. The diamonds are the 3 individual training seeds.",target:"#bars",scrollTo:"#bars"},
+ {title:"THE VERDICT",text:"The damage report compares correct labels against each alternative, with a 95% interval. Green means the interval stays above zero.",target:"#ctab",scrollTo:"#ctab"},
+ {title:"BOSS ROOMS",text:"The controls that test whether it is the words or just extra data. A card shows <b>BOSS LOADING</b> until its runs finish.",target:"#ctrl",scrollTo:"#ctrl"},
+ {title:"INSERT COIN",text:"<b>ARCADE</b> runs the real robots on your machine: watch one, put conditions head to head, or drive it yourself. It needs the local server (see Cheat Codes).",target:".hbtn.go"},
+ {title:"YOUR TURN",text:"That is it. Scroll, press <b>M</b>, or hit <b>ARCADE</b>. Replay this tour any time with <b>? TOUR</b>."}
+];
+TOUR.onfinish=()=>window.scrollTo({top:0,behavior:"smooth"});
+$("#tourbtn").onclick=()=>LBTour.start(TOUR,"lb_tour_index",true);
+addEventListener("load",()=>setTimeout(()=>LBTour.start(TOUR,"lb_tour_index"),900));
 </script>
 </body>
 </html>
