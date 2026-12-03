@@ -54,3 +54,18 @@ The sweep pauses before each new run while `logs/PAUSE` exists (so other GPU job
 Sweep recipe: 384-px features (36 tokens), head d=384 / 6 layers, 8,000 steps (`STEPS`, `ARCH` in `scripts/sweep.sh`).
 
 Conditions: `sawyer_only`, `joint_correct`, `joint_shuffled`, `joint_blank`, `vision_only`, `sawyer_only_matched`.
+
+## Trained checkpoints
+
+`checkpoints/` holds two trained policies (seed 17, 8,000 steps, 384-px features, head d=384 / 6 layers, 46.9 MB each):
+`joint_correct_s17_best.pt` (Panda + Sawyer data, correct labels) and `sawyer_only_s17_best.pt` (baseline), with their
+`*_train_log.json` and `text.pt` (cached instruction features). To use them with the evaluator and the arcade, copy them to where the scripts look:
+
+```bash
+mkdir -p runs/red-right/b0/joint_correct/s17 runs/red-right/b0/sawyer_only/s17 data/features_r384
+cp checkpoints/joint_correct_s17_best.pt runs/red-right/b0/joint_correct/s17/best.pt
+cp checkpoints/joint_correct_s17_train_log.json runs/red-right/b0/joint_correct/s17/train_log.json
+cp checkpoints/sawyer_only_s17_best.pt runs/red-right/b0/sawyer_only/s17/best.pt
+cp checkpoints/sawyer_only_s17_train_log.json runs/red-right/b0/sawyer_only/s17/train_log.json
+cp checkpoints/text.pt data/features_r384/text.pt
+```
