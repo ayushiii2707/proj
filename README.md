@@ -47,6 +47,7 @@ LIBERO config: run `scripts/setup_libero_config.sh` once (writes `.libero/config
 | World-model experiment (train, prediction metrics, 3-method recovery eval, latency) | `scripts/run_worldmodel.sh` |
 | Clips / split-screen demo | `python scripts/make_clips.py`; `python scripts/make_demo.py --run <run> --layouts T033,T003` |
 | Report | `python scripts/report.py` |
+| Interactive playground (run policies, compare conditions on one scene, drive the robot yourself, audit the numbers) | `python scripts/serve.py --port 8770`, open http://localhost:8770/playground.html. Run it from a normal terminal (the simulator's renderer needs a GUI session). Needs the trained checkpoints (`runs/**/best.pt`, not in git) and cached text features, so reproduce them with the sweep first |
 | Dashboard (dark, animated, generated from the logs) | `python scripts/make_dashboard_data.py`, then serve the folder: `python -m http.server 8765 --directory dashboard` and open http://localhost:8765 |
 
 The sweep pauses before each new run while `logs/PAUSE` exists (so other GPU jobs can run); `scripts/sweep.sh` otherwise resumes where it stopped.

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangBridge Playground</title>
+<style>
+:root{--bg:#07080d;--panel:#0e1018;--panel2:#141726;--line:#232842;--text:#e8eaf6;--mute:#8b90b0;--cy:#22e6ff;--vi:#9b5cff;--pk:#ff4fa3;--gr:#38f2a0;--am:#ffb84a;--rd:#ff5a6e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main{position:relative;z-index:1}
+header{display:flex;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(7,8,13,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header b{background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin-right:auto}
+header a{color:var(--mute);text-decoration:none;font-size:14px}header a:hover{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+.grad{background:linear-gradient(100deg,var(--cy),var(--vi) 45%,var(--pk));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.sub{color:var(--mute);margin:4px 0 18px;max-width:780px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+select,input[type=range]{width:100%}
+select{background:#0a0c14;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px}
+.btn{cursor:pointer;border:0;border-radius:11px;padding:10px 16px;font-weight:700;color:#06070c;background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));background-size:200% 100%;transition:.25s;width:100%;margin-top:12px}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 8px 26px rgba(155,92,255,.4)}
+.btn.s{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:wait;transform:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:14px;transition:.2s}
+.tab.on{color:#fff;border-color:var(--vi);background:rgba(155,92,255,.22);box-shadow:0 0 16px rgba(155,92,255,.3)}
+.view{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1}
+.view img{width:100%;height:100%;display:block;object-fit:contain}
+.badge{position:absolute;left:10px;top:10px;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(7,8,13,.8);border:1px solid var(--line)}
+.badge.ok{color:var(--gr);border-color:var(--gr)}.badge.bad{color:var(--rd);border-color:var(--rd)}.badge.run{color:var(--cy);border-color:var(--cy);animation:p 1.4s infinite}
+@keyframes p{50%{box-shadow:0 0 14px var(--cy)}}
+.res{margin-top:10px;font-size:14px;min-height:22px}
+.ok{color:var(--gr)}.bad{color:var(--rd)}.no{color:var(--am)}
+.note{border-left:3px solid var(--am);padding:8px 12px;background:rgba(255,184,74,.07);border-radius:0 10px 10px 0;color:#f0dcb5;font-size:13px;margin-top:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mute)}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}
+.chip.ok{border-color:var(--gr);background:rgba(56,242,160,.08)}.chip.bad{border-color:var(--rd);background:rgba(255,90,110,.08)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.key{padding:8px;text-align:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;color:var(--mute);user-select:none;transition:.1s}
+.key.down{background:rgba(34,230,255,.25);color:#fff;border-color:var(--cy)}
+.hidden{display:none}
+code{background:#05060a;padding:1px 6px;border-radius:6px;font-size:12.5px;color:#b7f5ff}
+.warn{padding:14px;border:1px dashed var(--am);border-radius:12px;color:#f0dcb5;background:rgba(255,184,74,.06)}
+.pr{height:6px;background:#0a0c14;border-radius:9px;overflow:hidden;margin-top:8px}.pr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .3s}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<header><b>LANGBRIDGE · PLAYGROUND</b><a href="index.html">← Dashboard</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">GitHub</a></header>
+<main>
+<h1><span class="grad">Test it yourself</span></h1>
+<p class="sub">This page drives the <b>real simulator and the real trained policies</b> on your machine. Pick a scene, run a robot, compare training conditions on the exact same scene, take the controls yourself, or audit every headline number from the raw logs.</p>
+
+<div id="offline" class="warn hidden"><b>Playground server not running.</b> This page needs the local simulator. In the project folder run <code>python scripts/serve.py</code> and open <code>http://localhost:8770/playground.html</code>. The <a href="index.html" style="color:var(--cy)">static dashboard</a> works without it.</div>
+
+<div id="app" class="hidden">
+<div class="tabs" id="tabs"><div class="tab on" data-t="run">Run a policy</div><div class="tab" data-t="cmp">Compare conditions</div><div class="tab" data-t="tele">Drive it yourself</div><div class="tab" data-t="aud">Audit the numbers</div></div>
+<div class="layout">
+ <div>
+  <div class="card" id="scene">
+   <h3>Scene</h3>
+   <label>Test layout</label><select id="lay"></select>
+   <label>Instruction</label><select id="ins"></select>
+   <div id="custom" class="hidden">
+    <label>Red cube x <span id="rxv"></span></label><input type="range" id="rx"><label>Red cube y <span id="ryv"></span></label><input type="range" id="ry">
+    <label>Blue cube x <span id="bxv"></span></label><input type="range" id="bx"><label>Blue cube y <span id="byv"></span></label><input type="range" id="by">
+   </div>
+   <div class="note" id="hoNote">Held-out combination: no Sawyer demo of it was ever used for training.</div>
+  </div>
+  <div class="card" style="margin-top:14px" id="runCard"><h3 id="runH">Policy</h3>
+   <div id="runSel"><label>Trained run</label><select id="run"></select></div>
+   <div id="cmpSel" class="hidden"><label>Conditions to compare (seed)</label><div id="cmpList"></div></div>
+   <button class="btn" id="go">Run</button>
+   <div class="note" id="devNote"></div>
+  </div>
+  <div class="card hidden" style="margin-top:14px" id="teleCard"><h3>Controls</h3>
+   <label>Robot</label><select id="trobot"><option>Sawyer</option><option>Panda</option></select>
+   <div class="keys" id="keys"><div class="key" data-k="q">Z up (Q)</div><div class="key" data-k="ArrowUp">X+ (↑)</div><div class="key" data-k="e">Z down (E)</div><div class="key" data-k="ArrowLeft">Y+ (←)</div><div class="key" data-k="ArrowDown">X− (↓)</div><div class="key" data-k="ArrowRight">Y− (→)</div></div>
+   <div class="keys" style="grid-template-columns:1fr 1fr"><div class="key" data-k=" " id="gripk">Gripper: open (Space)</div><div class="key" data-k="Shift">Fine (hold Shift)</div></div>
+   <button class="btn" id="tstart">Start / restart</button>
+   <div class="note">Goal: put the instructed cube in its tray, release it, and keep it still for 10 steps within 200 steps. The same referee that scores the robots scores you. Click the picture first so the keys register.</div>
+  </div>
+ </div>
+ <div>
+  <div id="pRun">
+   <div class="card"><div class="view" id="v0"><img id="img0" alt="simulator view"><span class="badge" id="b0">preview</span></div>
+    <div class="pr"><i id="pr0"></i></div><div class="res" id="res0"></div></div>
+  </div>
+  <div id="pCmp" class="hidden"><div class="grid" id="cmpGrid"></div></div>
+  <div id="pAud" class="hidden"><div class="card"><h3>Recomputed from raw rollout logs</h3><div id="audBody">loading…</div></div></div>
+ </div>
+</div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s); let META=null, mode="run", busy=false, PRE=null;
+async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});if(!r.ok){let e={};try{e=await r.json()}catch(_){}throw new Error(e.error||r.status)}return r.json()}
+const LBL={sawyer_only:"Sawyer only",joint_correct:"Joint · correct labels",joint_shuffled:"Joint · shuffled labels",joint_blank:"Joint · blank labels",vision_only:"Vision only",sawyer_only_matched:"Sawyer only · matched compute"};
+const name=r=>`${LBL[r.condition]||r.condition} · seed ${r.seed}`;
+const lays=()=>$("#lay").value, ins=()=>$("#ins").value;
+function payload(extra={}){const o={layout_id:lays(),instruction:ins(),...extra};if(lays()==="custom"){o.custom=true;o.red=[val("rx"),val("ry")];o.blue=[val("bx"),val("by")]}return o}
+async function init(){
+ try{META=await api("/api/meta")}catch(e){$("#offline").classList.remove("hidden");return}
+ $("#app").classList.remove("hidden");
+ $("#lay").innerHTML=META.layouts.map(l=>`<option>${l.id}</option>`).join("")+"<option value='custom'>custom (place the cubes)</option>";
+ $("#ins").innerHTML=META.instructions.map(i=>`<option ${i===META.heldout?"selected":""}>${i}</option>`).join("");
+ const S=META.spawn,cfg={rx:S.x,ry:S.y,bx:S.x,by:S.y};
+ for(const k in cfg){const e=$("#"+k);e.min=0;e.max=1000;e.value=500;e._lo=cfg[k][0];e._hi=cfg[k][1]}
+ $("#run").innerHTML=META.runs.map(r=>`<option value="${r.run}">${name(r)}</option>`).join("")||"<option value=''>no trained runs found</option>";
+ const want=["sawyer_only","joint_correct","joint_shuffled","joint_blank"];
+ $("#cmpList").innerHTML=META.runs.filter(r=>r.seed===17).map(r=>`<label style="display:flex;gap:8px;align-items:center;color:var(--text);margin:6px 0"><input type="checkbox" value="${r.run}" ${want.includes(r.condition)?"checked":""}> ${name(r)}</label>`).join("");
+ $("#devNote").textContent=`Policy runs on ${META.device.toUpperCase()}.`+(META.training_running?" A training job is running, so CPU is used: a rollout takes about a minute or two. Results can differ slightly from the recorded ones (float32 here vs float16 in the experiments).":" Rollout takes a few seconds on the GPU.");
+ $("#lay").onchange=$("#ins").onchange=()=>{preview();note()};
+ ["rx","ry","bx","by"].forEach(k=>$("#"+k).oninput=()=>{upd();clearTimeout(PRE);PRE=setTimeout(preview,250)});
+ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setMode(t.dataset.t));
+ $("#go").onclick=go; $("#tstart").onclick=teleStart; upd(); note(); preview(); setMode("run");
+}
+function upd(){for(const k of ["rx","ry","bx","by"]){const e=$("#"+k);$("#"+k+"v").textContent=(e._lo+(e.value/1000)*(e._hi-e._lo)).toFixed(3)+" m"}}
+function val(id){const e=$("#"+id);return e._lo+(e.value/1000)*(e._hi-e._lo)}
+function note(){$("#custom").classList.toggle("hidden",lays()!=="custom");$("#hoNote").style.display=ins()===META.heldout?"block":"none"}
+async function preview(){try{const r=await api("/api/preview",payload());$("#img0").src="data:image/jpeg;base64,"+r.frame}catch(e){$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}}
+function setMode(m){mode=m;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.t===m));
+ $("#pRun").classList.toggle("hidden",m==="cmp"||m==="aud");$("#pCmp").classList.toggle("hidden",m!=="cmp");$("#pAud").classList.toggle("hidden",m!=="aud");
+ $("#scene").classList.toggle("hidden",m==="aud");$("#runCard").classList.toggle("hidden",m==="tele"||m==="aud");$("#teleCard").classList.toggle("hidden",m!=="tele");
+ $("#runSel").classList.toggle("hidden",m!=="run");$("#cmpSel").classList.toggle("hidden",m!=="cmp");$("#runH").textContent=m==="cmp"?"Conditions":"Policy";
+ $("#go").textContent=m==="cmp"?"Run all on this scene":"Run";
+ if(m==="aud")audit(); if(m!=="tele"){teleStop()} }
+// ---- run a rollout, stream frames
+function runJob(body,img,badge,bar){return new Promise(async(ok,fail)=>{let r;try{r=await api("/api/rollout",body)}catch(e){return fail(e)}
+ let cur=0,buf=[],done=null,last=0;badge.className="badge run";badge.textContent="queued";
+ const play=setInterval(()=>{if(buf.length){img.src="data:image/jpeg;base64,"+buf.shift()}else if(done){clearInterval(play);ok(done)}},45);
+ (async function poll(){try{const j=await api(`/api/job/${r.job}?cursor=${cur}`);cur=j.next;buf.push(...j.frames);badge.textContent=j.status==="running"?`step ${j.step}/${META.horizon}`:j.status;if(bar)bar.style.width=(100*j.step/META.horizon)+"%";
+  if(j.status==="error"){clearInterval(play);return fail(new Error(j.error))}
+  if(j.status==="done"){done=j;return}setTimeout(poll,350)}catch(e){clearInterval(play);fail(e)}})()})}
+function verdict(j){const r=j.result,s=r.success;let t=s?`<span class="ok"><b>Success</b></span> in ${r.steps} steps`:`<span class="bad"><b>Failed</b></span> (${r.primary.replace("_"," ")}) after ${r.steps} steps`;t+=` · ${r.seconds}s on ${r.device}`;
+ if(j.recorded){const same=j.recorded.success===s;t+=`<br><span class="${same?"ok":"no"}">Recorded result in the experiment logs: ${j.recorded.success?"success":"failed ("+j.recorded.primary.replace("_"," ")+")"}, ${j.recorded.steps} steps. ${same?"Your live run reproduces it.":"Differs from the log (device/precision or the scene changed)."}</span>`}return t}
+async function go(){if(busy)return;busy=true;$("#go").disabled=true;
+ try{ if(mode==="run"){const run=$("#run").value;if(!run)throw new Error("no trained run found; train one first");$("#res0").textContent="running…";
+   const j=await runJob(payload({run}),$("#img0"),$("#b0"),$("#pr0"));$("#b0").className="badge "+(j.result.success?"ok":"bad");$("#b0").textContent=j.result.success?"success":"fail";$("#res0").innerHTML=verdict(j)}
+  else if(mode==="cmp"){const runs=[...document.querySelectorAll("#cmpList input:checked")].map(x=>x.value);if(!runs.length)throw new Error("tick at least one condition");
+   $("#cmpGrid").innerHTML=runs.map((r,i)=>`<div class="card"><b style="font-size:13px">${name(META.runs.find(x=>x.run===r))}</b><div class="view" style="margin-top:8px"><img id="ci${i}" alt=""><span class="badge" id="cb${i}">waiting</span></div><div class="pr"><i id="cp${i}"></i></div><div class="res" id="cr${i}"></div></div>`).join("");
+   for(let i=0;i<runs.length;i++){const j=await runJob(payload({run:runs[i]}),$("#ci"+i),$("#cb"+i),$("#cp"+i));$("#cb"+i).className="badge "+(j.result.success?"ok":"bad");$("#cb"+i).textContent=j.result.success?"success":"fail";$("#cr"+i).innerHTML=verdict(j)}}
+ }catch(e){const t=mode==="cmp"?$("#cmpGrid"):$("#res0");t.insertAdjacentHTML("beforeend",`<div class="res bad">${e.message}</div>`)}
+ busy=false;$("#go").disabled=false}
+// ---- teleop
+let T=null,keys=new Set(),grip=-1,tbusy=false,timer=null;
+async function teleStart(){teleStop();try{const r=await api("/api/tele/start",payload({robot:$("#trobot").value}));T=r.session;grip=-1;$("#gripk").textContent="Gripper: open (Space)";$("#img0").src="data:image/jpeg;base64,"+r.frame;$("#b0").className="badge run";$("#b0").textContent="your turn";$("#res0").textContent="Use the keys. Click the picture first.";$("#pr0").style.width="0";
+ timer=setInterval(tick,70)}catch(e){$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}}
+function teleStop(){if(timer)clearInterval(timer);timer=null;T=null}
+async function tick(){if(!T||tbusy)return;const f=keys.has("Shift")?.3:1;const a=[(keys.has("ArrowUp")?1:0)-(keys.has("ArrowDown")?1:0),(keys.has("ArrowLeft")?1:0)-(keys.has("ArrowRight")?1:0),(keys.has("q")?1:0)-(keys.has("e")?1:0)].map(v=>v*f);a.push(grip);
+ tbusy=true;try{const r=await api("/api/tele/step",{session:T,action:a});if(r.frame)$("#img0").src="data:image/jpeg;base64,"+r.frame;$("#pr0").style.width=(100*(r.step||0)/META.horizon)+"%";$("#b0").textContent=`step ${r.step||0}/${META.horizon}`;
+  if(r.done){const s=r.result;teleStop();$("#b0").className="badge "+(s.success?"ok":"bad");$("#b0").textContent=s.success?"you did it":"fail";$("#res0").innerHTML=s.success?`<span class="ok"><b>Success</b></span> in ${s.steps} steps. Try the held-out instruction on the other robot.`:`<span class="bad"><b>Failed</b></span> (${s.primary.replace("_"," ")}). The robots fail the same way about two times in three.`}}catch(e){teleStop();$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}tbusy=false}
+addEventListener("keydown",e=>{if(mode!=="tele")return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ if(k===" "){if(!e.repeat){grip=grip<0?1:-1;$("#gripk").textContent=grip>0?"Gripper: closed (Space)":"Gripper: open (Space)"}return}keys.add(k);document.querySelectorAll(`.key[data-k="${k}"]`).forEach(x=>x.classList.add("down"))});
+addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);document.querySelectorAll(`.key[data-k="${k}"]`).forEach(x=>x.classList.remove("down"))});
+document.querySelectorAll(".key").forEach(x=>{const k=x.dataset.k;if(k===" "){x.onclick=()=>{grip=grip<0?1:-1;x.textContent=grip>0?"Gripper: closed (Space)":"Gripper: open (Space)"};return}x.onpointerdown=()=>{keys.add(k);x.classList.add("down")};["pointerup","pointerleave"].forEach(ev=>x.addEventListener(ev,()=>{keys.delete(k);x.classList.remove("down")}))});
+// ---- audit
+async function audit(){const a=await api("/api/audit");const man=Object.entries(a.manifests).map(([f,h])=>{const ok=h===a.expected[f];return `<tr><td>${f}</td><td><code>${h.slice(0,24)}…</code></td><td><span class="chip ${ok?"ok":"bad"}">${ok?"matches the hash recorded at collection":"DIFFERENT"}</span></td></tr>`}).join("");
+ const rows=a.rows.map(r=>{const c=r.file.replace("test_Sawyer_red-right_b0_","").replace(".jsonl","");return `<tr><td>${c}</td><td>${r.n}</td><td><b>${r.held}/${r.held_n}</b> (${(100*r.held/r.held_n).toFixed(1)}%)</td><td>${r.seen}/${r.seen_n}</td><td><code>${r.sha256}</code></td></tr>`}).join("");
+ $("#audBody").innerHTML=`<p class="sub" style="margin-bottom:8px">Counted right now from <code>results/rollouts/*.jsonl</code>, one row per rollout. Compare with the report and dashboard.</p><table><tr><th>Run</th><th>Rollouts</th><th>Held-out success</th><th>Seen success</th><th>File hash</th></tr>${rows}</table><h3 style="margin:18px 0 8px">Data manifests</h3><table><tr><th>File</th><th>SHA-256</th><th>Check</th></tr>${man}</table>`}
+// bg
+(function(){const c=$("#bg"),g=c.getContext("2d");let w,h,p=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight;p=Array.from({length:50},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}rs();addEventListener("resize",rs);
+ (function d(){g.clearRect(0,0,w,h);p.forEach(a=>{a.x=(a.x+a.vx+w)%w;a.y=(a.y+a.vy+h)%h;g.fillStyle="rgba(34,230,255,.5)";g.fillRect(a.x,a.y,1.6,1.6)});for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const dd=Math.hypot(p[i].x-p[j].x,p[i].y-p[j].y);if(dd<120){g.strokeStyle=`rgba(155,92,255,${.22*(1-dd/120)})`;g.beginPath();g.moveTo(p[i].x,p[i].y);g.lineTo(p[j].x,p[j].y);g.stroke()}}requestAnimationFrame(d)})()})();
+init();
+</script>
+</body>
+</html>
