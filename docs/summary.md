@@ -1,4 +1,4 @@
-# LangBridge: research summary (status as of 2026-12-02, work in progress)
+# LangBridge: research summary (status as of 2026-12-03)
 
 **Hypothesis.** Correctly labelled Panda demos of *red cube → right tray* let a Sawyer that never saw that
 combination execute it. The pre-registered competing explanation is that extra source trajectories help
@@ -35,15 +35,38 @@ Panda data and the keypoint branch did **not** help. Failed grasps close a media
 diversity is the leading, untested explanation. The sweep therefore runs at ~37% seen-combination competence, a stated limitation:
 the held-out comparison has a low ceiling and its power is limited.
 
-## Main experiment
+## Main experiment (primary stage complete: 4 conditions × 3 seeds × 50 test layouts)
 
-The pre-registered sweep (conditions 1–5 × seeds 17/29/43 × 50 test layouts, then the 5/20-demo budgets) is running with
-`scripts/sweep.sh`. **Results are in `results/REPORT.md`, generated from the rollout logs. Anything not yet in that report was not run.**
+Held-out Sawyer combination **red → right**, 0 target demos, success on 50 frozen test layouts (seeds 17 / 29 / 43):
+
+| Condition | Per seed | Mean |
+|---|---|---|
+| Sawyer only | 20% / 10% / 34% | 21.3% |
+| Joint, correct source labels | 32% / 32% / 34% | **32.7%** |
+| Joint, shuffled source labels | 14% / 0% / 6% | 6.7% |
+| Joint, blank source labels | 16% / 26% / 6% | 16.0% |
+
+Paired layout-bootstrap contrasts (joint-correct minus X, pooled over seeds, 95% CI): vs Sawyer-only **+11.3 pp [+2.0, +20.7]**;
+vs shuffled **+26.0 pp [+17.3, +35.3]**; vs blank **+16.7 pp [+8.0, +25.3]**.
+
+**What this supports.** Correct labels beat both wrong and missing labels, and wrong labels are worse than no Panda data. The gain over
+Sawyer-only meets the pre-registered +10 pp target but is not consistent across seeds (per-seed +12, +22, 0 pp) and Sawyer-only itself
+varies from 10% to 34% across seeds.
+
+**What it does not show.** The CIs reflect layout uncertainty for three trained seeds, not training-seed variation. Absolute competence is
+modest (about 35% on seen combinations). The vision-only and matched-compute controls and the 5/20-demo budgets were **not run**, so the
+"labels, not extra trajectories" claim rests on the shuffled and blank controls alone. Full tables, failure labels and denominators: `results/REPORT.md`.
+
+## Side experiments
+
+- **LoRA ablation** (reduced 1,500-step matched schedule, seed 17, dev layouts): LoRA on the vision encoder gave dev action Huber 0.0748 vs 0.0760 frozen
+  and 0/30 vs 2/30 closed-loop seen success, at about 4× the training time. No benefit observed at this scale; not a claim about LoRA in general.
+- **World model** (blue → right, disturbed cube): predicts held-out future latents better than copying the current frame (26–67% lower error), but reranking
+  candidates with it did **not** improve recovery (VLA 7/50, VLA + WM 4/50, shuffled-action WM 7/50; CIs include zero).
 
 ## Not run
 
-The LoRA ablation (needs an online, trainable vision encoder; not built) and the world-model recovery experiment (its precondition,
-a working main comparison, was not met). The other three held-out splits.
+Vision-only and matched-compute controls, the 5/20-demo data-efficiency curve, and the other three held-out splits.
 
 ## A bug that invalidated the first data
 
@@ -57,3 +80,4 @@ earlier data, features, runs and pilot numbers were discarded and regenerated (d
 - Fusion is late (frozen image and text encoded separately, fused by a trained head), unlike SmolVLA's joint prefix.
 - Compute is one Apple M2 (8 GB, MPS). A power loss interrupted one dev run.
 - Recipe selection used one seed and 30 rollouts per setting.
+- Sawyer training data has only 40 layouts, which likely caps competence.

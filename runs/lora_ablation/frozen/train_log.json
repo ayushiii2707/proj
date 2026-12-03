@@ -1,0 +1,111 @@
+{
+ "args": {
+  "mode": "frozen",
+  "out": "runs/lora_ablation/frozen",
+  "seed": 17,
+  "steps": 1500,
+  "bs_s": 8,
+  "bs_p": 8,
+  "lr": 0.001,
+  "lora_lr": 0.0003,
+  "r": 8,
+  "alpha": 16,
+  "verify_reload": null,
+  "dev_stride": 6,
+  "condition": "joint_correct",
+  "heldout": "red,right",
+  "budget": 0
+ },
+ "trainable_head": 11727752,
+ "trainable_lora": 0,
+ "curve": [
+  {
+   "step": 100,
+   "train_loss": 0.23784427344799042,
+   "t": 98.62472486495972
+  },
+  {
+   "step": 200,
+   "train_loss": 0.18199962377548218,
+   "t": 257.6286950111389
+  },
+  {
+   "step": 300,
+   "train_loss": 0.17642317712306976,
+   "t": 376.91791796684265
+  },
+  {
+   "step": 400,
+   "train_loss": 0.10473038256168365,
+   "t": 494.9225080013275
+  },
+  {
+   "step": 500,
+   "train_loss": 0.12849591672420502,
+   "t": 611.9425978660583
+  },
+  {
+   "step": 600,
+   "train_loss": 0.07823986560106277,
+   "t": 727.6920869350433
+  },
+  {
+   "step": 700,
+   "train_loss": 0.11129112541675568,
+   "t": 843.8168659210205
+  },
+  {
+   "step": 800,
+   "train_loss": 0.08695721626281738,
+   "t": 961.2519679069519
+  },
+  {
+   "step": 900,
+   "train_loss": 0.12849469482898712,
+   "t": 1077.3434360027313
+  },
+  {
+   "step": 1000,
+   "train_loss": 0.08145840466022491,
+   "t": 1193.4156358242035
+  },
+  {
+   "step": 1100,
+   "train_loss": 0.0951283872127533,
+   "t": 1308.038489818573
+  },
+  {
+   "step": 1200,
+   "train_loss": 0.09224486351013184,
+   "t": 1425.3238399028778
+  },
+  {
+   "step": 1300,
+   "train_loss": 0.07512666285037994,
+   "t": 1543.8074407577515
+  },
+  {
+   "step": 1400,
+   "train_loss": 0.08662093430757523,
+   "t": 1659.1659257411957
+  },
+  {
+   "step": 1500,
+   "train_loss": 0.12071096897125244,
+   "t": 1773.3703517913818
+  }
+ ],
+ "checks": {},
+ "dev_seen_huber": 0.07601261137038667,
+ "optimizer_steps": 1500,
+ "samples_per_step": 16,
+ "wall_s": 1856.2320818901062,
+ "gpu_hours": 0.5156200227472517,
+ "peak_mps_driver_gb": 2.265472412109375,
+ "trainable_total": 11727752,
+ "condition": "joint_correct",
+ "seed": 17,
+ "heldout": "red,right",
+ "budget": 0,
+ "note": "reduced schedule; wall-clock shared the GPU with the main sweep, so times are inflated"
+}

@@ -1,6 +1,6 @@
 # LangBridge: cross-robot language transfer (Panda → Sawyer)
 
-> Status: work in progress. See [docs/summary.md](docs/summary.md) for what has and has not been measured.
+> Status: primary experiment complete (3 seeds); controls and demo-efficiency runs not run. See [docs/summary.md](docs/summary.md).
 
 Question: can a Sawyer execute an instruction combination it has never seen on its own body
 (red cube → right tray) after that combination was demonstrated only on a Franka Panda? And is any gain
@@ -42,6 +42,13 @@ LIBERO config: run `scripts/setup_libero_config.sh` once (writes `.libero/config
 | Full sweep (train + eval) | `scripts/sweep.sh` |
 | Closed-loop evaluation | `python scripts/evaluate.py --run runs/red-right/b0/joint_correct/s17` |
 | Latency | `python scripts/latency.py runs/red-right/b0/joint_correct/s17` |
+| LoRA ablation (frozen vs LoRA, reduced matched schedule) | `scripts/run_lora_ablation.sh` |
+| World-model data (rollouts with mistakes, recovery and the cube-shift disturbance) | `python scripts/collect_wm.py` then `XEMB_RES=384 python scripts/cache_features.py --manifest data/manifests/wm_episodes.json` |
+| World-model experiment (train, prediction metrics, 3-method recovery eval, latency) | `scripts/run_worldmodel.sh` |
+| Clips / split-screen demo | `python scripts/make_clips.py`; `python scripts/make_demo.py --run <run> --layouts T033,T003` |
 | Report | `python scripts/report.py` |
+
+The sweep pauses before each new run while `logs/PAUSE` exists (so other GPU jobs can run); `scripts/sweep.sh` otherwise resumes where it stopped.
+Sweep recipe: 384-px features (36 tokens), head d=384 / 6 layers, 8,000 steps (`STEPS`, `ARCH` in `scripts/sweep.sh`).
 
 Conditions: `sawyer_only`, `joint_correct`, `joint_shuffled`, `joint_blank`, `vision_only`, `sawyer_only_matched`.

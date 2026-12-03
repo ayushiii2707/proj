@@ -238,6 +238,64 @@ def main(pilot_note=None):
                 x_.set_xlabel("Sawyer demos of held-out combination"); x_.set_ylabel("%"); x_.set_xticks([0, 5, 20]); x_.set_ylim(-3, 103); x_.grid(alpha=.3)
             ax[0].legend(fontsize=7); fig.tight_layout(); fig.savefig("results/data_efficiency.png", dpi=130)
             P("\n![data efficiency](data_efficiency.png)\n")
+    # ---------------- LoRA ablation
+    P("## E. LoRA ablation (frozen backbone vs LoRA on the vision encoder)\n")
+    la = {m: f"runs/lora_ablation/{m}" for m in ("frozen", "lora")}
+    if all(os.path.exists(f"{d}/train_log.json") for d in la.values()):
+        P("Matched joint model (Panda+Sawyer, correct labels, 0 held-out demos), seed 17. Both arms run the same online pipeline, head (d=384, 6 layers), data, sample streams and a "
+          "**reduced schedule** (1,500 steps, 8 Sawyer + 8 Panda frames per step); the only difference is rank-8 LoRA adapters on the vision encoder's q/k/v/out projections "
+          "(48 modules). The full 8k-step recipe was not run online because it is not feasible on this machine. Wall-clock times shared the GPU with other jobs at times and are upper bounds.\n")
+        P("| | Frozen | LoRA |\n|---|---|---|")
+        LG = {m: json.load(open(f"{d}/train_log.json")) for m, d in la.items()}
+        def cell(f): return " | ".join(f(LG[m]) for m in ("frozen", "lora"))
+        P("| Trainable params (head + LoRA) | " + cell(lambda g: f"{g['trainable_head']:,} + {g['trainable_lora']:,} = {g['trainable_total']:,}") + " |")
+        P("| Optimizer steps / samples per step | " + cell(lambda g: f"{g['optimizer_steps']} / {g['samples_per_step']}") + " |")
+        P("| Peak MPS driver memory | " + cell(lambda g: f"{g['peak_mps_driver_gb']:.2f} GB") + " |")
+        P("| Wall-clock / GPU-hours | " + cell(lambda g: f"{g['wall_s']/60:.1f} min / {g['gpu_hours']:.2f} h") + " |")
+        P("| Dev seen-combination action Huber (offline) | " + cell(lambda g: f"{g['dev_seen_huber']:.4f}") + " |")
+        ev = {}
+        for m in la:
+            f = f"results/rollouts/dev_Sawyer_lora_ablation_{m}.jsonl"
+            if os.path.exists(f):
+                rr = [json.loads(l) for l in open(f)]; se = [r for r in rr if not r["is_heldout"]]; ev[m] = frac(sum(r["success"] for r in se), len(se))
+        P("| Closed-loop dev seen-combination success | " + " | ".join(ev.get(m, "Not run") for m in ("frozen", "lora")) + " |")
+        P("| Fresh-process checkpoint reload | " + " | ".join(("OK (max abs output diff %.1e)" % json.load(open(f"{d}/reload_check.json"))["max_abs_diff"]) if os.path.exists(f"{d}/reload_check.json") else "Not run" for d in la.values()) + " |")
+        P("\nLoRA checks: " + json.dumps(LG["lora"]["checks"]) + "\n")
+        P("The schedule is far shorter than the main recipe, so both arms sit near the floor in closed loop; the offline action error is the more informative comparison, and neither is a test-set result.\n")
+    else:
+        P("**Not run** (or not finished).\n")
+    # ---------------- world model
+    P("## F. World-model recovery experiment\n")
+    wsum = "results/worldmodel/summary.json"
+    if os.path.exists(wsum):
+        W = json.load(open(wsum)); pm = W["prediction"]["meta"]
+        P(f"One Sawyer task (blue cube → right tray, a seen combination, chosen before any test run), one trained VLA (`runs/dev/D_joint_r384_d384_8k`, the dev-selected joint model), "
+          f"the 50 frozen test layouts. **Disturbance (pre-registered):** at control step 12, if the instructed cube is untouched and on the table, shift it 7 cm along y toward the table "
+          f"centre (keeps it inside the spawn region). It fired in {W['methods']['vla']['disturbance_fired']} rollouts for every method; start-state hash, trigger, displacement and the fired flag are in `results/worldmodel/recovery_rollouts.jsonl`.\n")
+        P(f"**Dynamics model.** Latents are SmolVLM2 visual tokens reduced by a per-token PCA fit on training layouts only ({pm['latent_dim']}-d). Training data: {pm['train_episodes']} episodes / {pm['train_frames']:,} frames "
+          f"(clean demos on the Sawyer training layouts plus 150 rollouts on new layouts with action noise, action-variation bursts and the disturbance); evaluated on {pm['heldout_episodes']} held-out rollouts on the test layouts ({pm['heldout_frames']:,} frames). "
+          "Prediction error (standardised latent MSE; lower is better):\n")
+        P("| Horizon | Last observation | Real model | Shuffled-action-trained model | Real model fed shuffled actions | Real vs last obs |\n|---|---|---|---|---|---|")
+        for h, r in W["prediction"]["held_out_prediction"].items():
+            P(f"| {h} (n={r['n']:,}) | {r['last_observation_mse']:.3f} | {r['real_mse']:.3f} | {r['shuffled_trained_mse']:.3f} | {r['real_model_with_shuffled_test_actions_mse']:.3f} | {100*r['real_vs_last_obs']:.0f}% lower error |")
+        P("\n**Closed-loop recovery** (replanning every 4 steps from fresh camera frames; WM variants rerank 8 candidates by predicted-latent distance 8 steps ahead to an instruction-specific goal latent):\n")
+        P("| Method | Recovery success | Failures | Candidates | WM scoring ms/call (batched) |\n|---|---|---|---|---|")
+        nm = dict(vla="VLA alone", wm_real="VLA + real world model", wm_shuffled="VLA + shuffled-action world model")
+        for m, v in W["methods"].items():
+            P(f"| {nm[m]} | {v['success']} | {v['failures']} | {v['candidates']} | {v['wm_ms_per_call_batched']:.2f} |")
+        P("\nPaired differences in percentage points (95% CI from resampling whole layouts, 10,000 draws):\n")
+        P("| Contrast | Difference | 95% CI | layouts where only the first succeeded / only the second |\n|---|---|---|---|")
+        for k, v in W["paired"].items():
+            P(f"| {k} | {v['diff_pp']:+.1f} | [{v['ci95'][0]:+.1f}, {v['ci95'][1]:+.1f}] | {v['only_first']} / {v['only_second']} |")
+        lt = W["latency_batch1"]
+        P(f"\nLatency per replanning call, batch 1, after {lt['vla']['warmup']} warm-ups, {lt['vla']['n']} timed calls ({lt['hardware']}): VLA alone p50 {lt['vla']['p50_ms']:.1f} ms / p95 {lt['vla']['p95_ms']:.1f} ms; VLA + 8-candidate world-model reranking p50 {lt['vla_plus_wm']['p50_ms']:.1f} ms / p95 {lt['vla_plus_wm']['p95_ms']:.1f} ms.\n")
+        P("**What this supports.** The world model predicts held-out future latents better than copying the current frame, and its error rises when its actions are scrambled, so it uses the actions. "
+          "It did **not** improve recovery: the reranked policy was no better than the VLA alone (differences are within noise on 50 layouts with only 4–7 successes per method). "
+          "A plausible reason is that distance to a final-frame goal latent is a weak progress signal at an 8-step horizon; this was not tested. The base VLA itself recovers only about 14% of the time.\n")
+        P("Representative clips (same layout, three methods): `results/worldmodel/clips/recovery_T003_mixed.mp4`, failure: `results/worldmodel/clips/recovery_T011_failure.mp4`.\n")
+        P("Planning approach adapted from action-conditioned latent planning with learned video-prediction models (Finn & Levine, 2017, arXiv:1610.00696); the candidate generator and goal representation are simple fixed choices.\n")
+    else:
+        P("**Not run**\n")
     # ---------------- compute
     P("## D. Compute\n")
     P("| Run | Trainable params | Optimizer steps | Samples/step | Best step (dev) | Wall-clock (min) | Held-out action Huber (diag.) |\n|---|---|---|---|---|---|---|")
@@ -246,6 +304,8 @@ def main(pilot_note=None):
         if "_invalid" in f or "libero_finetune" in f or "overfit" in f:
             continue
         g = json.load(open(f))
+        if "lora_ablation" in f:   # separate schedule/log format; reported in section E
+            continue
         if g.get("partial") or "wall_s" not in g:
             P(f"| {f.replace('runs/','').replace('/train_log.json','')} (interrupted, partial) | n/a | {g.get('optimizer_steps','n/a')} | n/a | {g.get('best_step','n/a')} | n/a | n/a |")
             continue

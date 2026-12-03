@@ -1,0 +1,6 @@
+{
+ "run": "runs/lora_ablation/lora",
+ "max_abs_diff": 0.0,
+ "reload_ok": true,
+ "lora": true
+}

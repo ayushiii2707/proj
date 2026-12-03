@@ -38,6 +38,8 @@ def main():
     ap.add_argument("--n_layouts", type=int, default=None)
     ap.add_argument("--group", type=int, default=3, help="layouts per lockstep group")
     ap.add_argument("--robot", default="Sawyer")
+    ap.add_argument("--only", default="", help="comma list of layout ids to evaluate (default: the first n_layouts)")
+    ap.add_argument("--tag_suffix", default="")
     ap.add_argument("--save_video", default=None, help="comma list of layout ids to save frames for")
     a = ap.parse_args()
     log = json.load(open(f"{a.run}/train_log.json"))
@@ -45,15 +47,23 @@ def main():
     heldout = tuple(log["args"]["heldout"].split(","))
     budget = log["args"]["budget"]
     lays = json.load(open("data/manifests/eval_layouts.json"))[a.split][: a.n_layouts]
+    if a.only:
+        lays = [L for L in json.load(open("data/manifests/eval_layouts.json"))[a.split] if L["layout_id"] in set(a.only.split(","))]
     text = torch.load(f"{FEAT_DIR}/text.pt")
     tt, tm = text["tokens"].float(), text["mask"]
     bb = FrozenBackbone(device=DEV)
     pol = load_policy(f"{a.run}/{a.ckpt}")
+    _ck = torch.load(f"{a.run}/{a.ckpt}", map_location="cpu")
+    if "lora_state" in _ck:   # LoRA-ablation checkpoints: re-attach the adapters to the vision encoder
+        from scripts.train_lora import add_lora
+        add_lora(bb, _ck["lora_cfg"]["r"], _ck["lora_cfg"]["alpha"]); bb.vlm.vision_model.load_state_dict(_ck["lora_state"], strict=False)
     emb_id = int(a.robot == "Sawyer")
     envs = [TwoCubeTrays(a.robot, img_size=384) for _ in range(a.group * 4)]
     tag = f"{a.split}_{a.robot}_{a.run.replace('runs/', '').replace('/', '_')}"
-    os.makedirs("results/rollouts", exist_ok=True)
-    out_path = f"results/rollouts/{tag}.jsonl"
+    tag += a.tag_suffix
+    outdir = "results/aux_rollouts" if a.tag_suffix else "results/rollouts"   # auxiliary runs (demo clips) never mix into the main results
+    os.makedirs(outdir, exist_ok=True)
+    out_path = f"{outdir}/{tag}.jsonl"
     vids = set((a.save_video or "").split(",")) - {""}
     rows, t0 = [], time.time()
     for g in range(0, len(lays), a.group):

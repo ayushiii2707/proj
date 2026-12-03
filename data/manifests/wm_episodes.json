@@ -1,0 +1,7011 @@
+{
+ "created": "2026-12-02 13:54:12",
+ "expert_noise": 0.35,
+ "fire_step": 12,
+ "displacement_m": 0.07,
+ "n_train": 150,
+ "n_heldout": 50,
+ "disturbance_fired": 200,
+ "episodes": [
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W000",
+   "seed": 500000,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W000_red_left.npz",
+   "sha256": "f75171ee07875c1843b6b6a275d4dc0c53781cfe33138cf3126ea55a3642414b",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W000",
+    "init_state_hash": "c8d499b9cb17bb64",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14921,
+     -0.05151,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14921,
+     0.018490000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W001",
+   "seed": 500001,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W001_red_right.npz",
+   "sha256": "22fc11a53f49452d6c8264e900a9466536c554f6e1135d8ac6da54a389a8828f",
+   "T": 132,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W001",
+    "init_state_hash": "3d16216cf36e0340",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.05239,
+     0.01175,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05239,
+     -0.05825000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W002",
+   "seed": 500002,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W002_blue_left.npz",
+   "sha256": "3a2f38567b1f1df9a58f54cb85621232f9c085fbcf118e739f153d84ac385342",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W002",
+    "init_state_hash": "dadab07ccd315414",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.05276,
+     0.04615,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05276,
+     -0.02385000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W003",
+   "seed": 500003,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W003_blue_right.npz",
+   "sha256": "6982e5945040443dcf520e0736d9dd12ffac537d7e0481c22677186c92a62e9d",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W003",
+    "init_state_hash": "2edca601d031cc54",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.0354,
+     -0.04036,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0354,
+     0.029640000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W004",
+   "seed": 500004,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W004_red_left.npz",
+   "sha256": "75c193cd69d391c0ee3c31b5baff953ebf6a72ce7b2924bbe57977570332bb5e",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W004",
+    "init_state_hash": "69f7adcd597c2922",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.02607,
+     0.02015,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02607,
+     -0.049850000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W005",
+   "seed": 500005,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W005_red_right.npz",
+   "sha256": "dd797b1ee5a072b25cf7ac911aaf3ba5afacf2b5134e35f6150f8bd13a7e4ead",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W005",
+    "init_state_hash": "9614204703f81bd3",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.00646,
+     0.01737,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00646,
+     -0.05263000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W006",
+   "seed": 500006,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W006_blue_left.npz",
+   "sha256": "3bdb08022720917ccfd0f7eb7e2605d6e2244bde9cd519d9822279b52edff6fd",
+   "T": 136,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W006",
+    "init_state_hash": "3525acda92fd03e1",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.11894,
+     0.03874,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11894,
+     -0.03126000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W007",
+   "seed": 500007,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W007_blue_right.npz",
+   "sha256": "a45f04395f295ddabb0d4fc3d328bf0cfa6bc3ca77aac4e31c9bf1abce8fc480",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W007",
+    "init_state_hash": "fc1bab3c64b78669",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.06446,
+     0.11087,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06446,
+     0.04086999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W008",
+   "seed": 500008,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W008_red_left.npz",
+   "sha256": "4b56deaa04d45bbe1298e490798ee92b0e5dcdda1fec0bc4b2445978652dc06b",
+   "T": 139,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W008",
+    "init_state_hash": "46450decb752a685",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13476,
+     -0.10193,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13476,
+     -0.03193,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W009",
+   "seed": 500009,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W009_red_right.npz",
+   "sha256": "2151d019db4662325c34b588034b7b19e699b902e0db841bbea7ae9985bc080b",
+   "T": 119,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W009",
+    "init_state_hash": "bac88fe016a14eff",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.03786,
+     0.08168,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03786,
+     0.011679999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W010",
+   "seed": 500010,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W010_blue_left.npz",
+   "sha256": "7a3473a279354b16afe9d0a0e1e1733a827e444fe9cd4ecc06b54c5b78bec50d",
+   "T": 125,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W010",
+    "init_state_hash": "ed2148b633d19116",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03837,
+     -0.06288,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03837,
+     0.007120000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W011",
+   "seed": 500011,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W011_blue_right.npz",
+   "sha256": "492fb2193906368947a5d2ee63cf009e19df205882669ff53431365847eb53ad",
+   "T": 134,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W011",
+    "init_state_hash": "4d3243b4474956fc",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14509,
+     -0.03513,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14509,
+     0.034870000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W012",
+   "seed": 500012,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W012_red_left.npz",
+   "sha256": "16020177e133de6470bfff0f472eea5c686b1f690a4832b962270e3494291c3b",
+   "T": 120,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W012",
+    "init_state_hash": "93ad46a270efbd41",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1384,
+     0.11504,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1384,
+     0.04504,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W013",
+   "seed": 500013,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W013_red_right.npz",
+   "sha256": "d8ea4bc111134306967120b7de520905d78ed6467ab9d413463a673346edc1b6",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W013",
+    "init_state_hash": "3133562aae1d0532",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.16693,
+     -0.07458,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16693,
+     -0.004579999999999987,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W014",
+   "seed": 500014,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W014_blue_left.npz",
+   "sha256": "6084a8466a8db78fed57915ca2f88e645194a980975ba92e87668e8e930a567a",
+   "T": 133,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W014",
+    "init_state_hash": "60d177e44abda22f",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.08547,
+     0.00558,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08547,
+     -0.06442,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W015",
+   "seed": 500015,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W015_blue_right.npz",
+   "sha256": "9309d8a3338d5c9cdc2655f0fdd410de990d3313656cde07bd5abfbbe16acabc",
+   "T": 140,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W015",
+    "init_state_hash": "ac3df8235efcb039",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13121,
+     -0.01159,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13121,
+     0.058410000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W016",
+   "seed": 500016,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W016_red_left.npz",
+   "sha256": "7e3b56188110abafe63ca3e57b46a0ef14fd5685dac700bce59bca383308d4b8",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W016",
+    "init_state_hash": "efcc60f95e30ad8b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.14487,
+     0.03632,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14487,
+     -0.03368000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W017",
+   "seed": 500017,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W017_red_right.npz",
+   "sha256": "1352ad2a77e2297f5c6a771287a8aa4f08cb1d2118e9aff56dfabbb1c0a91eb8",
+   "T": 115,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W017",
+    "init_state_hash": "40b3bfbd339cc46a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.00719,
+     -0.10857,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00719,
+     -0.03856999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W018",
+   "seed": 500018,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W018_blue_left.npz",
+   "sha256": "1390779cde3fd9498a27fd01fe87b661a8ab871c6af121e295538c04f5c50b20",
+   "T": 124,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W018",
+    "init_state_hash": "e45903d052f8a3f6",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07006,
+     -0.05988,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07006,
+     0.010120000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W019",
+   "seed": 500019,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W019_blue_right.npz",
+   "sha256": "e7c2e1fe475b7ad96c97ff11b6cd307464bdf521915b266b272a498e8521fcc4",
+   "T": 143,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W019",
+    "init_state_hash": "f304ab862c7e7d24",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1526,
+     0.02372,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1526,
+     -0.04628,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W020",
+   "seed": 500020,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W020_red_left.npz",
+   "sha256": "cfde5befcb281440be2b71ada268d67212a2accc629a5097cf541e6bcce80fb5",
+   "T": 138,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W020",
+    "init_state_hash": "6ebf8cd61dbcba7c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.12653,
+     -0.09361,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12653,
+     -0.023609999999999992,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W021",
+   "seed": 500021,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W021_red_right.npz",
+   "sha256": "ce1dde3aad5ca96db8bce01c80c87e06b2980348cf5a1a01edba6600b7c50778",
+   "T": 118,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W021",
+    "init_state_hash": "6ac884f7e50dc1cf",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.01299,
+     0.06923,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01299,
+     -0.0007700000000000068,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W022",
+   "seed": 500022,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W022_blue_left.npz",
+   "sha256": "9127f147beef157aa065534d88748ceaf33a08cec375bfd6b864d171dcbe9dd8",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W022",
+    "init_state_hash": "b7b03f8bf35b6baf",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13822,
+     -0.04877,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13822,
+     0.021230000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W023",
+   "seed": 500023,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W023_blue_right.npz",
+   "sha256": "67dd6269f2418aa06f5909bb371ed0c612d0984bfce8b46069c21479cda005ac",
+   "T": 139,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W023",
+    "init_state_hash": "7c9ec58e48872be2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.15847,
+     0.09221,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15847,
+     0.022209999999999994,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W024",
+   "seed": 500024,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W024_red_left.npz",
+   "sha256": "e972c52ec2190313133cd9f904193f9ab27a14760ce73418e14254387b94adb1",
+   "T": 118,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W024",
+    "init_state_hash": "d279b019c1e2fe67",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.02871,
+     0.0689,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02871,
+     -0.0011000000000000038,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W025",
+   "seed": 500025,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W025_red_right.npz",
+   "sha256": "e1ec1dd77d973c8ba9a0de5220b0832cdec0678c095c9177720a607efd9813a9",
+   "T": 113,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W025",
+    "init_state_hash": "ee237cd3ddd5e7df",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03765,
+     -0.08955,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03765,
+     -0.019549999999999998,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W026",
+   "seed": 500026,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W026_blue_left.npz",
+   "sha256": "b1a4b2b9842fe23105d8a80b30e8ffc4ddf0ff47d037bc8b9e3ac6bf9ab3424f",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W026",
+    "init_state_hash": "4f17724e8f1916a6",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.12916,
+     -0.01457,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12916,
+     0.05543000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W027",
+   "seed": 500027,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W027_blue_right.npz",
+   "sha256": "49bc10bb1ed99d4161327251a85cac32c96a62862adc7df72d67ee5fba4f2cad",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W027",
+    "init_state_hash": "31dc8d75fe43a5d2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.00479,
+     0.0998,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00479,
+     0.029799999999999993,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W028",
+   "seed": 500028,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W028_red_left.npz",
+   "sha256": "7aadee3a5d91293b6d7a7d66b24d391bccc1595deb331d128fd06f5f96e43642",
+   "T": 139,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W028",
+    "init_state_hash": "34f9680d6b4249fe",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.14211,
+     0.0443,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14211,
+     -0.025700000000000008,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W029",
+   "seed": 500029,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W029_red_right.npz",
+   "sha256": "25afc7583487b68d21fbfc6d9f46a426c5e186b18337a33e5cf4c55778385b9a",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W029",
+    "init_state_hash": "c8be5448247af2d0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.03376,
+     0.07452,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03376,
+     0.004519999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W030",
+   "seed": 500030,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W030_blue_left.npz",
+   "sha256": "9d75ae8b2d673e9f8258d28729d554ff3688d7e2ed19a3c611f5506dab97aab2",
+   "T": 125,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W030",
+    "init_state_hash": "529f40e592aec44a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.10518,
+     -0.06296,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10518,
+     0.007040000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W031",
+   "seed": 500031,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W031_blue_right.npz",
+   "sha256": "dd72225c95b90bf43e2d18e39201f040a3f52688c27a12f67d54d1302d402a18",
+   "T": 142,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W031",
+    "init_state_hash": "bd6c393f9f0a8f1b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.14672,
+     0.09248,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14672,
+     0.02248,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W032",
+   "seed": 500032,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W032_red_left.npz",
+   "sha256": "b9222867a8a7de9a9ad60d0b25b91be4f9143b7547e3ec5bcfb4492c9ee888c0",
+   "T": 140,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W032",
+    "init_state_hash": "104a583374d5671a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.13141,
+     0.01837,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13141,
+     -0.05163000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W033",
+   "seed": 500033,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W033_red_right.npz",
+   "sha256": "23561ef89efc2f09800e2bc948e74c370a658f908f03e38efde85b9c7af901ed",
+   "T": 133,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W033",
+    "init_state_hash": "abb0356ec815e7d1",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01438,
+     -0.08585,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01438,
+     -0.01584999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W034",
+   "seed": 500034,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W034_blue_left.npz",
+   "sha256": "5c56cd459729192e71f800bc0f7c3b1d3af60136a5c636484c5ee4cdf22aca16",
+   "T": 123,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W034",
+    "init_state_hash": "5498fc56476b5a5e",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.06456,
+     -0.06533,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06456,
+     0.0046700000000000075,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W035",
+   "seed": 500035,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W035_blue_right.npz",
+   "sha256": "427458818dca8d020e319a196dc8c9cb47409d9dd1b883799745ae734dcf87e3",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W035",
+    "init_state_hash": "625324898fc3c32b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.10122,
+     -0.03728,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10122,
+     0.032720000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W036",
+   "seed": 500036,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W036_red_left.npz",
+   "sha256": "1c7be0d0ad60c7fb055aea4afff45b048b3fd68cf49b47c54ed681a563ce0f2c",
+   "T": 134,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W036",
+    "init_state_hash": "84bb3617fe06b677",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.09837,
+     -0.11248,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09837,
+     -0.04247999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W037",
+   "seed": 500037,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W037_red_right.npz",
+   "sha256": "614cdeceff9856147c4164f2343854cb031976dcf2876faeaec9899421316e0a",
+   "T": 133,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W037",
+    "init_state_hash": "eec5e0cb9af0f03b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.00244,
+     -0.05517,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00244,
+     0.01483000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W038",
+   "seed": 500038,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W038_blue_left.npz",
+   "sha256": "8913568bd04a60eb56969e6e7c03e4829f253263eeb089a9c5d306c876ec7169",
+   "T": 139,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W038",
+    "init_state_hash": "a7fde6d77f2152cb",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03668,
+     -0.11666,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03668,
+     -0.04665999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W039",
+   "seed": 500039,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W039_blue_right.npz",
+   "sha256": "0f57412c386acd3b958cb33dec66f49803d4efcc63546365c27d854edd81318c",
+   "T": 141,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W039",
+    "init_state_hash": "7c91056c1a71ea9b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.15914,
+     0.09361,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15914,
+     0.023609999999999992,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W040",
+   "seed": 500040,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W040_red_left.npz",
+   "sha256": "0a4dc885794e334e96184a1123f60242882b88af536cb3f5b9b5892d58ccfca7",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W040",
+    "init_state_hash": "b548b4fe1890338d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.02368,
+     0.10578,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02368,
+     0.03577999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W041",
+   "seed": 500041,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W041_red_right.npz",
+   "sha256": "fb979b670a3a4557551b5f9b890309f86fc2c9ae482adf024ea709c43f79dee3",
+   "T": 123,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W041",
+    "init_state_hash": "b78e7b1f92177cd4",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.16216,
+     0.0143,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16216,
+     -0.055700000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W042",
+   "seed": 500042,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W042_blue_left.npz",
+   "sha256": "bcd7536f8a78ee032c0da3dbc940036f34640b9b793e42df240981996ae67dfb",
+   "T": 136,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W042",
+    "init_state_hash": "af37fb5905499473",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14968,
+     -0.05061,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14968,
+     0.019390000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W043",
+   "seed": 500043,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W043_blue_right.npz",
+   "sha256": "cf8caf7b17ff4d429c88774bf654f4fd847852b6e904a471a20cdf7b15d4d596",
+   "T": 134,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W043",
+    "init_state_hash": "ef6241bb6bb036d8",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.16467,
+     -0.08246,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16467,
+     -0.012459999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W044",
+   "seed": 500044,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W044_red_left.npz",
+   "sha256": "774a51b39ec039c9ebad70170977f9b406f3255400ba13f43bb8fa2314b173f9",
+   "T": 122,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W044",
+    "init_state_hash": "f2fdb0ff2fe13c98",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.01211,
+     0.05005,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01211,
+     -0.01995000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W045",
+   "seed": 500045,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W045_red_right.npz",
+   "sha256": "7a38b4590baa61d3d9be910badc4abccb7e90b64b483fee97d2e5ceb46a279d8",
+   "T": 141,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W045",
+    "init_state_hash": "465b177262c775da",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.0893,
+     -0.00045999999999998977,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0893,
+     0.06954000000000002,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W046",
+   "seed": 500046,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W046_blue_left.npz",
+   "sha256": "4a693722c8c6ad092f45efa2e17ea3206e2ab86976e045c32806e5e5304c7eb9",
+   "T": 135,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W046",
+    "init_state_hash": "7da17b2405908f97",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13075,
+     -0.09928,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13075,
+     -0.029279999999999987,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W047",
+   "seed": 500047,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W047_blue_right.npz",
+   "sha256": "58b9adee3355af78a7314c9e7a3677b29fbb15126f552e19c2178092e2838562",
+   "T": 122,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W047",
+    "init_state_hash": "446600bbf4f7596f",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.007,
+     0.03073,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.007,
+     -0.039270000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W048",
+   "seed": 500048,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W048_red_left.npz",
+   "sha256": "2aecb5b7a0705a9a9512dbae24a5a5987d1be299ee1ab509b01d36f3a1f6ad67",
+   "T": 120,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W048",
+    "init_state_hash": "c7bc33f9de9f0388",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.04164,
+     0.10383,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04164,
+     0.03383,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W049",
+   "seed": 500049,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W049_red_right.npz",
+   "sha256": "8b3c1791d1136ae7f66889fb4c77841cedb1722d837702531ed20fe36700932b",
+   "T": 145,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W049",
+    "init_state_hash": "1b1bdc54907ceb43",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.166,
+     -0.04812,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.166,
+     0.021880000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W050",
+   "seed": 500050,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W050_blue_left.npz",
+   "sha256": "72820336ff5dec5fa6f9a34dd754c2c0114e74805b5b2eb8a2c79bcd762e3a83",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W050",
+    "init_state_hash": "f2901d38038e8f64",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12053,
+     0.08793,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12053,
+     0.017929999999999988,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W051",
+   "seed": 500051,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W051_blue_right.npz",
+   "sha256": "175ffe3aa4902a7cd927696d6ee1fd537a455b8bc15d88d0705b68e0bf1fbde2",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W051",
+    "init_state_hash": "0955328a39fef0de",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.05289,
+     0.0966,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05289,
+     0.0266,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W052",
+   "seed": 500052,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W052_red_left.npz",
+   "sha256": "285dfe7fe97d5896af23b6e434bf3f68b4fdbae10f8fe62cdf90cbc53e1cb811",
+   "T": 112,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W052",
+    "init_state_hash": "1c84adb2595236bd",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.04106,
+     0.11708,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04106,
+     0.04708,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W053",
+   "seed": 500053,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W053_red_right.npz",
+   "sha256": "0d6ca03ec4f115a2a41a8f44ada68b29a4a4033d2477a06caf93b431c8565b0b",
+   "T": 127,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W053",
+    "init_state_hash": "773486ba9db6a79b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.15696,
+     0.024,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15696,
+     -0.046000000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W054",
+   "seed": 500054,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W054_blue_left.npz",
+   "sha256": "91a3d4d7febba3d875205b85e5c9fa572f62e41dfffca07d98e98ff1394db30c",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W054",
+    "init_state_hash": "5317afcad3860d37",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.10205,
+     0.04465,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10205,
+     -0.025350000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W055",
+   "seed": 500055,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W055_blue_right.npz",
+   "sha256": "74c191b203eaeed5cf086920dc246fd9c92c638d4140a0922a15bd5626e7cb17",
+   "T": 132,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W055",
+    "init_state_hash": "b738fe07443b6bfa",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.12039,
+     -0.01566,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12039,
+     0.054340000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W056",
+   "seed": 500056,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W056_red_left.npz",
+   "sha256": "776ef052acbc6d8b32e4758e46dda9adae94b2ba23c0d651a52a19e46a72b5e3",
+   "T": 147,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W056",
+    "init_state_hash": "7a0e41a38455aac8",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15515,
+     -0.11828,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15515,
+     -0.04827999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W057",
+   "seed": 500057,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W057_red_right.npz",
+   "sha256": "199094c65f6d8f416a5342b204e64f4ba018704d45fb008d5fcb026084dd6da5",
+   "T": 133,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W057",
+    "init_state_hash": "aeef6cdc03c511b1",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07172,
+     -0.04365,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07172,
+     0.026350000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W058",
+   "seed": 500058,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W058_blue_left.npz",
+   "sha256": "46effca4f3744c196fa8fbe70e5c3404083e5a21ce0cb5e95cc58a417caf6b03",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W058",
+    "init_state_hash": "c6c5819e33932451",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.08401,
+     -0.00857,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08401,
+     0.061430000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W059",
+   "seed": 500059,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W059_blue_right.npz",
+   "sha256": "8d476c8f818911f6797123a1196bafa388cc182925540414d6fe86d3fdc6fb34",
+   "T": 129,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W059",
+    "init_state_hash": "6a9f0eb1f2f352e0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.11155,
+     0.01968,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11155,
+     -0.050320000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W060",
+   "seed": 500060,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W060_red_left.npz",
+   "sha256": "966784a04cd45ac3cceb25c30d482ffb9beb8cdf0de4c52900fb30bd367d156d",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W060",
+    "init_state_hash": "dcde96f567175466",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.1628,
+     -0.04308,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1628,
+     0.026920000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W061",
+   "seed": 500061,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W061_red_right.npz",
+   "sha256": "bdb7c13db107ed842a14701c2f0819d21ea1a5dafab9fbbb958f9b906eeb60c3",
+   "T": 119,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W061",
+    "init_state_hash": "6a9b5dcecba7f851",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.06615,
+     0.03918,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06615,
+     -0.030820000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W062",
+   "seed": 500062,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W062_blue_left.npz",
+   "sha256": "dee5f84ecb6b819d796cf28396097d0fff1d8d6e93d938d51918ff1c11a222f5",
+   "T": 143,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W062",
+    "init_state_hash": "7146656b73f17632",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.112,
+     0.10781,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.112,
+     0.037809999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W063",
+   "seed": 500063,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W063_blue_right.npz",
+   "sha256": "6c70800db2d78a59371c315b944803311e6b39abb44db96bc01bec6f549377da",
+   "T": 115,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W063",
+    "init_state_hash": "7ca09e7dc1e18504",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02768,
+     -0.08597,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02768,
+     -0.015969999999999998,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W064",
+   "seed": 500064,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W064_red_left.npz",
+   "sha256": "0832fad6b2d325e7fd44e83ce2558c071e0bae1779cba389e04222b9ea14fb53",
+   "T": 122,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W064",
+    "init_state_hash": "6ad9fff9467c5470",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.02686,
+     0.06803,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02686,
+     -0.0019700000000000134,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W065",
+   "seed": 500065,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W065_red_right.npz",
+   "sha256": "fd1748ad91b675c9c10f7ec9bda9aa46cd1ec3913e881741cfc35e72d351c3b0",
+   "T": 125,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W065",
+    "init_state_hash": "91ff60fbf44f1b91",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.05668,
+     0.06799,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05668,
+     -0.0020100000000000118,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W066",
+   "seed": 500066,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W066_blue_left.npz",
+   "sha256": "73a3123b21f0cc0ff2f9e18c8ac20d1a1702eb9c9bd0f3a7aa2fbc48e6a71bfd",
+   "T": 146,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W066",
+    "init_state_hash": "e01b1681b31cad10",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.03792,
+     0.02251,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03792,
+     -0.047490000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W067",
+   "seed": 500067,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W067_blue_right.npz",
+   "sha256": "e4cd1d7968254891270d66eb7241b1c254926d23732040f4e29eab6efe536dbb",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W067",
+    "init_state_hash": "a9071a28aa3ab004",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.01924,
+     0.11883,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01924,
+     0.04883,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W068",
+   "seed": 500068,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W068_red_left.npz",
+   "sha256": "822cbf92cf6071ead8b166eb31a94f9e2c586f1ac88db3c4c29c54b3622753ce",
+   "T": 118,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W068",
+    "init_state_hash": "9fb9279d086f60dd",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07438,
+     -0.00367,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07438,
+     0.06633,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W069",
+   "seed": 500069,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W069_red_right.npz",
+   "sha256": "68724f4aa6313363c9d351299bdf1cd74753e6523cadac699cc20523d8a9caf9",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W069",
+    "init_state_hash": "7d0542cf20c5f099",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.08156,
+     0.04333,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08156,
+     -0.026670000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W070",
+   "seed": 500070,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W070_blue_left.npz",
+   "sha256": "0a44aff7b4959d17e0246b8b620060ae91c06e27d4a17076bf6d5d8c237cfd07",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W070",
+    "init_state_hash": "43cc49ff033a55c5",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.06932,
+     -0.07277,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06932,
+     -0.0027699999999999947,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W071",
+   "seed": 500071,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W071_blue_right.npz",
+   "sha256": "a5d246120dc5f5a5472bde0468dfadfd41fcf9eda26f266490920a37fafc59e5",
+   "T": 132,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W071",
+    "init_state_hash": "db6e8a94c35d7b66",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13128,
+     -0.09525,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13128,
+     -0.025249999999999995,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W072",
+   "seed": 500072,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W072_red_left.npz",
+   "sha256": "f3ee75f9c2602014e2a40bee4788efcc99905f6ac85c6ec22129313d471868ac",
+   "T": 116,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W072",
+    "init_state_hash": "2ae5c4fdf6eee858",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.02895,
+     0.0673,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02895,
+     -0.002700000000000008,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W073",
+   "seed": 500073,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W073_red_right.npz",
+   "sha256": "5e82cf8dbb988976ec6549dcb31615298cb802506b42eddffcaa0542f13fc5a2",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W073",
+    "init_state_hash": "909b51062094665e",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04912,
+     -0.10513,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04912,
+     -0.035129999999999995,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W074",
+   "seed": 500074,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W074_blue_left.npz",
+   "sha256": "6ddcec1c1f1fd06c63274cc931a6c8c022be5fedeb487019beb09cf40078561a",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W074",
+    "init_state_hash": "f8a7149fe85174cf",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.16125,
+     -0.03779,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16125,
+     0.03221000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W075",
+   "seed": 500075,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W075_blue_right.npz",
+   "sha256": "af23e5578b34c810954f57e7df8cd25464ed4fadee2b02b9b4efce8ce5fc0f8f",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W075",
+    "init_state_hash": "f310a9685c3b9876",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01727,
+     -0.09202,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01727,
+     -0.022019999999999998,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W076",
+   "seed": 500076,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W076_red_left.npz",
+   "sha256": "0d45159c71ef0f1ecb59664916b8bafa8ca0a10e6ba5f96901ef4b064ff06797",
+   "T": 124,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W076",
+    "init_state_hash": "afd34f6b453ff222",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07066,
+     -0.10032,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07066,
+     -0.03032,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W077",
+   "seed": 500077,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W077_red_right.npz",
+   "sha256": "08ff3ba489bed1fc0a5fb0e6364815fd13a72e72e9853893f2be1b15fa0f8257",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W077",
+    "init_state_hash": "b0ba9ac7ea04e74d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02084,
+     -0.02574,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02084,
+     0.04426000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W078",
+   "seed": 500078,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W078_blue_left.npz",
+   "sha256": "688c7d75bdbb44f0429f3a3fefcfa2ef8c90f91b14a22e8d928b49ffd3ce9159",
+   "T": 135,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W078",
+    "init_state_hash": "27050b6a7848550a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.09088,
+     0.05608,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09088,
+     -0.013920000000000009,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W079",
+   "seed": 500079,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W079_blue_right.npz",
+   "sha256": "ff8228f8f68114a36d92f95f3897d86072d2e351cb364668c5b11a6f8312229b",
+   "T": 129,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W079",
+    "init_state_hash": "8d22f032ea33f65b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.0692,
+     0.10443,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0692,
+     0.03442999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W080",
+   "seed": 500080,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W080_red_left.npz",
+   "sha256": "87dc79ea581da6985d9400ee97641221b4695dc001f4eb09e71f9298d80f22a4",
+   "T": 119,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W080",
+    "init_state_hash": "1e70354e62433670",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.00173,
+     -0.06396,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00173,
+     0.006040000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W081",
+   "seed": 500081,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W081_red_right.npz",
+   "sha256": "4b7a5673838faa964f6b81086a13452699f65e9b5ed7736922717f86592f7ae4",
+   "T": 139,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W081",
+    "init_state_hash": "f5ef8d71863ebf37",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.00931,
+     0.05543,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00931,
+     -0.014570000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W082",
+   "seed": 500082,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W082_blue_left.npz",
+   "sha256": "e39f966070e0ae3ffded9884303f38b930196d01c1fc0418d2da1213e70e28bf",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W082",
+    "init_state_hash": "839d9a45165160fd",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.01336,
+     0.02967,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01336,
+     -0.040330000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W083",
+   "seed": 500083,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W083_blue_right.npz",
+   "sha256": "55863f43642f74bba3679f0ebbfeff10aac77cda2b3560fc71773db20b44193e",
+   "T": 119,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W083",
+    "init_state_hash": "ead9c699e0a95ed5",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.0265,
+     0.06223,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0265,
+     -0.007770000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W084",
+   "seed": 500084,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W084_red_left.npz",
+   "sha256": "314caaa725d67fa7bbde63e1acc758a8b19ed35dcef067265ba6a5ea4b886541",
+   "T": 114,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W084",
+    "init_state_hash": "0361dd40325d7c46",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.0085,
+     -0.04908,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0085,
+     0.020920000000000008,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W085",
+   "seed": 500085,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W085_red_right.npz",
+   "sha256": "21882f421fca7c41c9e7f8dee54fe8387bc9334b0f4517b6bc2d2a5382dc7787",
+   "T": 132,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W085",
+    "init_state_hash": "da1f5d1ea45379d3",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04376,
+     -0.02991,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04376,
+     0.04009000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W086",
+   "seed": 500086,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W086_blue_left.npz",
+   "sha256": "f2069c2f1d8404df369e3b638d57edde61f1322f052277e01fb149641b0b572b",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W086",
+    "init_state_hash": "896b4112e3bf4f1a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04024,
+     -0.07507,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04024,
+     -0.005069999999999991,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W087",
+   "seed": 500087,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W087_blue_right.npz",
+   "sha256": "b66b0f1de1abeda60754267288b8bfcf3dbb7ba3a77a468115a39bb5b9fc0f70",
+   "T": 139,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W087",
+    "init_state_hash": "bd43d34e7b25691c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.09214,
+     -0.00646,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09214,
+     0.06354000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W088",
+   "seed": 500088,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W088_red_left.npz",
+   "sha256": "deeb90ed57013a73ccf82078996a4afa8bd99b2cd430ab9aeed8cde2b0a49fbd",
+   "T": 127,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W088",
+    "init_state_hash": "23ad201e0b5170ab",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.11022,
+     -0.04893,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11022,
+     0.021070000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W089",
+   "seed": 500089,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W089_red_right.npz",
+   "sha256": "2e58e4197f681e34e7dbf7bde4e4a0a6e3e99dcaaba073f85e61dbae79fc178d",
+   "T": 142,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W089",
+    "init_state_hash": "e08fe643e6dd8d38",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.15779,
+     0.0775,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15779,
+     0.007499999999999993,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W090",
+   "seed": 500090,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W090_blue_left.npz",
+   "sha256": "3b3aa17744646716dd001b7059014c4e69184f7276c3a467c6debedd62154853",
+   "T": 127,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W090",
+    "init_state_hash": "b40ab82b2d5bed32",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.06165,
+     -0.10507,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06165,
+     -0.03506999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W091",
+   "seed": 500091,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W091_blue_right.npz",
+   "sha256": "466e47eb7f5ce65ac1fa855746641b1f0b8ad9231c82d253675dd9fc005dbc9c",
+   "T": 133,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W091",
+    "init_state_hash": "83b14c7c49cde9b2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14268,
+     -0.06356,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14268,
+     0.006440000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W092",
+   "seed": 500092,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W092_red_left.npz",
+   "sha256": "e10915611e601a301165c4c4dafe5659c2b7ee2f67bfca082e46c5fa696c2255",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W092",
+    "init_state_hash": "4b619a84b859d20c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.00863,
+     0.06643,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00863,
+     -0.0035700000000000037,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W093",
+   "seed": 500093,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W093_red_right.npz",
+   "sha256": "0f5a7ca2865de4479ebcd13efc0a7bc5c1aa2ea4652da6df243e782faca9a0c5",
+   "T": 123,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W093",
+    "init_state_hash": "5347b0b23807aba5",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01968,
+     -0.04752,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01968,
+     0.022480000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W094",
+   "seed": 500094,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W094_blue_left.npz",
+   "sha256": "f452181bfb386e645c4fe413d3ef7271acb04db31cb54fd3e310c34bc9a1eb00",
+   "T": 138,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W094",
+    "init_state_hash": "1086e374d8070e8d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01118,
+     -0.11327,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01118,
+     -0.04326999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W095",
+   "seed": 500095,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W095_blue_right.npz",
+   "sha256": "d40ba8963857ca899fad4e4ca733fcd4bf6ebf4b51327ed644b053b034f28ec1",
+   "T": 127,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W095",
+    "init_state_hash": "89cae417b248de85",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.10558,
+     -0.08706,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10558,
+     -0.017059999999999992,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W096",
+   "seed": 500096,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W096_red_left.npz",
+   "sha256": "b705a111301961806df6bf345bfc2e09f7de88c6051588cf06153da5293b07d1",
+   "T": 134,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W096",
+    "init_state_hash": "2b3951c706fb22cf",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.09614,
+     -0.07545,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09614,
+     -0.0054499999999999965,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W097",
+   "seed": 500097,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W097_red_right.npz",
+   "sha256": "2ba88f60cec8533be03a5b7289cd136aee416066d9b97d2bb89699ad808f2caa",
+   "T": 116,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W097",
+    "init_state_hash": "b2a09005c2fec115",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.03457,
+     0.00075,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03457,
+     -0.06925,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W098",
+   "seed": 500098,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W098_blue_left.npz",
+   "sha256": "586426de9d4248dce05082c3f581fc8ddc5680621c5c1634424b675baf1adc8f",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W098",
+    "init_state_hash": "a264f9c73c4a5500",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12767,
+     0.08142,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12767,
+     0.01142,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W099",
+   "seed": 500099,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W099_blue_right.npz",
+   "sha256": "714db610562d928c17c6e5d43263ca4e17d5eef6a9b0a58e2203780f206728ad",
+   "T": 124,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W099",
+    "init_state_hash": "a4217b13837b5a24",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01957,
+     -0.10808,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01957,
+     -0.03807999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W100",
+   "seed": 500100,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W100_red_left.npz",
+   "sha256": "21ce12632693b86e81a70e27fd3747553a32b7671ecbb1f94a4fd0dcea1043fc",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W100",
+    "init_state_hash": "8ac6a67d6696eff8",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.07918,
+     0.06757,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07918,
+     -0.0024300000000000016,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W101",
+   "seed": 500101,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W101_red_right.npz",
+   "sha256": "c6e1650e1b2a963412cf02e5d02b2550e743f4cb1ec2e06bbf7641dd28b28225",
+   "T": 122,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W101",
+    "init_state_hash": "d42c55d4204ad570",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.10702,
+     0.02476,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10702,
+     -0.04524,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W102",
+   "seed": 500102,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W102_blue_left.npz",
+   "sha256": "abbf46be0cb12da1f0c4bd844d061034d2139486c73c4bb430c3eb1d97b1199d",
+   "T": 145,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W102",
+    "init_state_hash": "50773c9dffcc6084",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.11645,
+     0.03179,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11645,
+     -0.03821000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W103",
+   "seed": 500103,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W103_blue_right.npz",
+   "sha256": "02eaab980a3fe755c6a77eb9c93e0d8cfedf96d2c3928cc2d9e23061af6ac5d3",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W103",
+    "init_state_hash": "3198fe515f11fd3c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04292,
+     -0.0103,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04292,
+     0.0597,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W104",
+   "seed": 500104,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W104_red_left.npz",
+   "sha256": "3a62918b315e1f795f70f396dc6cdcb5ee1ac69d96adb8737b52cfef1aeaef37",
+   "T": 129,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W104",
+    "init_state_hash": "5c7cd60286996395",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.022,
+     -0.11084,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.022,
+     -0.04083999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W105",
+   "seed": 500105,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W105_red_right.npz",
+   "sha256": "41e351a97c90b0b06e657851a4807090b4c70b47f249d4d7396f35fe7a7d78cc",
+   "T": 200,
+   "success": false,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W105",
+    "init_state_hash": "fc411a927d341167",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.06315,
+     0.01876,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06315,
+     -0.05124000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W106",
+   "seed": 500106,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W106_blue_left.npz",
+   "sha256": "bf3ec7221fc0d44a55131c4e6f12d93ba623b77ecea05c11376e297d34c00723",
+   "T": 124,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W106",
+    "init_state_hash": "ad1c78077dadfaa8",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.00093,
+     -0.089,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00093,
+     -0.01899999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W107",
+   "seed": 500107,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W107_blue_right.npz",
+   "sha256": "80c9e1f4688d886d463cfb74ad8b1063560c3fb64e3c3f7a5245410a583b44d6",
+   "T": 155,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W107",
+    "init_state_hash": "40e4d686911a0821",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.14758,
+     0.07323,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14758,
+     0.0032299999999999968,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W108",
+   "seed": 500108,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W108_red_left.npz",
+   "sha256": "c4646fb637685df122e6721fd977440df929c72c0e1d9914a7c73026a04cc34c",
+   "T": 132,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W108",
+    "init_state_hash": "83e5a23de7e1776f",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07744,
+     -0.01115,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07744,
+     0.058850000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W109",
+   "seed": 500109,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W109_red_right.npz",
+   "sha256": "478cf260a8d034724eb0bc621134de104667a989898efdfb17d55a32097ab897",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W109",
+    "init_state_hash": "6eaa6bb787f456e2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12162,
+     0.07422,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12162,
+     0.004219999999999988,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W110",
+   "seed": 500110,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W110_blue_left.npz",
+   "sha256": "b990ba0cce1c938fc9502064ca8d7bdad26b700a17d054cdee0efe9a6979a3b1",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W110",
+    "init_state_hash": "71fee31acef2cf28",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.10659,
+     -0.08304,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10659,
+     -0.013039999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W111",
+   "seed": 500111,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W111_blue_right.npz",
+   "sha256": "e9933725b2563eff3549148ebd448f7222df03819bfa0e540bc99904b8e08112",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W111",
+    "init_state_hash": "e075cce50c80f970",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.10994,
+     0.01319,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10994,
+     -0.056810000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W112",
+   "seed": 500112,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W112_red_left.npz",
+   "sha256": "6ed5226ad0c6a9e4d19f446f73322be2ee5a66af9edcbf309b21e115bf1e28b8",
+   "T": 126,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W112",
+    "init_state_hash": "df71d01445d8cb38",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.01971,
+     0.05154,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01971,
+     -0.018460000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W113",
+   "seed": 500113,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W113_red_right.npz",
+   "sha256": "303ac63760e0d7a894ba142b5fc43d03bf5e94334843183f0cb6e58c04cbe921",
+   "T": 143,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W113",
+    "init_state_hash": "c073ca65ec758e5a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15977,
+     -0.00814,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15977,
+     0.061860000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W114",
+   "seed": 500114,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W114_blue_left.npz",
+   "sha256": "24fce90abfc92577b77ac52935be488afc406e00cc0467bd913b9c9ac9a6b216",
+   "T": 133,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W114",
+    "init_state_hash": "79635b57b0487c41",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1564,
+     0.07493,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1564,
+     0.00492999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W115",
+   "seed": 500115,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W115_blue_right.npz",
+   "sha256": "70716fde7747b9fa9dbeaa165c0184c0f0068a73452d614a8987bd0bb5af30a4",
+   "T": 120,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W115",
+    "init_state_hash": "add81855645efad2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02612,
+     -0.01789,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02612,
+     0.052110000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W116",
+   "seed": 500116,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W116_red_left.npz",
+   "sha256": "ca6b1a1d6d679137aecca911a6a79f47dbdbeab10fbe28bcf215c6035daf05b3",
+   "T": 120,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W116",
+    "init_state_hash": "040d19c717b1c467",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.00035,
+     0.07165,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00035,
+     0.0016499999999999987,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W117",
+   "seed": 500117,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W117_red_right.npz",
+   "sha256": "34d186bffe799b96edebbd7c37d1bb0fb072da8295cc89a6e3d911c6e144d2f3",
+   "T": 141,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W117",
+    "init_state_hash": "355a27ca88529b98",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1641,
+     0.08109,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1641,
+     0.011089999999999989,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W118",
+   "seed": 500118,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W118_blue_left.npz",
+   "sha256": "9db7436746ae94e197e5355ffbc006475257197f5cc01ceeed6f3198ce9b18ba",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W118",
+    "init_state_hash": "d5c1e1e7875fc3de",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.13089,
+     0.01549,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13089,
+     -0.05451,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W119",
+   "seed": 500119,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W119_blue_right.npz",
+   "sha256": "315ab910e86c598f53a1a9df564a8380ef066b12f76ac1b04b98dad6dd8a6316",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W119",
+    "init_state_hash": "348760b3ee99c27b",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1623,
+     0.00692,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1623,
+     -0.06308000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W120",
+   "seed": 500120,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W120_red_left.npz",
+   "sha256": "2abddd8c84542aabc98c94613e85da83d7d78c09068bbd75a072bfec29582efe",
+   "T": 117,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W120",
+    "init_state_hash": "b54e6ceeca6bf160",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04652,
+     -0.01217,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04652,
+     0.057830000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W121",
+   "seed": 500121,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W121_red_right.npz",
+   "sha256": "a505938950d2f74cb13480f97817e39eda7742e65803640890c366359f166ed0",
+   "T": 125,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W121",
+    "init_state_hash": "69b62bb1706cff4c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.11912,
+     -0.11086,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11912,
+     -0.040859999999999994,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W122",
+   "seed": 500122,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W122_blue_left.npz",
+   "sha256": "4ff4ba6f72bad23b36dbce1d9c04a759ee1608706dd31b6ae258de93df048321",
+   "T": 125,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W122",
+    "init_state_hash": "4d9c3c1eba1b74f1",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.09138,
+     0.11976,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09138,
+     0.04976,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W123",
+   "seed": 500123,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W123_blue_right.npz",
+   "sha256": "b5b6a4753edae0e2ac8cdb300c16f1747082eaf24d3d1f20a66b1a8f98331a2b",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W123",
+    "init_state_hash": "944660eb7b4ee2b0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.13638,
+     0.06693,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13638,
+     -0.0030700000000000033,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W124",
+   "seed": 500124,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W124_red_left.npz",
+   "sha256": "45e83d08ede4be40aa806a97fed0eaeab2049744b0b4530eb78e014fd326e935",
+   "T": 124,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W124",
+    "init_state_hash": "8454d9d85778fafd",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.04737,
+     0.03592,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04737,
+     -0.034080000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W125",
+   "seed": 500125,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W125_red_right.npz",
+   "sha256": "0839e0db8b75ee74a8428f5fb1b8c3937ee9d1a0ca3e0c52e20163cc2fabf233",
+   "T": 144,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W125",
+    "init_state_hash": "a5c68c15f731ad1d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.16187,
+     0.0879,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16187,
+     0.0179,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W126",
+   "seed": 500126,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W126_blue_left.npz",
+   "sha256": "d13e65b9b0e108ab2f24714460ab6119e91e69c90fd51a2e9f93cedaf5fe6669",
+   "T": 144,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W126",
+    "init_state_hash": "b70f9dfa88005bb6",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.1013,
+     -0.06098,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1013,
+     0.009020000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W127",
+   "seed": 500127,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W127_blue_right.npz",
+   "sha256": "ddcc1aa8b395072ae70dde01f630ed1d00e47879e5d9f409237dbb066b2b3df4",
+   "T": 200,
+   "success": false,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W127",
+    "init_state_hash": "28564c41ab0cca2d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.16092,
+     0.0794,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16092,
+     0.009399999999999992,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W128",
+   "seed": 500128,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W128_red_left.npz",
+   "sha256": "8a7e8225daa8237f61e093b921b033a19b15b4dd86ce749806193fa2feabd466",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W128",
+    "init_state_hash": "39e6860f2b23ec96",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07468,
+     -0.08309,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07468,
+     -0.01308999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W129",
+   "seed": 500129,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W129_red_right.npz",
+   "sha256": "6685abfecc029d9e5d3d321919aac4be0db77435a5000c07ecd24373e91daff4",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W129",
+    "init_state_hash": "0f4b099d080c7ac4",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.09508,
+     -0.08669,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09508,
+     -0.016689999999999997,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W130",
+   "seed": 500130,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W130_blue_left.npz",
+   "sha256": "d0f7c62cdb461588ac58a71511268f6aeb792385e7b32aa5e91da65e3645b869",
+   "T": 125,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W130",
+    "init_state_hash": "bbf2d4acc7df72ed",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.0703,
+     0.09578,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0703,
+     0.025779999999999997,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W131",
+   "seed": 500131,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W131_blue_right.npz",
+   "sha256": "40b8160dd90883c50592f23a550a276bb6bdca0ecc729771fbcd5d7cbb03cc43",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W131",
+    "init_state_hash": "66c0fd0409c92cda",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.00223,
+     -0.01471,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00223,
+     0.055290000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W132",
+   "seed": 500132,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W132_red_left.npz",
+   "sha256": "b459b5cf86e6eaad9b33ef6d48f1a974ac9576cd4f0d42206f8ac26d99acb1f4",
+   "T": 124,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W132",
+    "init_state_hash": "3641de3cd31b6bcb",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.05983,
+     -0.05003,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05983,
+     0.01997000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W133",
+   "seed": 500133,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W133_red_right.npz",
+   "sha256": "65fddaec32882db65b71fa04111870314746be7bcccfd437507df70941950242",
+   "T": 136,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W133",
+    "init_state_hash": "be3ef7209f5ad8b3",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14139,
+     -0.11515,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14139,
+     -0.045149999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W134",
+   "seed": 500134,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W134_blue_left.npz",
+   "sha256": "39e02909c25c233a48f545782612239f76e5f7dc06eab5f857f781e768f3dcc4",
+   "T": 127,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W134",
+    "init_state_hash": "1064924b7cd40964",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.09093,
+     0.03359,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09093,
+     -0.036410000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W135",
+   "seed": 500135,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W135_blue_right.npz",
+   "sha256": "0f8c7b0c148e2331e5533d3014e2d22c1758c79bfddba80496ebb200ffef340e",
+   "T": 117,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W135",
+    "init_state_hash": "a486faf407215fd1",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01799,
+     -0.10338,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01799,
+     -0.03337999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W136",
+   "seed": 500136,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W136_red_left.npz",
+   "sha256": "8e9489682544c8179f822dcd36e0098bf245960c9b73914d58c4b97f8e4ef2c1",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W136",
+    "init_state_hash": "392825062d71b8bd",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.00859,
+     0.11348,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00859,
+     0.04347999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W137",
+   "seed": 500137,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W137_red_right.npz",
+   "sha256": "10080b0e126936a248ee52d21db7b548d96acee8a34b07fd6b4408411c7d5ac7",
+   "T": 136,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W137",
+    "init_state_hash": "973e1e309f8a98db",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12597,
+     0.0054,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12597,
+     -0.0646,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W138",
+   "seed": 500138,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W138_blue_left.npz",
+   "sha256": "26b5903733922861ac9523ec077a9dc14dff9b0352a4adedf8ace3d9f9cdacb9",
+   "T": 119,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W138",
+    "init_state_hash": "c10e8b97d7d18178",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03157,
+     -0.07125,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03157,
+     -0.0012499999999999872,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W139",
+   "seed": 500139,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W139_blue_right.npz",
+   "sha256": "eb1d6af52a3d42e295e8f251d051986ce621510f145fba1dec12aadb48190bfe",
+   "T": 143,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W139",
+    "init_state_hash": "7edb399c8750b832",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02289,
+     -0.02511,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02289,
+     0.044890000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W140",
+   "seed": 500140,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W140_red_left.npz",
+   "sha256": "8b4b6d5ec4a207c744770852f151a97d5d711c4a0c2bf0e948e164cbdf7d16d1",
+   "T": 134,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W140",
+    "init_state_hash": "afbf5d67336e89ca",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04772,
+     -0.08731,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04772,
+     -0.017309999999999992,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W141",
+   "seed": 500141,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W141_red_right.npz",
+   "sha256": "32821afba993cc598eddd4238490263908a1877ecd22d17c6df18013690ad324",
+   "T": 134,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W141",
+    "init_state_hash": "3aa0e66d7d5b015a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07535,
+     -0.00631,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07535,
+     0.06369000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W142",
+   "seed": 500142,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W142_blue_left.npz",
+   "sha256": "7aa48bfad9231774256fd8d2216b47c2e8a6fff7823745cfcad67af90ff7a16a",
+   "T": 137,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W142",
+    "init_state_hash": "4a10dd320d2b6206",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.11647,
+     -0.09783,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11647,
+     -0.027829999999999994,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W143",
+   "seed": 500143,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W143_blue_right.npz",
+   "sha256": "30a85aba04ba9bddcaa428ba7776007a22c8edd43aa571540aaef6fa56adc7ed",
+   "T": 130,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W143",
+    "init_state_hash": "a88039935fb96480",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.12668,
+     -0.10333,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12668,
+     -0.03333,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W144",
+   "seed": 500144,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W144_red_left.npz",
+   "sha256": "5482483e7cea1e785a661b0510596f237aef446b81aab479421fbbc4c810b2b7",
+   "T": 144,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W144",
+    "init_state_hash": "994c7f6f7a883c1f",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.11504,
+     -0.09936,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11504,
+     -0.029359999999999997,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W145",
+   "seed": 500145,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W145_red_right.npz",
+   "sha256": "f8e829457b1c33c34090134041f1d56d91d9ba15063aea41fdfd9803cc9747a7",
+   "T": 131,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W145",
+    "init_state_hash": "a9474b2e916e3fa5",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12177,
+     0.02839,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12177,
+     -0.04161000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W146",
+   "seed": 500146,
+   "color": "blue",
+   "tray": "left",
+   "instruction": "Put the blue cube in the left tray.",
+   "path": "data/episodes/Sawyer/W146_blue_left.npz",
+   "sha256": "1c288b75295866eab58153a8fe0aa13d4fa171aacd6f1607ee5d2537879ecd3e",
+   "T": 128,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W146",
+    "init_state_hash": "7eec8616275b8d23",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03255,
+     -0.11413,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03255,
+     -0.04412999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W147",
+   "seed": 500147,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/W147_blue_right.npz",
+   "sha256": "2cba23346b09782d6aab225d915d2429772a8ecb9d5a872bd750a53ec3e1085f",
+   "T": 136,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W147",
+    "init_state_hash": "376972f66123d4bb",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.08738,
+     0.09736,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08738,
+     0.027359999999999995,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W148",
+   "seed": 500148,
+   "color": "red",
+   "tray": "left",
+   "instruction": "Put the red cube in the left tray.",
+   "path": "data/episodes/Sawyer/W148_red_left.npz",
+   "sha256": "cbd6aac8c99c2be7c0d8b9eacbe995b6b2726c85a67453d06fb77f0367ac6f9a",
+   "T": 117,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W148",
+    "init_state_hash": "02de5dde796d9b20",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02123,
+     -0.04432,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02123,
+     0.02568000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "W149",
+   "seed": 500149,
+   "color": "red",
+   "tray": "right",
+   "instruction": "Put the red cube in the right tray.",
+   "path": "data/episodes/Sawyer/W149_red_right.npz",
+   "sha256": "323013cc7a56bba6ce616ecba477172ba90f582e1c0f09fd76e7447524bd5f16",
+   "T": 121,
+   "success": true,
+   "tag": "wm_train",
+   "disturbance": {
+    "layout_id": "W149",
+    "init_state_hash": "9356a5d8ece24664",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02712,
+     -0.02583,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02712,
+     0.04417000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT000",
+   "seed": 400000,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT000_blue_right.npz",
+   "sha256": "68c5ba281bd5b583512bf3eb397fd80dc61f1dd4dda50f4559212bce450a737e",
+   "T": 133,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT000",
+    "init_state_hash": "15553c2b0b5183d2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15135,
+     -0.11242,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15135,
+     -0.04242,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT001",
+   "seed": 400001,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT001_blue_right.npz",
+   "sha256": "0df935f090ad79f8660faf229a2b8c986a9d5bbeb37aad622755a52ddf2d0a31",
+   "T": 150,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT001",
+    "init_state_hash": "dd4d8c300c9ea883",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.06035,
+     -0.01833,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06035,
+     0.05167000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT002",
+   "seed": 400002,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT002_blue_right.npz",
+   "sha256": "0d6ea04eb68794e128cd5e0ff8bf7b3311ee1a53071fcbc6cd7a8410dd303685",
+   "T": 133,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT002",
+    "init_state_hash": "d22cb621cb9eeb79",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.16369,
+     0.00153,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16369,
+     -0.06847,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT003",
+   "seed": 400003,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT003_blue_right.npz",
+   "sha256": "8ab5e9b9d23ac3b9d36638e43440ffe7947f3a4060674b28ace9b457f40d8fc2",
+   "T": 122,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT003",
+    "init_state_hash": "3231dbb5bcfa153a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.06013,
+     -0.10347,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.06013,
+     -0.03347,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT004",
+   "seed": 400004,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT004_blue_right.npz",
+   "sha256": "5a37ed8cfb1fbb8cc491c3995dc52ec4890c7a502129e691ee563f12e261edf3",
+   "T": 131,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT004",
+    "init_state_hash": "299125562d780613",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13485,
+     -0.08044,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13485,
+     -0.010439999999999991,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT005",
+   "seed": 400005,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT005_blue_right.npz",
+   "sha256": "dfbbbd6816a93fee6b978d56697d9a08651e299bcddf989eff3be8e63f8fda72",
+   "T": 138,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT005",
+    "init_state_hash": "630b54c0a678d45d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.13014,
+     -0.08773,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13014,
+     -0.017729999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT006",
+   "seed": 400006,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT006_blue_right.npz",
+   "sha256": "c22fa72acb569e214d23eda730a5eb9168c42cce94ef6f7282ede81054159e76",
+   "T": 137,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT006",
+    "init_state_hash": "c5234b3b7f91429a",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.14112,
+     0.0665,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14112,
+     -0.003500000000000003,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT007",
+   "seed": 400007,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT007_blue_right.npz",
+   "sha256": "0c7a09a9b624b04de54896a5d092a425fb33f5c586fa7402d028817abc57df18",
+   "T": 122,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT007",
+    "init_state_hash": "0dd8303be038b1fd",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.02772,
+     -0.0737,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.02772,
+     -0.003699999999999995,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT008",
+   "seed": 400008,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT008_blue_right.npz",
+   "sha256": "86de20d84bb311598719a84bcfd13bd2acb6671df019a9b20c379eb0e1833a2c",
+   "T": 122,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT008",
+    "init_state_hash": "3bc5a9979b0e7bf8",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03093,
+     -0.0919,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03093,
+     -0.02189999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT009",
+   "seed": 400009,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT009_blue_right.npz",
+   "sha256": "9c16683fc3a7a7f5a3c989c53c992333a9e22b3bf492b1a0645e890af0bdaaea",
+   "T": 128,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT009",
+    "init_state_hash": "fae419959ad3992e",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.10397,
+     0.11572,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10397,
+     0.04572,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT010",
+   "seed": 400010,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT010_blue_right.npz",
+   "sha256": "e07c820d407a5618bf6d553e94cb683caa623b656025810f84065e3ead9ef072",
+   "T": 148,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT010",
+    "init_state_hash": "3304b226800a32b0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.13094,
+     0.09987,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.13094,
+     0.029869999999999994,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT011",
+   "seed": 400011,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT011_blue_right.npz",
+   "sha256": "40770e4a2c9c793cc8837a3008321b708ea064c7f06cdda19c7b8c7b11cea591",
+   "T": 122,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT011",
+    "init_state_hash": "c9c5d754481124a3",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.07512,
+     0.03737,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07512,
+     -0.032630000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT012",
+   "seed": 400012,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT012_blue_right.npz",
+   "sha256": "31a7512ffb3543d3134460bea3b55c14ebe0e992ca9748ac6fecf1edb9b07ab2",
+   "T": 120,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT012",
+    "init_state_hash": "489899f41a9a63f9",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.08195,
+     -0.10342,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08195,
+     -0.03341999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT013",
+   "seed": 400013,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT013_blue_right.npz",
+   "sha256": "2079f516a39f414ff76411340069073b4499285c34c9c949e4c2ac216ac0980b",
+   "T": 154,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT013",
+    "init_state_hash": "7c902ec6baeef857",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.12961,
+     -0.06012,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12961,
+     0.009880000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT014",
+   "seed": 400014,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT014_blue_right.npz",
+   "sha256": "5ab86100ab47f36eea2ef30b8eb7d224f8d374582bef532159f3d72891c0e654",
+   "T": 160,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT014",
+    "init_state_hash": "24b7b4e5158689ed",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.16436,
+     -0.03027,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16436,
+     0.03973000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT015",
+   "seed": 400015,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT015_blue_right.npz",
+   "sha256": "7ae93f6e9d738b9e9b746841d91234adab03b4982e13246aaf70ce70241564cb",
+   "T": 126,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT015",
+    "init_state_hash": "fb064208780941a8",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15098,
+     -0.08279,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15098,
+     -0.012789999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT016",
+   "seed": 400016,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT016_blue_right.npz",
+   "sha256": "241643a6753687756f13c00475eb79ce9e44d95bb8cff4dc114fcf6027c92d73",
+   "T": 131,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT016",
+    "init_state_hash": "b8acf042e2bb4b99",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1101,
+     0.06257,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1101,
+     -0.007430000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT017",
+   "seed": 400017,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT017_blue_right.npz",
+   "sha256": "76f91d034008e1442c0480663e89b6d539ea21bc7c9e7f0b2e556fc747f0c07d",
+   "T": 149,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT017",
+    "init_state_hash": "0769fe28ca26ceb6",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.03283,
+     0.06865,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03283,
+     -0.001350000000000004,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT018",
+   "seed": 400018,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT018_blue_right.npz",
+   "sha256": "c81a2ca934fbffc6d009f48b976487f7ba04d17c27266b46725ad65a844d72a8",
+   "T": 135,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT018",
+    "init_state_hash": "b18b3a416900fc30",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.09802,
+     -0.04832,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09802,
+     0.021680000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT019",
+   "seed": 400019,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT019_blue_right.npz",
+   "sha256": "f8791da3ff0cec234b4a72a142c3972d15bcaab8f656d83a563a6fdef0c3f966",
+   "T": 120,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT019",
+    "init_state_hash": "17f2e8c9f4f43bcb",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01623,
+     -0.0553,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01623,
+     0.014700000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT020",
+   "seed": 400020,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT020_blue_right.npz",
+   "sha256": "9b3c1f51250373c269e8dc5c6e21821c5b228a0bbd13153d99a5a66d1b83417a",
+   "T": 123,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT020",
+    "init_state_hash": "050deb96b3dad3f0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12446,
+     0.03309,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12446,
+     -0.036910000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT021",
+   "seed": 400021,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT021_blue_right.npz",
+   "sha256": "0420ce54bbd58badcf22908a6ace740aa881a5d4b4412beb3656726a09af4545",
+   "T": 158,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT021",
+    "init_state_hash": "3363842085131eb0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04036,
+     -0.09794,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04036,
+     -0.027939999999999993,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT022",
+   "seed": 400022,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT022_blue_right.npz",
+   "sha256": "ed1b86d3db02000f11c9cdaee4f547696ac73d84a135a09f3947ba5ca84f8f1f",
+   "T": 121,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT022",
+    "init_state_hash": "e2b0fe566c7dfdd0",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.01439,
+     -0.06368,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.01439,
+     0.006320000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT023",
+   "seed": 400023,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT023_blue_right.npz",
+   "sha256": "f7cf39e5a60f66fd69cc4ee1c252ec9deb36c68596b89ce05f23aa592ec80ce7",
+   "T": 120,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT023",
+    "init_state_hash": "6adc5e96d6ada19f",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.05898,
+     -0.04711,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05898,
+     0.022890000000000008,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT024",
+   "seed": 400024,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT024_blue_right.npz",
+   "sha256": "8403ee90ee32ed7eb32cc39c92c7c5af7d0909adc147a879ba5bebba4be16157",
+   "T": 129,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT024",
+    "init_state_hash": "a7ab3c188155b339",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07879,
+     -0.10305,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07879,
+     -0.033049999999999996,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT025",
+   "seed": 400025,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT025_blue_right.npz",
+   "sha256": "bf6f2b752511919c64cc199e6e0a7581dd7885702b1435db04c45fbf12baf5c8",
+   "T": 123,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT025",
+    "init_state_hash": "06983d1cc4e81d34",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03382,
+     -0.09748,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03382,
+     -0.02747999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT026",
+   "seed": 400026,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT026_blue_right.npz",
+   "sha256": "da43fb6c473bc862ac752827dca437cd82fc8461ddf8f156ded3c4f798658d45",
+   "T": 113,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT026",
+    "init_state_hash": "4d4cc8733c61ebf4",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.05078,
+     0.01137,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05078,
+     -0.05863000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT027",
+   "seed": 400027,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT027_blue_right.npz",
+   "sha256": "ab261c70b0f8422032133ca3dcf41dbd5f3d4e62a7d37cb811334a37b312dbd0",
+   "T": 132,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT027",
+    "init_state_hash": "a49c2f292a70ed97",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.11696,
+     -0.02734,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.11696,
+     0.042660000000000003,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT028",
+   "seed": 400028,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT028_blue_right.npz",
+   "sha256": "2483cd223e9c48d6cda2c05c3363b9b5cac425b3bb953d862a7489c942357e80",
+   "T": 113,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT028",
+    "init_state_hash": "0dcccccbe25aae97",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04916,
+     -0.06829,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04916,
+     0.0017100000000000032,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT029",
+   "seed": 400029,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT029_blue_right.npz",
+   "sha256": "a2b3039126ec9f4cd4b6bc5896cb3e2d3c5413aaa26461ac25c159419bcbdbd8",
+   "T": 134,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT029",
+    "init_state_hash": "0bab6de2fcf696d5",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.07762,
+     -0.00057,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07762,
+     0.06943,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT030",
+   "seed": 400030,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT030_blue_right.npz",
+   "sha256": "ca16ed293569b7733ba22037fde8162f4896578d7e84f951d55c473fea167aa0",
+   "T": 151,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT030",
+    "init_state_hash": "332c3a0fc108d695",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.1523,
+     -0.00393,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1523,
+     0.06607,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT031",
+   "seed": 400031,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT031_blue_right.npz",
+   "sha256": "37591ccfcd0dec923844837f79f3a6aaa88689aa542b2bdf3e363c1810c17de6",
+   "T": 200,
+   "success": false,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT031",
+    "init_state_hash": "93f233c5a1377742",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14246,
+     -0.07794,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14246,
+     -0.007939999999999989,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT032",
+   "seed": 400032,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT032_blue_right.npz",
+   "sha256": "c0dec079a030d2a5e81e19d0f27da943df0d458a9b1fe0c603680b3c00a5c314",
+   "T": 149,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT032",
+    "init_state_hash": "22b235607b404e4c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.16599,
+     -0.02801,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.16599,
+     0.041990000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT033",
+   "seed": 400033,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT033_blue_right.npz",
+   "sha256": "20b3858e0afc1f4aa2fc66ddc55827e51c8d83e31ded8dff3175baaa82580a81",
+   "T": 126,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT033",
+    "init_state_hash": "d00362ec45cbe5bb",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.04314,
+     -0.04816,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.04314,
+     0.021840000000000005,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT034",
+   "seed": 400034,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT034_blue_right.npz",
+   "sha256": "cb922bdaa58b4fbfae5508e55e6dddf95be951493055762e4c00d9828259c818",
+   "T": 132,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT034",
+    "init_state_hash": "9ec0e40087502577",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.09625,
+     -0.00742,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.09625,
+     0.06258000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT035",
+   "seed": 400035,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT035_blue_right.npz",
+   "sha256": "636a3ac6aec4c329033ed7072576b9691f9f85d5fda87ba189a1f582a4e25ff6",
+   "T": 147,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT035",
+    "init_state_hash": "08759922125aba9c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15893,
+     -0.08134,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15893,
+     -0.011339999999999989,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT036",
+   "seed": 400036,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT036_blue_right.npz",
+   "sha256": "47fdec29a045128d79fd0c2160463b122300b41d4247b4915c908d4b07940204",
+   "T": 135,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT036",
+    "init_state_hash": "5a50e3bc9b1d01d6",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.10389,
+     -0.05279,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.10389,
+     0.01721000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT037",
+   "seed": 400037,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT037_blue_right.npz",
+   "sha256": "8cbf85c3213ce67e17e32d460ac496ac28a290efeb54682a2abf4e2398c6c272",
+   "T": 131,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT037",
+    "init_state_hash": "415184f9bd0da625",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.05667,
+     -0.01053,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.05667,
+     0.05947000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT038",
+   "seed": 400038,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT038_blue_right.npz",
+   "sha256": "3dbfa846302e242a039e733892b0290c51b824f9a63c44e39242bbd1bc93c64b",
+   "T": 138,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT038",
+    "init_state_hash": "0e977ec03fe8d01d",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.08567,
+     -0.09092,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08567,
+     -0.020919999999999994,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT039",
+   "seed": 400039,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT039_blue_right.npz",
+   "sha256": "02fd2ce39909b7eaa6f17ed847e197c1091a9f610774b008d9b2cbf6528447b5",
+   "T": 153,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT039",
+    "init_state_hash": "2886a0acbc9d7bb2",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15486,
+     -0.04749,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15486,
+     0.02251000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT040",
+   "seed": 400040,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT040_blue_right.npz",
+   "sha256": "9e46f65da1dce27aea4ba88995ed6d3ef3ec3ebb95a1bd0c49cfd35220759ccf",
+   "T": 132,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT040",
+    "init_state_hash": "5fefe2759cd68ade",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.0721,
+     -0.0087,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0721,
+     0.06130000000000001,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT041",
+   "seed": 400041,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT041_blue_right.npz",
+   "sha256": "a2346532af46638e838cd85471c2b8595c253ffd8ed65282894b8517feba5c79",
+   "T": 147,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT041",
+    "init_state_hash": "41fc6b00917e5e85",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.1377,
+     0.09799,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.1377,
+     0.027989999999999987,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT042",
+   "seed": 400042,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT042_blue_right.npz",
+   "sha256": "fb7c177077bd2c1465860208105b60063ce55f832ba5cd3784da5cac660184ab",
+   "T": 134,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT042",
+    "init_state_hash": "a6ea507d72665e69",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.14454,
+     -0.05477,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.14454,
+     0.015230000000000007,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT043",
+   "seed": 400043,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT043_blue_right.npz",
+   "sha256": "8f9c6a0d01d82039fe95a9d029905dec96b9d2e86b8885bbf9271a1dca4b33c6",
+   "T": 142,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT043",
+    "init_state_hash": "bbead65090627d32",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.15145,
+     -0.06962,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.15145,
+     0.00038000000000000533,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT044",
+   "seed": 400044,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT044_blue_right.npz",
+   "sha256": "1e67cd105b2dd8b36def3647428e65f014bb5e47a364af474d68e6fa5459ed4b",
+   "T": 120,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT044",
+    "init_state_hash": "e1639e72f868f20c",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.0316,
+     0.10814,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.0316,
+     0.03813999999999999,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT045",
+   "seed": 400045,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT045_blue_right.npz",
+   "sha256": "5bf2c609c96e1243ccdcd995c0b5b2564b2a6f226a028040b7e12f6b8ebd0f54",
+   "T": 132,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT045",
+    "init_state_hash": "84fb3460bd204b43",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.07873,
+     0.09338,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.07873,
+     0.023379999999999998,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT046",
+   "seed": 400046,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT046_blue_right.npz",
+   "sha256": "06c815429d67beff6d90882dd089eed0010374e1e435d2a3b8c109ef68651011",
+   "T": 118,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT046",
+    "init_state_hash": "3dff82f66af8c542",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.03376,
+     -0.04822,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.03376,
+     0.021780000000000008,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT047",
+   "seed": 400047,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT047_blue_right.npz",
+   "sha256": "0e731027c0ee8d5ea40b4ee97c911c0ac77f60ab1ede9d139b275f9dee7e7c08",
+   "T": 125,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT047",
+    "init_state_hash": "84a8a99588e86b71",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.12762,
+     0.06112,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.12762,
+     -0.008880000000000006,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT048",
+   "seed": 400048,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT048_blue_right.npz",
+   "sha256": "b351535b39719caa71cbe7c7ab187e49e8cca982ee3a2a865ef570ec34f6008a",
+   "T": 126,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT048",
+    "init_state_hash": "5adb20f67a1a8565",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     0.07
+    ],
+    "cube_before": [
+     0.00955,
+     -0.00426,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.00955,
+     0.06574,
+     0.819784242198519
+    ]
+   }
+  },
+  {
+   "robot": "Sawyer",
+   "embodiment_id": 1,
+   "layout_id": "WT049",
+   "seed": 400049,
+   "color": "blue",
+   "tray": "right",
+   "instruction": "Put the blue cube in the right tray.",
+   "path": "data/episodes/Sawyer/WT049_blue_right.npz",
+   "sha256": "199158ac1cc75e1aee4ff0a6beb2ca482b144c6c3055a1bf15166f7e7bb30dee",
+   "T": 123,
+   "success": true,
+   "tag": "wm_heldout",
+   "disturbance": {
+    "layout_id": "WT049",
+    "init_state_hash": "cc1e509d9743fc62",
+    "trigger": "control step 12, cube untouched and on the table",
+    "fired": true,
+    "step": 12,
+    "displacement_xy": [
+     0.0,
+     -0.07
+    ],
+    "cube_before": [
+     0.08085,
+     0.08423,
+     0.8197842352445346
+    ],
+    "cube_after": [
+     0.08085,
+     0.014229999999999993,
+     0.819784242198519
+    ]
+   }
+  }
+ ]
+}

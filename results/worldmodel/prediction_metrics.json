@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "train_episodes": 310,
+  "train_frames": 38995,
+  "train_samples": 112955,
+  "heldout_episodes": 50,
+  "heldout_frames": 6708,
+  "latent_dim": 576,
+  "final_train_loss": {
+   "real": 0.13532598316669464,
+   "shuffled": 0.15413111448287964
+  },
+  "wall_s": 143.61444783210754,
+  "note": "MSE in standardised latent units; *_vs_last_obs = 1 - mse/last-observation mse (positive = better than copying the current latent)"
+ },
+ "held_out_prediction": {
+  "h=1": {
+   "n": 6658,
+   "last_observation_mse": 0.19223210215568542,
+   "real_mse": 0.14170336723327637,
+   "real_vs_last_obs": 0.2628527408054182,
+   "shuffled_trained_mse": 0.1481379270553589,
+   "shuffled_trained_vs_last_obs": 0.22937987259076753,
+   "real_model_with_shuffled_test_actions_mse": 0.19787058234214783
+  },
+  "h=4": {
+   "n": 6508,
+   "last_observation_mse": 0.5125566124916077,
+   "real_mse": 0.22407716512680054,
+   "real_vs_last_obs": 0.5628245550525026,
+   "shuffled_trained_mse": 0.26136890053749084,
+   "shuffled_trained_vs_last_obs": 0.4900682301864355,
+   "real_model_with_shuffled_test_actions_mse": 0.4266158640384674
+  },
+  "h=8": {
+   "n": 6308,
+   "last_observation_mse": 0.8515998721122742,
+   "real_mse": 0.2777482867240906,
+   "real_vs_last_obs": 0.6738511878410987,
+   "shuffled_trained_mse": 0.36119821667671204,
+   "shuffled_trained_vs_last_obs": 0.575859240348627,
+   "real_model_with_shuffled_test_actions_mse": 0.6985908150672913
+  }
+ }
+}

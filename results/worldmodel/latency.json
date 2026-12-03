@@ -1,0 +1,15 @@
+{
+ "vla": {
+  "p50_ms": 64.1033330002756,
+  "p95_ms": 65.41389614894797,
+  "n": 100,
+  "warmup": 20
+ },
+ "vla_plus_wm": {
+  "p50_ms": 67.80862499999785,
+  "p95_ms": 68.27737114945194,
+  "n": 100,
+  "warmup": 20
+ },
+ "hardware": "Apple M2, 8 GB, PyTorch MPS (backbone fp16); world model on CPU; machine shared with other jobs while measured"
+}

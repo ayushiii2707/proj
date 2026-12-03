@@ -8,6 +8,8 @@ export XEMB_RES=384                      # 384-px frames -> 36 visual tokens (de
 STEPS=${STEPS:-8000}; ARCH="--d 384 --layers 6"; NL=${N_LAYOUTS:-50}; HO=${HO:-red,right}
 STAGES=${@:-primary controls budgets}
 run() { # cond seed budget
+  while [ -f logs/PAUSE ]; do sleep 30; done            # other GPU jobs (LoRA ablation, world model) take priority while this flag exists
+  while pgrep -f "scripts/train.py" >/dev/null; do sleep 15; done   # never overlap two GPU trainings (8 GB machine)
   local d="runs/${HO/,/-}/b$3/$1/s$2"
   [ -f "$d/train_log.json" ] || python -W ignore scripts/train.py --condition $1 --seed $2 --budget $3 --heldout $HO --steps $STEPS $ARCH >> logs/sweep_train.log 2>&1
   local tag="test_Sawyer_${d#runs/}"; tag=${tag//\//_}

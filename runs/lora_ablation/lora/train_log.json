@@ -1,0 +1,122 @@
+{
+ "args": {
+  "mode": "lora",
+  "out": "runs/lora_ablation/lora",
+  "seed": 17,
+  "steps": 1500,
+  "bs_s": 8,
+  "bs_p": 8,
+  "lr": 0.001,
+  "lora_lr": 0.0003,
+  "r": 8,
+  "alpha": 16,
+  "verify_reload": null,
+  "dev_stride": 6,
+  "condition": "joint_correct",
+  "heldout": "red,right",
+  "budget": 0
+ },
+ "trainable_head": 11727752,
+ "trainable_lora": 589824,
+ "curve": [
+  {
+   "step": 100,
+   "train_loss": 0.23889510333538055,
+   "t": 528.3884210586548
+  },
+  {
+   "step": 200,
+   "train_loss": 0.18411898612976074,
+   "t": 1071.2837612628937
+  },
+  {
+   "step": 300,
+   "train_loss": 0.13685190677642822,
+   "t": 1591.5048582553864
+  },
+  {
+   "step": 400,
+   "train_loss": 0.08730063587427139,
+   "t": 2114.427574157715
+  },
+  {
+   "step": 500,
+   "train_loss": 0.11577336490154266,
+   "t": 2635.1702630519867
+  },
+  {
+   "step": 600,
+   "train_loss": 0.08136378228664398,
+   "t": 3152.5490460395813
+  },
+  {
+   "step": 700,
+   "train_loss": 0.11010392755270004,
+   "t": 3673.2087852954865
+  },
+  {
+   "step": 800,
+   "train_loss": 0.07571198791265488,
+   "t": 4214.688214063644
+  },
+  {
+   "step": 900,
+   "train_loss": 0.12022779881954193,
+   "t": 4735.554314136505
+  },
+  {
+   "step": 1000,
+   "train_loss": 0.08681689202785492,
+   "t": 5249.557144165039
+  },
+  {
+   "step": 1100,
+   "train_loss": 0.095248743891716,
+   "t": 5761.221570014954
+  },
+  {
+   "step": 1200,
+   "train_loss": 0.08611525595188141,
+   "t": 6245.758486032486
+  },
+  {
+   "step": 1300,
+   "train_loss": 0.07426400482654572,
+   "t": 6718.080357074738
+  },
+  {
+   "step": 1400,
+   "train_loss": 0.08885596692562103,
+   "t": 7191.38433098793
+  },
+  {
+   "step": 1500,
+   "train_loss": 0.12803961336612701,
+   "t": 7674.208282232285
+  }
+ ],
+ "checks": {
+  "step1_lora_grads": {
+   "A_nonzero": "0/48",
+   "B_nonzero": "48/48"
+  },
+  "step2_lora_grads": {
+   "A_nonzero": "48/48",
+   "B_nonzero": "48/48"
+  },
+  "base_weights_unchanged": true,
+  "lora_params_moved": true
+ },
+ "dev_seen_huber": 0.0747504701079952,
+ "optimizer_steps": 1500,
+ "samples_per_step": 16,
+ "wall_s": 7785.917517185211,
+ "gpu_hours": 2.162754865884781,
+ "peak_mps_driver_gb": 4.312469482421875,
+ "trainable_total": 12317576,
+ "condition": "joint_correct",
+ "seed": 17,
+ "heldout": "red,right",
+ "budget": 0,
+ "note": "reduced schedule; wall-clock shared the GPU with the main sweep, so times are inflated"
+}
