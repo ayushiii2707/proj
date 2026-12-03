@@ -3,291 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LangBridge: The Game</title>
+<title>LangBridge · Night Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#0b0a1f;--bg2:#14123a;--bg3:#1d1a52;--ink:#f4f0ff;--mute:#a49ed6;--y:#ffd23f;--m:#5cf2c2;--c:#ff6b81;--b:#6c8cff;--p:#b583ff;
---px:"Press Start 2P",ui-monospace,Menlo,monospace;--sg:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+@property --iris{syntax:"<length>";inherits:false;initial-value:0px}
+:root{--night:#0f0c2b;--deep:#0b0820;--ink:#f4efe6;--ink2:#c9c2dd;--ink3:#9d95b8;--lime:#d4ff3a;--lime-ink:#1a1d05;--coral:#ff8a6b;--glass:rgba(18,15,46,.74);--glass2:rgba(14,11,36,.92);--line:rgba(244,239,230,.16);--r:16px;
+--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sg);overflow-x:hidden;padding-bottom:130px}
-canvas{image-rendering:pixelated;image-rendering:crisp-edges}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-#road{position:fixed;left:0;right:0;bottom:0;width:100%;height:120px;z-index:25;border-top:4px solid var(--ink)}
-.hud{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;gap:12px;align-items:center;padding:8px 12px;font:10px/1 var(--px);background:var(--bg);border-bottom:4px solid var(--y)}
-.logo{background:var(--y);color:var(--bg);padding:7px 9px;box-shadow:3px 3px 0 var(--c);white-space:nowrap;text-decoration:none}
-.lvl-name{color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.xp{flex:1;height:16px;border:3px solid var(--ink);background:var(--bg);min-width:50px;position:relative}
-.xp i{display:block;height:100%;width:0;background:var(--m)}
-.xp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--bg) 6px 8px)}
-.coins{color:var(--y);white-space:nowrap}
-.coins b{display:inline-block;width:10px;height:10px;background:var(--y);border:2px solid #000;margin-right:6px;vertical-align:-1px}
-.hbtn{font:10px/1 var(--px);cursor:pointer;border:3px solid var(--ink);background:var(--bg2);color:var(--ink);padding:7px 9px;box-shadow:3px 3px 0 #000;text-decoration:none;white-space:nowrap}
-.hbtn:hover{background:var(--c);color:#000}.hbtn:active{transform:translate(3px,3px);box-shadow:none}
-.hbtn.go{background:var(--m);color:#000}
-.lvl{position:relative;z-index:2;max-width:940px;margin:0 auto;padding:96px 14px 30px}
-.chip{display:inline-block;font:10px/1 var(--px);padding:7px 9px;background:var(--c);color:#000;margin-bottom:12px;box-shadow:3px 3px 0 #000}
-h2{font-size:clamp(30px,5.4vw,54px);line-height:1.05;letter-spacing:-1px;text-shadow:4px 4px 0 #000;margin-bottom:10px}
-h3{font-size:18px;margin:0 0 8px}
-.sub{color:#cfc9f5;max-width:720px;margin-bottom:18px;text-shadow:2px 2px 0 #000}
-.panel{background:var(--bg2);border:4px solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;margin-bottom:18px;position:relative}
-.panel.y{border-color:var(--y)}.panel.m{border-color:var(--m)}.panel.c{border-color:var(--c)}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.title{min-height:calc(100vh - 110px);display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding-top:90px}
-@media(max-width:820px){.title{grid-template-columns:1fr}}
-.title h1{font:clamp(18px,4.7vw,50px)/1.2 var(--px);text-shadow:5px 5px 0 #000;margin:6px 0 18px;word-break:break-word}
-.title h1 span{display:inline-block;animation:hop 1.8s infinite;color:var(--y)}
-.title h1 span:nth-child(3n){color:var(--m)}.title h1 span:nth-child(3n+1){color:var(--c)}
-@keyframes hop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-12px)}}
-.lede{font-size:19px;color:#e7e2ff;max-width:520px;text-shadow:2px 2px 0 #000;margin-bottom:22px}
-.start{font:14px/1 var(--px);color:var(--y);animation:blink 1s steps(2) infinite;margin:6px 0 20px;text-shadow:3px 3px 0 #000}
-@keyframes blink{50%{opacity:0}}
-.big-btn{display:inline-block;font:12px/1.4 var(--px);padding:14px 16px;border:4px solid var(--ink);background:var(--y);color:#000;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;margin:0 8px 10px 0}
-.big-btn:hover{background:var(--m)}.big-btn:active{transform:translate(5px,5px);box-shadow:none}.big-btn.alt{background:var(--bg2);color:var(--ink)}.big-btn.alt:hover{background:var(--c);color:#000}
-.crt{background:#05040f;border:6px solid var(--ink);box-shadow:8px 8px 0 #000;padding:10px;position:relative}
-.crt::after{content:"";position:absolute;inset:10px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none}
-.crt svg{width:100%;display:block}.crt small{display:block;text-align:center;font:8px/1.6 var(--px);color:var(--mute);margin-top:8px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;counter-reset:s}
-.step{counter-increment:s;padding-top:46px}
-.step::before{content:counter(s);position:absolute;top:-4px;left:-4px;width:34px;height:34px;background:var(--y);color:#000;font:12px/34px var(--px);text-align:center;border:4px solid #000}
-.step h4{margin-bottom:4px;color:var(--m)}.step p{color:#cfc9f5;font-size:14px}
-.stat .big{font:clamp(14px,2.3vw,22px)/1.3 var(--px);color:var(--y);text-shadow:3px 3px 0 #000}.stat .lab{color:var(--mute);font-size:14px;margin-top:6px}
-.row{display:grid;grid-template-columns:210px 1fr 84px;gap:12px;align-items:center;margin-bottom:14px}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
-.row .n{font-weight:700}.row .n small{display:block;color:var(--mute);font-weight:400;font-size:12px}
-.track{position:relative;height:30px;border:3px solid var(--ink);background:var(--bg)}
-.fill{height:100%;width:0;transition:width 1.3s steps(14)}
-.track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 3px),var(--bg) calc(5% - 3px) 5%);pointer-events:none}
-.dot{position:absolute;top:50%;width:12px;height:12px;background:#fff;border:3px solid #000;transform:translate(-50%,-50%) rotate(45deg);z-index:2}
-.pct{font:14px/1 var(--px);text-align:right}
-.legend{color:var(--mute);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;text-align:left;border-bottom:2px dashed #3a3680}th{color:var(--m);font:9px/1.4 var(--px)}
-tr:hover td{background:#1d1a52}
-.tag{display:inline-block;font:8px/1 var(--px);padding:6px 7px;border:3px solid;background:#000}
-.tag.ok{color:var(--m);border-color:var(--m)}.tag.no{color:var(--y);border-color:var(--y)}.tag.run{color:var(--c);border-color:var(--c);animation:blink 1s steps(2) infinite}
-.ok{color:var(--m)}.bad{color:var(--c)}.warn{color:var(--y)}
-.note{background:#241f55;border:3px solid var(--y);padding:10px 12px;font-size:14px;margin-top:14px;box-shadow:4px 4px 0 #000}
-.note b{color:var(--y)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tab{font:9px/1 var(--px);cursor:pointer;border:3px solid var(--ink);background:var(--bg);color:var(--ink);padding:9px 10px;box-shadow:3px 3px 0 #000}.tab.on{background:var(--m);color:#000}
-video{width:100%;border:4px solid var(--ink);background:#000;display:block}
-pre{background:#05040f;border:3px solid var(--ink);padding:12px;overflow:auto;font-size:13px;color:var(--m);position:relative;margin-bottom:12px}
-.copy{position:absolute;right:6px;top:6px;font:8px/1 var(--px);border:3px solid var(--ink);background:var(--bg2);color:var(--ink);padding:5px 7px;cursor:pointer}
-code{background:#05040f;padding:1px 6px;color:var(--m);font-size:13px}
-.toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-300%);opacity:0;z-index:20;background:var(--y);color:#000;border:4px solid #000;box-shadow:5px 5px 0 var(--c);padding:10px 14px;font:10px/1.4 var(--px);transition:transform .35s steps(5),opacity .2s}
-.toast.show{transform:translate(-50%,0);opacity:1}
-.map{position:fixed;inset:0;z-index:50;background:rgba(5,4,15,.94);display:none;padding:90px 16px 20px;overflow:auto}
-.map.on{display:block}.map h2{text-align:center}
-.tiles{max-width:900px;margin:18px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.tile{cursor:pointer;background:var(--bg2);border:4px solid var(--ink);box-shadow:5px 5px 0 #000;padding:14px;text-align:left;color:var(--ink);font:inherit}
-.tile:hover{background:var(--c);color:#000;transform:translate(-2px,-2px)}
-.tile b{display:block;font:10px/1.4 var(--px);color:var(--y);margin-bottom:6px}.tile:hover b{color:#000}
-.close{position:absolute;right:14px;top:80px}
-footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:13px;padding:30px 14px 40px;text-shadow:2px 2px 0 #000}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .5s steps(6),transform .5s steps(6)}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+html{background:var(--night)}
+body{background:radial-gradient(1200px 700px at 70% 20%,#241b5e 0,var(--night) 60%);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(7,5,24,.75) 100%),linear-gradient(180deg,rgba(15,12,43,.55),transparent 18%,transparent 80%,rgba(15,12,43,.7))}
+.tag3d{position:fixed;left:0;top:0;z-index:3;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime-ink);background:var(--lime);padding:6px 10px;border-radius:99px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap;will-change:transform}
+.tag3d.on{opacity:1}#lblB{background:var(--coral)}
+html:not(.gl) .tag3d{display:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;padding:16px clamp(14px,3vw,34px)}
+.brand{font:700 13px/1 var(--mono);letter-spacing:.14em;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);animation:beat 2.4s infinite}
+@keyframes beat{50%{transform:scale(1.5);opacity:.6}}
+.pill{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);padding:10px 14px;border-radius:99px;cursor:pointer;transition:.25s;white-space:nowrap}
+.pill:hover{border-color:var(--lime);color:var(--lime)}.pill.p{background:var(--lime);color:var(--lime-ink);border-color:var(--lime);font-weight:700}.pill.p:hover{background:#e3ff7a;color:var(--lime-ink)}
+kbd{font:500 10px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:6px;color:var(--ink3)}
+.rail{position:fixed;left:clamp(10px,2vw,26px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.rail button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink3);position:relative;transition:.3s}
+.rail button.on{background:var(--lime);border-color:var(--lime);box-shadow:0 0 12px var(--lime);transform:scale(1.35)}
+.rail button span{position:absolute;left:22px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);letter-spacing:.06em;white-space:nowrap;color:var(--ink);background:var(--glass2);border:1px solid var(--line);padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.rail button:hover span{opacity:1}
+@media(max-width:820px){.rail{display:none}}
+.read{position:fixed;left:clamp(14px,3vw,34px);bottom:18px;z-index:40;font:500 11px/1.4 var(--mono);letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+.read b{color:var(--lime);font-weight:700}.read .bar{width:140px;height:2px;background:var(--line);margin-top:8px;position:relative}.read .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
+.hint{position:fixed;right:clamp(14px,3vw,34px);bottom:18px;z-index:40;font:500 11px var(--mono);letter-spacing:.12em;color:var(--ink3);display:flex;gap:10px;align-items:center;transition:opacity .5s}
+.hint i{width:18px;height:28px;border:1.5px solid var(--ink3);border-radius:10px;position:relative}.hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;background:var(--lime);border-radius:2px;animation:wheelb 1.6s infinite}
+@keyframes wheelb{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.toast{position:fixed;right:clamp(14px,3vw,34px);top:72px;z-index:45;background:var(--glass2);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:12px;padding:10px 16px;transform:translateX(130%);transition:transform .55s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(12px)}
+.toast.show{transform:none}.toast small{display:block;font:500 10px var(--mono);letter-spacing:.14em;color:var(--lime)}.toast b{font-size:18px}
+main{position:relative;z-index:5}
+.ch{min-height:100vh;display:flex;padding:16vh clamp(14px,5vw,80px) 8vh;align-items:center}
+.ch.r{justify-content:flex-end}
+.col{width:min(620px,100%);display:flex;flex-direction:column;gap:16px}
+.ch.hero{align-items:flex-end;padding-bottom:10vh}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.eyebrow{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--lime);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--lime)}
+h1{font:700 clamp(54px,10.5vw,150px)/.92 var(--sans);letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--lime)}
+h2{font:700 clamp(34px,5vw,60px)/1 var(--sans);letter-spacing:-.035em}
+h3{font:700 18px/1.3 var(--sans);margin-bottom:6px}
+.lede{font-size:clamp(17px,1.6vw,21px);color:var(--ink2);max-width:520px}
+.sub{color:var(--ink2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{font:700 13px/1 var(--sans);padding:15px 22px;border-radius:99px;border:1px solid var(--line);color:var(--ink);background:var(--glass);backdrop-filter:blur(10px);text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{border-color:var(--lime);transform:translateY(-2px)}.btn.p{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}.btn.p:hover{background:#e3ff7a}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{font:500 11px var(--mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--ink2)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.step b{font:700 12px var(--mono);color:var(--lime-ink);background:var(--lime);width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.step p{color:var(--ink2);font-size:14px}.step h4{font-size:15px}
+.stat .big{font:700 clamp(28px,3.4vw,40px)/1.1 var(--sans);letter-spacing:-.03em;color:var(--lime)}.stat .lab{color:var(--ink3);font-size:13px;margin-top:4px}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin-bottom:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.row .n{font-weight:600;font-size:14px;line-height:1.3}.row .n small{display:block;color:var(--ink3);font-weight:400;font-size:11px}
+.track{position:relative;height:10px;border-radius:99px;background:rgba(244,239,230,.1)}
+.fill{height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.dot{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--night);transform:translate(-50%,-50%);z-index:2}
+.pct{font:700 15px var(--mono);text-align:right}
+.legend{color:var(--ink3);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}th{font:500 10px var(--mono);letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
+tr:hover td{background:rgba(244,239,230,.04)}
+.tag{display:inline-block;font:500 10px var(--mono);letter-spacing:.1em;padding:4px 9px;border-radius:99px;border:1px solid}
+.tag.ok{color:var(--lime);border-color:rgba(212,255,58,.45)}.tag.no{color:var(--coral);border-color:rgba(255,138,107,.45)}.tag.run{color:#7fd4ff;border-color:rgba(127,212,255,.5);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.4}}
+.ok{color:var(--lime)}.bad{color:var(--coral)}.warn{color:#ffd27a}
+.note{border-left:2px solid var(--coral);padding:8px 12px;background:rgba(255,138,107,.08);border-radius:0 10px 10px 0;color:#f4d9cf;font-size:13.5px;margin-top:12px}.note b{color:var(--coral)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{font:500 11px var(--mono);letter-spacing:.06em;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--ink2)}.tab.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
+pre{background:rgba(5,4,15,.7);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font:13px var(--mono);color:var(--lime);position:relative;margin-bottom:10px}
+.copy{position:absolute;right:8px;top:8px;font:500 10px var(--mono);border:1px solid var(--line);background:var(--glass2);color:var(--ink2);padding:4px 8px;border-radius:99px;cursor:pointer}
+code{font:12.5px var(--mono);color:var(--lime);background:rgba(5,4,15,.6);padding:1px 6px;border-radius:5px}
+.rise{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rise.in{opacity:1;transform:none}
+.hero .rise{transition-delay:calc(var(--d,0)*.12s)}
+footer{position:relative;z-index:5;text-align:center;color:var(--ink3);font:500 11px var(--mono);letter-spacing:.08em;padding:60px 14px 70px}
+.cut{--bar:clamp(44px,calc((100vh - 100vw / 2.39) / 2),15vh);position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:all}
+.cut__iris{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,transparent var(--iris),var(--deep) calc(var(--iris) + 1px))}
+.cut.open .cut__iris{animation:iris 1.5s cubic-bezier(.65,0,.2,1) forwards}
+@keyframes iris{to{--iris:150vmax}}
+.cut__bar{position:absolute;left:0;right:0;height:var(--bar);background:var(--deep);display:flex;align-items:center;justify-content:center;font:500 11px var(--mono);letter-spacing:.3em;color:var(--ink3);transition:transform 1s cubic-bezier(.65,0,.2,1)}
+.cut__bar.t{top:0}.cut__bar.b{bottom:0}.cut.bars .cut__bar.t{transform:translateY(-101%)}.cut.bars .cut__bar.b{transform:translateY(101%)}
+.cut__boot{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;transition:opacity .5s}
+.cut.open .cut__boot{opacity:0}
+.ring{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;border:2px solid rgba(244,239,230,.15);border-top-color:var(--lime);border-right-color:var(--coral);animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cut__boot p{font:500 11px var(--mono);letter-spacing:.3em;color:var(--ink2)}
+.cut.done{display:none}
+.wheelwrap{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(8,6,28,.82);backdrop-filter:blur(8px)}
+.wheelwrap.on{display:grid}
+.wheel{--r:min(200px,34vmin);position:relative;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:radial-gradient(circle,rgba(14,11,36,.2) 40%,rgba(14,11,36,.65) 41% 72%,transparent 73%);animation:wheelin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes wheelin{from{transform:rotate(6deg) scale(.9);opacity:0}}
+.slot{--size:min(80px,15vmin);position:absolute;left:calc(50% + var(--x) * .8);top:calc(50% + var(--y) * .8);width:var(--size);height:var(--size);transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font:700 clamp(12px,2.4vmin,16px) var(--mono);cursor:pointer;transition:.25s}
+.slot:hover,.slot.on{background:var(--lime);color:var(--lime-ink);transform:translate(-50%,-50%) scale(1.14);border-color:var(--lime)}
+.wcenter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:30%}
+.wcenter small{font:500 10px var(--mono);letter-spacing:.16em;color:var(--lime)}.wcenter b{font-size:clamp(15px,2.6vmin,20px);line-height:1.2}
+.wclose{position:absolute;top:18px;right:18px}
+html:not(.gl) body{background:radial-gradient(1000px 600px at 70% 10%,#2b2070,var(--night))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas>
-<canvas id="road"></canvas>
-<div class="hud"><a class="logo" href="#t0">LANGBRIDGE</a><span class="lvl-name" id="lname">PRESS START</span><div class="xp" title="Progress"><i id="xp"></i></div><span class="coins"><b></b><span id="coins">000</span></span><button class="hbtn" id="tourbtn">? TOUR</button><button class="hbtn" id="mapbtn">MAP [M]</button><a class="hbtn go" href="playground.html">ARCADE ▶</a></div>
-<div class="toast" id="toast"></div>
-<div class="map" id="map"><button class="hbtn close" id="mapx">CLOSE [ESC]</button><div class="lvl" style="padding-top:20px"><div style="text-align:center"><span class="chip">LEVEL SELECT</span><h2>Where to?</h2></div><div class="tiles" id="tiles"></div></div></div>
+<canvas id="gl"></canvas><div class="vig"></div>
+<div class="tag3d" id="lblA"></div><div class="tag3d" id="lblB"></div>
+
+<div class="cut" id="cut"><div class="cut__bar t">LANGBRIDGE · NIGHT LAB</div><div class="cut__iris"></div><div class="cut__boot"><div class="ring"></div><p>BOOTING THE LAB</p></div><div class="cut__bar b">PRESS ANY KEY TO SKIP</div></div>
+
+<div class="top"><a class="brand" href="#c0"><i></i>LANGBRIDGE</a><button class="pill" id="tourbtn">? Tour</button><button class="pill" id="wheelbtn">Chapters<kbd>M</kbd></button><a class="pill p" href="playground.html">Arcade ↗</a></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="read" id="read"><b id="rnum">00</b> / 07 · <span id="rname">PROLOGUE</span><div class="bar"><i id="rbar"></i></div></div>
+<div class="hint" id="hint"><i></i>SCROLL</div>
+<div class="toast" id="toast"><small>NOW ENTERING</small><b id="tname">–</b></div>
+<div class="wheelwrap" id="wheelwrap"><button class="pill wclose" id="wclose">Close<kbd>Esc</kbd></button><div class="wheel" id="wheel"><div class="wcenter"><small id="wsm">CHAPTERS</small><b id="wnm">Where to?</b></div></div></div>
 
 <main>
-<section class="lvl title" id="t0" data-name="PRESS START">
- <div>
-  <span class="chip">CROSS-ROBOT LANGUAGE TRANSFER</span>
-  <h1 id="bigtitle">LANGBRIDGE</h1>
-  <p class="lede">Can a robot learn a task it has <b>never done</b> by borrowing another robot's demos, with <b>words</b> as the bridge? Scroll to drive the rover through every level of the experiment.</p>
-  <div class="start">▼ SCROLL TO START ▼</div>
-  <a class="big-btn" href="#l1">START GAME</a><a class="big-btn alt" href="playground.html">INSERT COIN (PLAY)</a><a class="big-btn alt" href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">SOURCE</a>
- </div>
- <div class="crt">
-  <svg viewBox="0 0 400 300" aria-label="Animation: a robot arm moves a red cube into the right tray">
-   <rect x="10" y="20" width="380" height="260" fill="#10102a" stroke="#f4f0ff" stroke-width="3"/>
-   <rect x="40" y="40" width="90" height="70" fill="none" stroke="#5cf2c2" stroke-width="3" stroke-dasharray="6 5"/><text x="85" y="32" fill="#a49ed6" font-size="11" text-anchor="middle" font-family="monospace">LEFT TRAY</text>
-   <rect x="270" y="40" width="90" height="70" fill="none" stroke="#ffd23f" stroke-width="4"/><text x="315" y="32" fill="#ffd23f" font-size="11" text-anchor="middle" font-family="monospace">RIGHT TRAY (HELD OUT)</text>
-   <rect x="120" y="215" width="28" height="28" fill="#6c8cff" stroke="#000" stroke-width="3"/>
-   <g id="cube"><rect x="-14" y="-14" width="28" height="28" fill="#ff6b81" stroke="#000" stroke-width="3"/></g>
-   <g id="arm" stroke="#b583ff" stroke-width="10" stroke-linecap="square" fill="none"><line id="l1" x1="200" y1="270" x2="200" y2="200"/><line id="l2" x1="200" y1="200" x2="200" y2="150"/></g>
-   <rect x="186" y="256" width="28" height="22" fill="#2b2d42" stroke="#f4f0ff" stroke-width="3"/>
-   <rect id="hand" width="14" height="14" fill="#5cf2c2" stroke="#000" stroke-width="3"/>
-  </svg>
-  <small>THE QUEST: PUT THE RED CUBE IN THE RIGHT TRAY</small>
+<section class="ch hero" id="c0" data-name="Prologue" data-desc="Meet the two robots">
+ <div class="col">
+  <span class="eyebrow rise" style="--d:0">Cross-robot language transfer · simulation</span>
+  <h1 class="rise" style="--d:1">Lang<br>Bridge<em>.</em></h1>
+  <p class="lede rise" style="--d:2">Can a robot learn a task it has never done by borrowing another robot's demonstrations, with <b>words</b> as the bridge? Scroll to fly through the lab.</p>
+  <div class="btns rise" style="--d:3"><a class="btn p" href="#c1">Start the story</a><a class="btn" href="playground.html">Play with the robots</a><a class="btn" href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="chips rise" style="--d:4"><span class="chip">Panda → Sawyer</span><span class="chip">robosuite · MuJoCo</span><span class="chip">3 seeds · 50 test scenes</span></div>
  </div>
 </section>
 
-<section class="lvl" id="l1" data-name="LV1 · THE IDEA">
- <span class="chip reveal">LEVEL 1</span><h2 class="reveal">The Idea</h2>
- <p class="sub reveal">Two simulated arms: a <b>Panda</b> (teacher) and a <b>Sawyer</b> (student). Four instructions: red or blue cube → left or right tray. The Sawyer never sees <b>"red → right"</b>. The Panda does. Does that help, and is it the <i>correct words</i> or just <i>extra data</i>?</p>
- <div class="steps">
-  <div class="panel step reveal"><h4>TEACH</h4><p>A scripted expert recorded 1,040 perfect demos on both robots.</p></div>
-  <div class="panel step reveal"><h4>LEARN</h4><p>A frozen vision-language model reads picture + sentence; a small trained head outputs arm motion.</p></div>
-  <div class="panel step reveal"><h4>MESS WITH LABELS</h4><p>Train the Sawyer with Panda data labelled <b>correct</b>, <b>shuffled</b> or <b>blank</b>.</p></div>
-  <div class="panel step reveal"><h4>TEST</h4><p>50 fixed unseen scenes, 200 steps each. A rule-based referee judges.</p></div>
-  <div class="panel step reveal"><h4>SCORE</h4><p>3 training seeds and a paired bootstrap for the confidence interval.</p></div>
+<section class="ch" id="c1" data-name="The Idea" data-desc="What we asked">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 01</span><h2 class="rise">The idea</h2>
+  <p class="sub rise">Two simulated arms: a <b>Panda</b> (teacher) and a <b>Sawyer</b> (student). Four instructions: red or blue cube to the left or right tray. The Sawyer never sees <b>"red → right"</b>. The Panda does. Does that help, and is it the <i>correct words</i> or just <i>extra data</i>?</p>
+  <div class="glass rise steps">
+   <div class="step"><b>1</b><div><h4>Teach</h4><p>A scripted expert recorded 1,040 perfect demos on both robots.</p></div></div>
+   <div class="step"><b>2</b><div><h4>Learn</h4><p>A frozen vision-language model reads picture and sentence; a small trained head outputs arm motion.</p></div></div>
+   <div class="step"><b>3</b><div><h4>Mess with the labels</h4><p>Train the Sawyer with Panda data labelled correct, shuffled or blank.</p></div></div>
+   <div class="step"><b>4</b><div><h4>Test and score</h4><p>50 fixed unseen scenes, 200 steps each, judged by a rule-based referee. 3 seeds, paired bootstrap for the interval.</p></div></div>
+  </div>
+  <div class="grid g2">
+   <div class="glass stat rise"><div class="big" data-n="1040">0</div><div class="lab">scripted demonstrations</div></div>
+   <div class="glass stat rise"><div class="big"><span data-n="200">0</span>/200</div><div class="lab">expert success per arm, test scenes</div></div>
+   <div class="glass stat rise"><div class="big"><span id="lib">–</span>/100</div><div class="lab">LIBERO Spatial, public SmolVLA checkpoint</div></div>
+   <div class="glass stat rise"><div class="big" data-n="18">0</div><div class="lab">training runs planned</div></div>
+  </div>
  </div>
- <div class="grid g4" style="margin-top:6px">
-  <div class="panel stat reveal"><div class="big" data-n="1040">0</div><div class="lab">scripted demonstrations</div></div>
-  <div class="panel stat reveal"><div class="big"><span data-n="200">0</span>/200</div><div class="lab">expert success per arm on test scenes</div></div>
-  <div class="panel stat reveal"><div class="big"><span id="lib">–</span>/100</div><div class="lab">LIBERO Spatial, public SmolVLA checkpoint</div></div>
-  <div class="panel stat reveal"><div class="big" data-n="18">0</div><div class="lab">training runs planned (primary + controls)</div></div>
+</section>
+
+<section class="ch r" id="c2" data-name="The Arena" data-desc="The main result">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 02</span><h2 class="rise">The arena</h2>
+  <p class="sub rise">Held-out task <b>red → right</b> on the Sawyer, 0 target demos. Each bar is the mean success over seeds; the dots are the individual seeds (17, 29, 43), 50 test scenes each.</p>
+  <div class="glass rise"><div id="bars"></div><div class="legend">Higher is better. Intervals below cover layout noise only, not training-seed noise.</div></div>
+  <div class="glass rise"><h3>Is correct-labels really better?</h3><table id="ctab"></table>
+   <div class="note"><b>Honest reading.</b> Correct labels beat shuffled and blank labels, with intervals that exclude zero. The gain over Sawyer-only passes the +10 pp target but is not consistent across seeds and its interval is wide. Only 3 seeds.</div></div>
+  <div class="glass rise" style="overflow:auto"><h3>Per-seed scorecard</h3><table id="stab"></table></div>
+  <div class="glass rise"><h3>How the runs fail (held-out task, all seeds)</h3><div id="fails"></div><div class="legend">Labels are not exclusive. "Never grasped" dominates: the weak spot is approach precision, not choosing the wrong cube or tray.</div></div>
  </div>
 </section>
 
-<section class="lvl" id="l2" data-name="LV2 · THE ARENA">
- <span class="chip reveal">LEVEL 2</span><h2 class="reveal">The Arena: main result</h2>
- <p class="sub reveal">Held-out task <b>red → right</b> on the Sawyer, 0 target demos. Bar = mean success over seeds. The little diamonds are the individual seeds (17, 29, 43), 50 test scenes each.</p>
- <div class="panel y reveal"><div id="bars"></div><div class="legend">Higher is better. Intervals below cover layout noise only, not training-seed noise.</div></div>
- <h3 class="reveal">DAMAGE REPORT · is correct-labels really better?</h3>
- <div class="panel reveal"><table id="ctab"></table>
-  <div class="note"><b>Honest reading.</b> Correct labels beat shuffled and blank labels, with intervals that exclude zero. The gain over Sawyer-only passes the +10 pp target but is not consistent across seeds and its interval is wide. 3 seeds only.</div></div>
- <h3 class="reveal">Per-seed scorecard</h3>
- <div class="panel reveal" style="overflow:auto"><table id="stab"></table></div>
- <h3 class="reveal">GAME OVER REASONS (held-out task, all seeds)</h3>
- <div class="panel reveal"><div id="fails"></div><div class="legend">Labels are not exclusive. "Never grasped" dominates: the weak spot is approach precision, not choosing the wrong cube or tray.</div></div>
-</section>
-
-<section class="lvl" id="l3" data-name="LV3 · BOSS ROOMS">
- <span class="chip reveal">LEVEL 3</span><h2 class="reveal">Boss Rooms: the controls</h2>
- <p class="sub reveal">These ask whether the gain is "extra trajectories" rather than "correct words". <b>Vision-only</b> removes all language. <b>Matched compute</b> gives Sawyer-only the same number of updates as the joint models.</p>
- <div class="grid g2" id="ctrl"></div>
-</section>
-
-<section class="lvl" id="l4" data-name="LV4 · SIDE QUESTS">
- <span class="chip reveal">LEVEL 4</span><h2 class="reveal">Side Quests</h2>
- <div class="grid g2">
-  <div class="panel c reveal"><h3>LoRA on the vision encoder</h3><p class="legend">Reduced matched schedule, seed 17, dev scenes.</p><table id="lora" style="margin-top:8px"></table><div class="note">No benefit at this scale. Not a claim about LoRA in general.</div></div>
-  <div class="panel c reveal"><h3>World model + replanning</h3><p class="legend">Cube is pushed 7 cm mid-task. Can a learned "what happens next" model pick better actions?</p><table id="wm" style="margin-top:8px"></table><div class="note">It predicts the future well (26–67% lower error than copying the frame) but did <b>not</b> improve recovery. Null result.</div></div>
+<section class="ch" id="c3" data-name="The Controls" data-desc="Words or just extra data?">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 03</span><h2 class="rise">The controls</h2>
+  <p class="sub rise">These ask whether the gain is "extra trajectories" rather than "correct words". <b>Vision-only</b> removes all language. <b>Matched compute</b> gives Sawyer-only the same number of updates as the joint models.</p>
+  <div class="grid g2" id="ctrl"></div>
  </div>
- <h3 class="reveal" style="margin-top:6px">How the model was picked (dev scenes, seen tasks only)</h3>
- <div class="panel reveal"><div id="dev"></div></div>
 </section>
 
-<section class="lvl" id="l5" data-name="LV5 · THE CINEMA">
- <span class="chip reveal">LEVEL 5</span><h2 class="reveal">The Cinema</h2>
- <p class="sub reveal">Same scene, four instructions, side by side. One success scene and one failure scene on purpose.</p>
- <div class="panel m reveal"><div class="tabs" id="vtabs"></div><video id="vid" controls loop muted playsinline></video><p class="legend" id="vcap" style="margin-top:8px"></p></div>
-</section>
-
-<section class="lvl" id="l6" data-name="LV6 · QUEST LOG">
- <span class="chip reveal">LEVEL 6</span><h2 class="reveal">Quest Log</h2>
- <div class="panel reveal"><table id="stat"></table></div>
-</section>
-
-<section class="lvl" id="l7" data-name="LV7 · CHEAT CODES">
- <span class="chip reveal">LEVEL 7</span><h2 class="reveal">Cheat Codes: verify it yourself</h2>
- <p class="sub reveal">Every number on this page is generated from the saved rollout logs. Nothing is typed in by hand.</p>
- <div class="grid g2">
-  <div class="panel reveal"><h3>Run these</h3>
-   <pre><button class="copy">COPY</button>python scripts/make_dashboard_data.py</pre>
-   <pre><button class="copy">COPY</button>python scripts/report.py</pre>
-   <pre><button class="copy">COPY</button>python scripts/serve.py --port 8770</pre></div>
-  <div class="panel reveal"><h3>Where things live</h3>
-   <table><tr><td><code>results/REPORT.md</code></td><td>all tables, denominators, CIs</td></tr>
-   <tr><td><code>results/rollouts/*.jsonl</code></td><td>one line per test rollout</td></tr>
-   <tr><td><code>data/manifests/</code></td><td>hashed train and test splits</td></tr>
-   <tr><td><code>docs/summary.md</code></td><td>short research summary</td></tr></table></div>
+<section class="ch r" id="c4" data-name="Side Quests" data-desc="LoRA and a world model">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 04</span><h2 class="rise">Side quests</h2>
+  <div class="glass rise"><h3>LoRA on the vision encoder</h3><p class="legend">Reduced matched schedule, seed 17, dev scenes.</p><table id="lora" style="margin-top:8px"></table><div class="note">No benefit at this scale. Not a claim about LoRA in general.</div></div>
+  <div class="glass rise"><h3>World model and replanning</h3><p class="legend">The cube is pushed 7 cm mid-task. Can a learned "what happens next" model pick better actions?</p><table id="wm" style="margin-top:8px"></table><div class="note">It predicts the future well (26–67% lower error than copying the frame) but did <b>not</b> improve recovery. Null result.</div></div>
+  <div class="glass rise"><h3>How the model was picked</h3><p class="legend">Dev scenes, seen tasks only.</p><div id="dev" style="margin-top:10px"></div></div>
  </div>
- <div class="panel m reveal" style="text-align:center"><h3>BONUS LEVEL</h3><p class="sub" style="margin:0 auto 12px">Run the real policies yourself, compare conditions on one scene, or grab the controls and drive the robot.</p><a class="big-btn" href="playground.html">INSERT COIN ▶ ARCADE</a></div>
+</section>
+
+<section class="ch" id="c5" data-name="The Cinema" data-desc="Real rollouts">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 05</span><h2 class="rise">The cinema</h2>
+  <p class="sub rise">Same scene, four instructions, side by side. One success scene and one failure scene, on purpose.</p>
+  <div class="glass rise"><div class="tabs" id="vtabs"></div><video id="vid" controls loop muted playsinline></video><p class="legend" id="vcap" style="margin-top:8px"></p></div>
+ </div>
+</section>
+
+<section class="ch r" id="c6" data-name="The Ledger" data-desc="What is done and what is not">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 06</span><h2 class="rise">The ledger</h2>
+  <div class="glass rise"><table id="stat"></table></div>
+ </div>
+</section>
+
+<section class="ch" id="c7" data-name="Verify It" data-desc="Check every number yourself">
+ <div class="col">
+  <span class="eyebrow rise">Chapter 07</span><h2 class="rise">Check everything yourself</h2>
+  <p class="sub rise">Every number on this page is generated from the saved rollout logs. Nothing is typed in by hand.</p>
+  <div class="glass rise"><h3>Run these</h3>
+   <pre><button class="copy">copy</button>python scripts/make_dashboard_data.py</pre>
+   <pre><button class="copy">copy</button>python scripts/report.py</pre>
+   <pre><button class="copy">copy</button>python scripts/serve.py --port 8770</pre>
+   <table><tr><td><code>results/REPORT.md</code></td><td>all tables, denominators, CIs</td></tr><tr><td><code>results/rollouts/*.jsonl</code></td><td>one line per test rollout</td></tr><tr><td><code>data/manifests/</code></td><td>hashed train and test splits</td></tr></table></div>
+  <div class="glass rise" style="text-align:center"><h3>The Arcade</h3><p class="sub" style="margin-bottom:14px">Run the real policies yourself, put conditions head to head on one scene, or take the controls and drive the robot.</p><a class="btn p" href="playground.html">Open the arcade ↗</a></div>
+ </div>
 </section>
 </main>
 <footer>LANGBRIDGE · simulation only (robosuite / MuJoCo) · scripted-expert data · single Apple M2 · anything not shown here was not run.</footer>
 
+<script src="vendor/three.min.js"></script>
+<script src="scene.js"></script>
 <script src="data.js"></script>
 <script src="tour.js"></script>
 <script>
 const D=window.DATA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const NAMES={sawyer_only:["Sawyer only","baseline, no Panda data","#a49ed6"],joint_correct:["Joint · correct labels","Panda data, right instructions","#5cf2c2"],joint_shuffled:["Joint · shuffled labels","Panda data, wrong instructions","#ff6b81"],joint_blank:["Joint · blank labels","Panda data, instructions erased","#ffd23f"],vision_only:["Vision only","no language at all","#6c8cff"],sawyer_only_matched:["Sawyer only · matched compute","same update count as joint","#b583ff"]};
+const NAMES={sawyer_only:["Sawyer only","baseline, no Panda data","#9d95b8"],joint_correct:["Joint · correct labels","Panda data, right instructions","#d4ff3a"],joint_shuffled:["Joint · shuffled labels","Panda data, wrong instructions","#ff8a6b"],joint_blank:["Joint · blank labels","Panda data, instructions erased","#ffd27a"],vision_only:["Vision only","no language at all","#7fd4ff"],sawyer_only_matched:["Sawyer only · matched compute","same update count as joint","#b59bff"]};
 const SEEDS=[17,29,43],pct=(a,b)=>b?100*a/b:0,f1=x=>x.toFixed(1);
 const seedsOf=c=>SEEDS.map(s=>D.cells[c+"/"+s]).filter(Boolean),mean=c=>{const a=seedsOf(c);return a.length?a.reduce((x,y)=>x+pct(y.held,y.held_n),0)/a.length:null};
 function bar(c){const [n,s,col]=NAMES[c],m=mean(c),row=document.createElement("div");row.className="row";
- if(m===null){row.innerHTML=`<div class="n">${n}<small>${s}</small></div><div class="track"></div><div class="pct warn">LOCKED</div>`;return row}
+ if(m===null){row.innerHTML=`<div class="n">${n}<small>${s}</small></div><div class="track"></div><div class="pct warn" style="font-size:11px">locked</div>`;return row}
  const dots=seedsOf(c).map(y=>`<i class="dot" style="left:${pct(y.held,y.held_n)}%"></i>`).join("");
  row.innerHTML=`<div class="n">${n}<small>${s} · ${seedsOf(c).length} seed(s)</small></div><div class="track"><div class="fill" data-w="${m}" style="background:${col}"></div>${dots}</div><div class="pct" style="color:${col}">${f1(m)}%</div>`;return row}
 ["sawyer_only","joint_correct","joint_shuffled","joint_blank"].forEach(c=>$("#bars").appendChild(bar(c)));
-const ct=$("#ctab");ct.innerHTML="<tr><th>JOINT-CORRECT MINUS</th><th>DIFFERENCE</th><th>95% CI</th><th>SEEDS</th></tr>";
-["sawyer_only","joint_shuffled","joint_blank","vision_only","sawyer_only_matched"].forEach(c=>{const x=D.contrasts[c];ct.innerHTML+=x?`<tr><td>${NAMES[c][0]}</td><td><b class="${x.lo>0?"ok":"warn"}">${x.diff>0?"+":""}${f1(x.diff)} pp</b></td><td>[${f1(x.lo)}, ${f1(x.hi)}]</td><td>${x.seeds.length}</td></tr>`:`<tr><td>${NAMES[c][0]}</td><td colspan="3"><span class="tag no">NOT RUN YET</span></td></tr>`});
-const st=$("#stab");st.innerHTML="<tr><th>CONDITION</th>"+SEEDS.map(s=>`<th>SEED ${s}</th>`).join("")+"<th>SEEN TASKS</th></tr>";
-Object.keys(NAMES).forEach(c=>{const a=seedsOf(c);st.innerHTML+=`<tr><td>${NAMES[c][0]}</td>`+SEEDS.map(s=>{const y=D.cells[c+"/"+s];return y?`<td>${y.held}/${y.held_n} (${f1(pct(y.held,y.held_n))}%)</td>`:`<td><span class="tag no">NOT RUN</span></td>`}).join("")+`<td>${a.length?f1(a.reduce((x,y)=>x+pct(y.seen,y.seen_n),0)/a.length)+"%":"–"}</td></tr>`});
-const FL={no_grasp:["Never grasped the cube","#ff6b81"],dropped:["Dropped it","#ffd23f"],wrong_object:["Moved the wrong cube","#b583ff"],wrong_tray:["Right cube, wrong tray","#6c8cff"],timeout:["Timed out","#a49ed6"]};
+const ct=$("#ctab");ct.innerHTML="<tr><th>Joint-correct minus</th><th>Difference</th><th>95% CI</th><th>Seeds</th></tr>";
+["sawyer_only","joint_shuffled","joint_blank","vision_only","sawyer_only_matched"].forEach(c=>{const x=D.contrasts[c];ct.innerHTML+=x?`<tr><td>${NAMES[c][0]}</td><td><b class="${x.lo>0?"ok":"warn"}">${x.diff>0?"+":""}${f1(x.diff)} pp</b></td><td>[${f1(x.lo)}, ${f1(x.hi)}]</td><td>${x.seeds.length}</td></tr>`:`<tr><td>${NAMES[c][0]}</td><td colspan="3"><span class="tag no">not run yet</span></td></tr>`});
+const st=$("#stab");st.innerHTML="<tr><th>Condition</th>"+SEEDS.map(s=>`<th>Seed ${s}</th>`).join("")+"<th>Seen tasks</th></tr>";
+Object.keys(NAMES).forEach(c=>{const a=seedsOf(c);st.innerHTML+=`<tr><td>${NAMES[c][0]}</td>`+SEEDS.map(s=>{const y=D.cells[c+"/"+s];return y?`<td>${y.held}/${y.held_n} (${f1(pct(y.held,y.held_n))}%)</td>`:`<td><span class="tag no">not run</span></td>`}).join("")+`<td>${a.length?f1(a.reduce((x,y)=>x+pct(y.seen,y.seen_n),0)/a.length)+"%":"–"}</td></tr>`});
+const FL={no_grasp:["Never grasped the cube","#ff8a6b"],dropped:["Dropped it","#ffd27a"],wrong_object:["Moved the wrong cube","#b59bff"],wrong_tray:["Right cube, wrong tray","#7fd4ff"],timeout:["Timed out","#9d95b8"]};
 const tot={},N={};["sawyer_only","joint_correct","joint_shuffled","joint_blank"].forEach(c=>seedsOf(c).forEach(y=>{for(const k in y.fails)tot[k]=(tot[k]||0)+y.fails[k];N.n=(N.n||0)+y.held_n}));
-for(const k in FL){const v=tot[k]||0,r=document.createElement("div");r.className="row";r.innerHTML=`<div class="n">${FL[k][0]}</div><div class="track"><div class="fill" data-w="${pct(v,N.n)}" style="background:${FL[k][1]}"></div></div><div class="pct" style="font-size:11px">${v}/${N.n}</div>`;$("#fails").appendChild(r)}
-["vision_only","sawyer_only_matched"].forEach(c=>{const a=seedsOf(c),x=D.contrasts[c],card=document.createElement("div");card.className="panel reveal";card.style.borderColor=NAMES[c][2];
- card.innerHTML=`<h3>${NAMES[c][0]}</h3><p class="legend">${NAMES[c][1]}</p>`+(a.length?`<div class="stat"><div class="big" style="color:${NAMES[c][2]};margin-top:10px">${f1(mean(c))}%</div></div><p class="legend">held-out red → right, ${a.length}/3 seeds finished</p>${x?`<p style="margin-top:8px">Joint-correct minus this: <b>${x.diff>0?"+":""}${f1(x.diff)} pp</b> [${f1(x.lo)}, ${f1(x.hi)}]${a.length<3?" (partial)":""}</p>`:""}`:`<div style="margin-top:12px"><span class="tag run">BOSS LOADING…</span></div><p class="legend" style="margin-top:10px">Results appear here after the control runs finish and the page data is regenerated.</p>`);$("#ctrl").appendChild(card)});
-const L=D.lora,lt=$("#lora");lt.innerHTML=`<tr><th></th><th>FROZEN</th><th>LORA</th></tr><tr><td>Dev action error ↓</td><td>${L.train.frozen.dev_seen_huber.toFixed(4)}</td><td>${L.train.lora.dev_seen_huber.toFixed(4)}</td></tr><tr><td>Closed-loop seen</td><td>${L.closed_loop.frozen?L.closed_loop.frozen.join("/"):"–"}</td><td>${L.closed_loop.lora?L.closed_loop.lora.join("/"):"–"}</td></tr><tr><td>Train time</td><td>${f1(L.train.frozen.wall_s/60)} min</td><td>${f1(L.train.lora.wall_s/60)} min</td></tr><tr><td>Peak memory</td><td>${L.train.frozen.peak_mps_driver_gb.toFixed(2)} GB</td><td>${L.train.lora.peak_mps_driver_gb.toFixed(2)} GB</td></tr>`;
-const M=D.wm.summary.methods;$("#wm").innerHTML="<tr><th>METHOD</th><th>RECOVERY</th></tr>"+[["vla","VLA alone"],["wm_real","VLA + world model"],["wm_shuffled","VLA + shuffled-action WM"]].map(([k,n])=>`<tr><td>${n}</td><td>${M[k].success}</td></tr>`).join("");
-D.dev.forEach(([n,a,b])=>{const r=document.createElement("div");r.className="row";r.innerHTML=`<div class="n">${n}</div><div class="track"><div class="fill" data-w="${pct(a,b)}" style="background:#b583ff"></div></div><div class="pct" style="font-size:11px">${a}/${b}</div>`;$("#dev").appendChild(r)});
+for(const k in FL){const v=tot[k]||0,r=document.createElement("div");r.className="row";r.innerHTML=`<div class="n">${FL[k][0]}</div><div class="track"><div class="fill" data-w="${pct(v,N.n)}" style="background:${FL[k][1]}"></div></div><div class="pct" style="font-size:12px">${v}/${N.n}</div>`;$("#fails").appendChild(r)}
+["vision_only","sawyer_only_matched"].forEach(c=>{const a=seedsOf(c),x=D.contrasts[c],card=document.createElement("div");card.className="glass rise";
+ card.innerHTML=`<h3>${NAMES[c][0]}</h3><p class="legend">${NAMES[c][1]}</p>`+(a.length?`<div class="stat"><div class="big" style="color:${NAMES[c][2]};margin-top:10px">${f1(mean(c))}%</div></div><p class="legend">held-out red → right, ${a.length}/3 seeds finished</p>${x?`<p style="margin-top:8px">Joint-correct minus this: <b>${x.diff>0?"+":""}${f1(x.diff)} pp</b> [${f1(x.lo)}, ${f1(x.hi)}]${a.length<3?" (partial)":""}</p>`:""}`:`<div style="margin-top:12px"><span class="tag run">running</span></div><p class="legend" style="margin-top:10px">Results appear here after the control runs finish and the page data is regenerated.</p>`);$("#ctrl").appendChild(card)});
+const L=D.lora,lt=$("#lora");lt.innerHTML=`<tr><th></th><th>Frozen</th><th>LoRA</th></tr><tr><td>Dev action error ↓</td><td>${L.train.frozen.dev_seen_huber.toFixed(4)}</td><td>${L.train.lora.dev_seen_huber.toFixed(4)}</td></tr><tr><td>Closed-loop seen</td><td>${L.closed_loop.frozen?L.closed_loop.frozen.join("/"):"–"}</td><td>${L.closed_loop.lora?L.closed_loop.lora.join("/"):"–"}</td></tr><tr><td>Train time</td><td>${f1(L.train.frozen.wall_s/60)} min</td><td>${f1(L.train.lora.wall_s/60)} min</td></tr><tr><td>Peak memory</td><td>${L.train.frozen.peak_mps_driver_gb.toFixed(2)} GB</td><td>${L.train.lora.peak_mps_driver_gb.toFixed(2)} GB</td></tr>`;
+const M=D.wm.summary.methods;$("#wm").innerHTML="<tr><th>Method</th><th>Recovery</th></tr>"+[["vla","VLA alone"],["wm_real","VLA + world model"],["wm_shuffled","VLA + shuffled-action WM"]].map(([k,n])=>`<tr><td>${n}</td><td>${M[k].success}</td></tr>`).join("");
+D.dev.forEach(([n,a,b])=>{const r=document.createElement("div");r.className="row";r.innerHTML=`<div class="n">${n}</div><div class="track"><div class="fill" data-w="${pct(a,b)}" style="background:#b59bff"></div></div><div class="pct" style="font-size:12px">${a}/${b}</div>`;$("#dev").appendChild(r)});
 $("#lib").textContent=D.libero.reduce((a,b)=>a+b,0);
 const V=[["demo_success.mp4","Success scene: all four instructions succeed, including the held-out red → right"],["demo_failure.mp4","Failure scene: no grasp or dropped on every instruction"],["wm_mixed.mp4","World-model recovery: three methods, same scene"],["wm_failure.mp4","World-model recovery: a failure"]].filter(v=>D.media[v[0]]);
-const vt=$("#vtabs"),vid=$("#vid");V.forEach((v,i)=>{const t=document.createElement("div");t.className="tab"+(i?"":" on");t.textContent=["SUCCESS","FAILURE","WORLD MODEL","WM FAIL"][i];t.onclick=()=>{$$(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");vid.src="media/"+v[0];$("#vcap").textContent=v[1];vid.play().catch(()=>{})};vt.appendChild(t)});
+const vt=$("#vtabs"),vid=$("#vid");V.forEach((v,i)=>{const t=document.createElement("div");t.className="tab"+(i?"":" on");t.textContent=["Success","Failure","World model","WM failure"][i];t.onclick=()=>{$$(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");vid.src="media/"+v[0];$("#vcap").textContent=v[1];vid.play().catch(()=>{})};vt.appendChild(t)});
 if(V.length){vid.src="media/"+V[0][0];$("#vcap").textContent=V[0][1]}
-const have=c=>seedsOf(c).length,sc=(c,n)=>have(c)==3?["ok","CLEARED"]:["run",have(c)+"/3 DONE"];
-const S=[["Benchmark, scripted expert (200/200), hashed manifests","ok","CLEARED"],["LIBERO baseline + fine-tune with reload","ok","CLEARED"],["Primary sweep: 4 conditions × 3 seeds","ok","CLEARED 12/12"],["Boss: vision-only",...sc("vision_only")],["Boss: Sawyer-only matched compute",...sc("sawyer_only_matched")],["LoRA ablation (reduced schedule)","ok","CLEARED · no benefit"],["World-model recovery","ok","CLEARED · null result"],["Split-screen demo with a failure","ok","CLEARED"],["5 / 20-demo data-efficiency curve","no","NOT RUN"],["Other three held-out splits","no","NOT RUN"]];
+const have=c=>seedsOf(c).length,sc=c=>have(c)==3?["ok","done"]:["run",have(c)+"/3 done"];
+const S=[["Benchmark, scripted expert (200/200), hashed manifests","ok","done"],["LIBERO baseline + fine-tune with reload","ok","done"],["Primary sweep: 4 conditions × 3 seeds","ok","done 12/12"],["Control: vision-only",...sc("vision_only")],["Control: Sawyer-only matched compute",...sc("sawyer_only_matched")],["LoRA ablation (reduced schedule)","ok","done · no benefit"],["World-model recovery","ok","done · null result"],["Split-screen demo with a failure","ok","done"],["5 / 20-demo data-efficiency curve","no","not run"],["Other three held-out splits","no","not run"]];
 $("#stat").innerHTML=S.map(([n,c,t])=>`<tr><td>${n}</td><td><span class="tag ${c}">${t}</span></td></tr>`).join("");
-$$(".copy").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.parentElement.innerText.replace("COPY","").trim());b.textContent="OK!";setTimeout(()=>b.textContent="COPY",1100)});
-// reveal, bars, counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%");
- e.target.querySelectorAll("[data-n]").forEach(el=>{const t=+el.dataset.n;let s=null;const stp=ts=>{s=s||ts;const p=Math.min((ts-s)/1000,1);el.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(stp)};requestAnimationFrame(stp)});io.unobserve(e.target)}),{threshold:.12});
-$$(".reveal,#bars,#fails,#dev").forEach(e=>io.observe(e));
-// bouncing title letters
-$("#bigtitle").innerHTML=[..."LANGBRIDGE"].map((ch,i)=>`<span style="animation-delay:${i*.12}s">${ch}</span>`).join("");
-// hero animation
-(function(){const cube=$("#cube"),l1=$("#l1"),l2=$("#l2"),hand=$("#hand");const P=[[134,229],[134,229],[315,75],[315,75],[134,229]];let t0=null;const base=[200,270],A=95,B=75;
- function ik(x,y){let dx=x-base[0],dy=y-base[1],d=Math.min(Math.hypot(dx,dy),A+B-1),a=Math.atan2(dy,dx),c=Math.acos((A*A+d*d-B*B)/(2*A*d));return[base[0]+A*Math.cos(a-c),base[1]+A*Math.sin(a-c)]}
- function frame(ts){t0=t0||ts;const T=((ts-t0)/1000)%8,seg=[0,1.2,3.4,4.6,7],k=seg.findIndex((v,i)=>T>=v&&T<seg[i+1]);const p=(T-seg[k])/(seg[k+1]-seg[k]),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-  const a=P[k],b=P[k+1],x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e,j=ik(x,y);l1.setAttribute("x2",j[0]);l1.setAttribute("y2",j[1]);l2.setAttribute("x1",j[0]);l2.setAttribute("y1",j[1]);l2.setAttribute("x2",x);l2.setAttribute("y2",y);hand.setAttribute("x",x-7);hand.setAttribute("y",y-7);
-  const carry=(k==1||k==2);cube.setAttribute("transform",`translate(${k==4?315+(134-315)*e:carry?x:k==3?315:134},${k==4?75+(229-75)*e:carry?y:k==3?75:229})`);requestAnimationFrame(frame)}requestAnimationFrame(frame)})();
-// ===== the world: pixel sky + road with the rover =====
-const sky=$("#sky"),sg=sky.getContext("2d"),rd=$("#road"),rg=rd.getContext("2d");let SW,SH,RW,RH,stops=[],scrollY=0,vel=0,lastY=0,collected=new Set(),coinN=0,curLv=-1;
-const SC=3;function rs(){SW=sky.width=Math.ceil(innerWidth/4);SH=sky.height=Math.ceil(innerHeight/4);RW=rd.width=Math.ceil(innerWidth/SC);RH=rd.height=40;
- stops=$$("section.lvl").map(s=>({el:s,top:s.getBoundingClientRect().top+scrollY,name:s.dataset.name}))}
-addEventListener("resize",rs);
-function rnd(seed){let s=seed;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
-const R=rnd(7),stars=Array.from({length:90},()=>({x:R(),y:R()*.6,t:R()*6})),bld=[];let bx=0;while(bx<3000){const w=8+Math.floor(R()*14),h=14+Math.floor(R()*44);bld.push({x:bx,w,h,win:Array.from({length:12},()=>[Math.floor(R()*(w-3)),Math.floor(R()*(h-4)),R()])});bx+=w+Math.floor(R()*4)}
-const hills=Array.from({length:400},(_,i)=>20+10*Math.sin(i*.07)+6*Math.sin(i*.19+2)+3*Math.sin(i*.43));
-function drawSky(t){const cam=scrollY/4,g=sg;g.fillStyle="#0b0a1f";g.fillRect(0,0,SW,SH);g.fillStyle="#14123a";g.fillRect(0,SH*.35,SW,SH);g.fillStyle="#1d1a52";g.fillRect(0,SH*.6,SW,SH);
- stars.forEach(s=>{const on=Math.sin(t/500+s.t)>-.3;if(on){g.fillStyle=s.t>4?"#ffd23f":"#f4f0ff";g.fillRect(Math.floor(s.x*SW),Math.floor(s.y*SH),1,1)}});
- g.fillStyle="#ffd23f";g.fillRect(SW-39,25,7,9);g.fillRect(SW-40,26,9,7);g.fillStyle="#e6b92e";g.fillRect(SW-37,28,2,2);g.fillRect(SW-35,31,2,1);
- const base=SH-14;g.fillStyle="#1d1a52";for(let x=0;x<SW;x++){const h=hills[Math.floor(x+cam*.12)%400];g.fillRect(x,base-h-8,1,h+8)}
- g.fillStyle="#241f55";const off=cam*.35;bld.forEach(b=>{let x=Math.floor(b.x-off)%3000;if(x<-30)x+=3000;if(x>SW)return;g.fillRect(x,base-b.h,b.w,b.h);b.win.forEach(w=>{if(w[2]>.55){g.fillStyle=(Math.floor(t/900+w[2]*10)%7===0)?"#14123a":(w[2]>.8?"#5cf2c2":"#ffd23f");g.fillRect(x+1+w[0],base-b.h+2+w[1],2,2);g.fillStyle="#241f55"}})});
- g.fillStyle="#14123a";g.fillRect(0,base,SW,14)}
-const SPR=["..............KK....","............KKGGK...","............KG..GK..","...........RR.......","..........RRR.......",".........RRR........","....RRRRRRRR........","...RRRRRRRRR........","..DDDDDDDDDDDDDDD...",".DDWWDDDDDDDDWWDDD..",".DDDDDDDDDDDDDDDDD..","..KKK.........KKK...",".KGGGK.......KGGGK..","..KKK.........KKK..."],COL={K:"#000",G:"#a49ed6",R:"#ff4d6d",D:"#2b2d42",W:"#f4f0ff"};
-function drawRoad(t){const g=rg,cam=scrollY/2;g.fillStyle="#1a1747";g.fillRect(0,0,RW,RH);g.fillStyle="#2a2750";g.fillRect(0,12,RW,RH-12);g.fillStyle="#f4f0ff";g.fillRect(0,12,RW,1);
- for(let x=-((cam)%24);x<RW;x+=24){g.fillStyle="#ffd23f";g.fillRect(x,33,12,2)}
- for(let i=Math.floor(cam/90)-1;i<cam/90+RW/90+2;i++){const x=Math.floor(i*90-cam)+30;g.fillStyle="#a49ed6";g.fillRect(x,3,1,10);g.fillStyle="#ffd23f";g.fillRect(x-2,2,5,2)}
- stops.forEach((s,i)=>{const x=Math.floor(s.top/2-cam)+60+40;if(x<-40||x>RW+10)return;g.fillStyle="#000";g.fillRect(x-1,2,3,11);g.fillStyle=i===curLv?"#5cf2c2":"#ffd23f";g.fillRect(x,2,16,6);g.fillStyle="#000";g.font="6px 'Press Start 2P',monospace";g.textBaseline="top";g.fillText(i===0?"GO":String(i),x+2,2)});
- for(let i=0;i<400;i++){const wx=i*60+80,x=Math.floor(wx-cam)+60;if(x<-8||x>RW+8)continue;if(!collected.has(i)&&x<84&&x>62){collected.add(i);coinN++;$("#coins").textContent=String(coinN).padStart(3,"0")}if(collected.has(i))continue;const by=Math.floor(8+Math.sin(t/200+i)*1.5);g.fillStyle="#000";g.fillRect(x-1,by-1,7,7);g.fillStyle="#ffd23f";g.fillRect(x,by,5,5);g.fillStyle="#fff5b8";g.fillRect(x+1,by+1,1,2)}
- const bob=Math.abs(vel)>.2?(Math.floor(t/90)%2):0,px=56,py=36-28+bob;for(let r=0;r<SPR.length;r++)for(let c=0;c<SPR[r].length;c++){const ch=SPR[r][c];if(ch==="."||!COL[ch])continue;g.fillStyle=COL[ch];g.fillRect(px+c*2,py+r*2,2,2)}
- const sp=Math.floor(cam/2)%2;g.fillStyle="#ffd23f";[px+6,px+28].forEach(wx=>{g.fillRect(wx+(sp?0:2),py+24,2,2);g.fillRect(wx+(sp?4:2),py+24,2,2)})}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)}
-function setLevel(){let k=0;stops.forEach((s,i)=>{if(scrollY+innerHeight*.45>=s.top)k=i});if(k!==curLv){curLv=k;$("#lname").textContent=stops[k].name;if(k>0)toast("CHECKPOINT! "+stops[k].name)}}
-function tick(t){vel=scrollY-lastY;lastY=scrollY;drawSky(t);drawRoad(t);const max=document.documentElement.scrollHeight-innerHeight;$("#xp").style.width=(max>0?100*scrollY/max:0)+"%";requestAnimationFrame(tick)}
-addEventListener("scroll",()=>{scrollY=window.scrollY;setLevel()},{passive:true});
-// level select + keys
-$("#tiles").innerHTML="";addEventListener("load",()=>{rs();scrollY=window.scrollY;setLevel();$("#tiles").innerHTML=stops.map((s,i)=>`<button class="tile" data-i="${i}"><b>${i===0?"TITLE":"LEVEL "+i}</b>${s.name.replace(/^LV\d · /,"").replace("PRESS START","Title screen")}</button>`).join("");$$(".tile").forEach(t=>t.onclick=()=>{$("#map").classList.remove("on");stops[+t.dataset.i].el.scrollIntoView({behavior:"smooth"})});requestAnimationFrame(tick)});
-$("#mapbtn").onclick=()=>$("#map").classList.add("on");$("#mapx").onclick=()=>$("#map").classList.remove("on");
-addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="m"||e.key==="M")$("#map").classList.toggle("on");if(e.key==="Escape")$("#map").classList.remove("on");
- if(e.key==="ArrowRight"||e.key==="n"){e.preventDefault();const n=Math.min(curLv+1,stops.length-1);stops[n].el.scrollIntoView({behavior:"smooth"})}if(e.key==="ArrowLeft"||e.key==="p"){e.preventDefault();const n=Math.max(curLv-1,0);stops[n].el.scrollIntoView({behavior:"smooth"})}});
+$$(".copy").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.parentElement.innerText.replace("copy","").trim());b.textContent="copied";setTimeout(()=>b.textContent="copy",1100)});
 
-// ===== guided tour (plays once, replay with ? TOUR) =====
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%");
+ e.target.querySelectorAll("[data-n]").forEach(el=>{const t=+el.dataset.n;let s=null;const stp=ts=>{s=s||ts;const p=Math.min((ts-s)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(stp)};requestAnimationFrame(stp)});io.unobserve(e.target)}),{threshold:.12});
+$$(".ch:not(.hero) .rise,#bars,#fails,#dev").forEach(e=>io.observe(e));
+
+const maxY=()=>document.documentElement.scrollHeight-innerHeight,smooth=!matchMedia("(pointer:coarse)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+let target=scrollY,curY=scrollY,locked=true;
+if(smooth){addEventListener("wheel",e=>{if(locked||e.ctrlKey||e.target.closest("video,pre,#wheelwrap"))return;e.preventDefault();target=Math.min(Math.max(target+e.deltaY*(e.deltaMode?30:1),0),maxY())},{passive:false});
+ (function loop(){const d=target-curY;if(Math.abs(d)>.3){curY+=d*.085;window.scrollTo(0,curY)}requestAnimationFrame(loop)})();
+ addEventListener("scroll",()=>{if(Math.abs(scrollY-curY)>3){target=curY=scrollY}},{passive:true})}
+function goTo(y){y=Math.min(Math.max(y,0),maxY());if(smooth){document.documentElement.style.scrollBehavior="auto";target=y}else window.scrollTo({top:y,behavior:"smooth"})}
+
+const chs=$$("section.ch");let tops=[],cur=-1,toastT;
+function measure(){tops=chs.map(s=>s.getBoundingClientRect().top+scrollY)}
+const names=chs.map(s=>s.dataset.name);
+$("#rail").innerHTML=chs.map((s,i)=>`<button data-i="${i}" aria-label="${names[i]}"><span>${String(i).padStart(2,"0")} · ${names[i]}</span></button>`).join("");
+$$("#rail button").forEach(b=>b.onclick=()=>goTo(tops[+b.dataset.i]-(+b.dataset.i?40:0)));
+function chapterFloat(){const y=scrollY+innerHeight*.4;let k=0;for(let i=0;i<tops.length;i++)if(tops[i]<=y)k=i;const a=tops[k],b=tops[k+1]??a+innerHeight;return Math.min(k+(y-a)/(b-a),tops.length-1)}
+function onScroll(){const f=chapterFloat();if(window.LBScene)window.LBScene.f=window.__cam!==undefined?window.__cam:f;const ci=Math.min(Math.floor(f+.35),chs.length-1);
+ if(ci!==cur){cur=ci;$("#rnum").textContent=String(ci).padStart(2,"0");$("#rname").textContent=names[ci].toUpperCase();$$("#rail button").forEach((b,i)=>b.classList.toggle("on",i===ci));
+  if(ci>0&&!locked){$("#tname").textContent=names[ci];$("#toast").classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>$("#toast").classList.remove("show"),2200)}}
+ $("#rbar").style.width=(maxY()>0?100*scrollY/maxY():0)+"%";$("#hint").style.opacity=scrollY>40?0:1}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",()=>{measure();onScroll()});
+addEventListener("load",()=>{measure();onScroll();setTimeout(()=>{measure();onScroll()},800)});
+const W=$("#wheel");chs.forEach((s,i)=>{const a=-Math.PI/2+i/chs.length*Math.PI*2,R=190,el=document.createElement("button");el.className="slot";el.textContent=String(i).padStart(2,"0");el.style.setProperty("--x",Math.cos(a)*R+"px");el.style.setProperty("--y",Math.sin(a)*R+"px");
+ el.onmouseenter=()=>{$$(".slot").forEach(x=>x.classList.remove("on"));el.classList.add("on");$("#wsm").textContent="CHAPTER "+String(i).padStart(2,"0");$("#wnm").textContent=names[i]};
+ el.onclick=()=>{closeWheel();goTo(tops[i]-(i?40:0))};W.appendChild(el)});
+function openWheel(){$("#wheelwrap").classList.add("on")}function closeWheel(){$("#wheelwrap").classList.remove("on")}
+$("#wheelbtn").onclick=openWheel;$("#wclose").onclick=closeWheel;$("#wheelwrap").onclick=e=>{if(e.target.id==="wheelwrap")closeWheel()};
+addEventListener("keydown",e=>{if(locked){skipIntro();return}if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;
+ if(e.key==="m"||e.key==="M")$("#wheelwrap").classList.toggle("on");else if(e.key==="Escape")closeWheel();
+ else if(e.key==="ArrowRight"){e.preventDefault();goTo(tops[Math.min(cur+1,chs.length-1)]-40)}else if(e.key==="ArrowLeft"){e.preventDefault();goTo(tops[Math.max(cur-1,0)]-(cur>1?40:0))}});
+
+const cut=$("#cut");let introDone=false,LBTourStarted=false;
+function startTour(){LBTourStarted=true;LBTour.start(TOUR,"lb_tour_index")}
+function finishIntro(){if(introDone)return;introDone=true;cut.classList.add("done");locked=false;$$(".hero .rise").forEach(e=>e.classList.add("in"));setTimeout(()=>{if(!LBTourStarted)startTour()},1200)}
+function skipIntro(){if(introDone)return;cut.classList.add("open","bars");setTimeout(finishIntro,250)}
+const gl=!!window.LBScene;
+setTimeout(()=>cut.classList.add("open"),gl?1400:700);setTimeout(()=>cut.classList.add("bars"),gl?2300:1500);setTimeout(finishIntro,gl?3500:2500);
+cut.addEventListener("pointerdown",skipIntro);
+
 const TOUR=[
- {title:"WELCOME, PLAYER 1",text:"This site is a game that explains a robot-learning experiment. A 30-second tour first: watch the pointer, press <b>Enter</b> for next, <b>Esc</b> to skip."},
- {title:"SCROLL = DRIVE",text:"Scrolling drives the rover. Watch it go: every sign on the road is a level, coins pile up, the XP bar fills.",demo:async()=>{document.documentElement.style.scrollBehavior="smooth";const t=document.querySelector("#l1").getBoundingClientRect().top+scrollY-70;window.scrollTo({top:t,behavior:"smooth"});await new Promise(r=>setTimeout(r,2600))}},
- {title:"YOUR HUD",text:"Top bar: the level you are in, scroll progress, and coins collected. Nothing here is a score you must chase, it is just for fun.",target:".hud"},
- {title:"LEVEL SELECT",text:"<b>MAP</b> (or press <b>M</b>) opens level select. Jump anywhere. Left and right arrow keys hop between levels too.",target:"#mapbtn",act:()=>document.querySelector("#map").classList.add("on"),undo:()=>document.querySelector("#map").classList.remove("on")},
- {title:"THE RESULT",text:"Each bar is the success rate on the task the Sawyer never saw (red cube to the right tray). Longer is better. The diamonds are the 3 individual training seeds.",target:"#bars",scrollTo:"#bars"},
- {title:"THE VERDICT",text:"The damage report compares correct labels against each alternative, with a 95% interval. Green means the interval stays above zero.",target:"#ctab",scrollTo:"#ctab"},
- {title:"BOSS ROOMS",text:"The controls that test whether it is the words or just extra data. A card shows <b>BOSS LOADING</b> until its runs finish.",target:"#ctrl",scrollTo:"#ctrl"},
- {title:"INSERT COIN",text:"<b>ARCADE</b> runs the real robots on your machine: watch one, put conditions head to head, or drive it yourself. It needs the local server (see Cheat Codes).",target:".hbtn.go"},
- {title:"YOUR TURN",text:"That is it. Scroll, press <b>M</b>, or hit <b>ARCADE</b>. Replay this tour any time with <b>? TOUR</b>."}
+ {title:"WELCOME",text:"This site is an interactive lab notebook for a robot-learning experiment. A 30-second tour: watch the pointer. <b>Enter</b> = next, <b>Esc</b> = skip."},
+ {title:"SCROLL TO FLY",text:"Scrolling flies the camera through the 3D lab. Each chapter is a stop. Watch it move.",demo:async()=>{goTo(tops[1]-40);await new Promise(r=>setTimeout(r,2800))}},
+ {title:"CHAPTER RAIL",text:"The dots on the left are chapters. Click one to jump, or hover for its name.",target:"#rail"},
+ {title:"THE CHAPTER WHEEL",text:"<b>Chapters</b> (or press <b>M</b>) opens a wheel. Pick any chapter. Left and right arrow keys also hop between chapters.",target:"#wheelbtn",act:()=>openWheel(),undo:()=>closeWheel()},
+ {title:"THE RESULT",text:"Each bar is the success rate on the task the Sawyer never saw (red cube to the right tray). Longer is better. Dots are the 3 training seeds.",target:"#bars",scrollTo:"#bars"},
+ {title:"THE VERDICT",text:"This table compares correct labels against each alternative, with a 95% interval. Green means the interval stays above zero.",target:"#ctab",scrollTo:"#ctab"},
+ {title:"THE ARCADE",text:"<b>Arcade</b> runs the real robots on your machine: watch one, compare conditions on one scene, or drive it yourself. It needs the local server (see the last chapter).",target:".pill.p"},
+ {title:"YOUR TURN",text:"That is it. Scroll on, or replay this tour any time with <b>Tour</b>."}
 ];
-TOUR.onfinish=()=>window.scrollTo({top:0,behavior:"smooth"});
-$("#tourbtn").onclick=()=>LBTour.start(TOUR,"lb_tour_index",true);
-addEventListener("load",()=>setTimeout(()=>LBTour.start(TOUR,"lb_tour_index"),900));
+TOUR.onfinish=()=>goTo(0);
+$("#tourbtn").onclick=()=>{LBTourStarted=true;LBTour.start(TOUR,"lb_tour_index",true)};
+// ?shot=N jumps straight to chapter N with the intro and tour skipped (used for screenshots and deep links)
+{const cm=new URLSearchParams(location.search).get("cam");if(cm!==null){window.__cam=+cm;addEventListener("load",()=>{introDone=true;LBTourStarted=true;cut.classList.add("done");locked=false;$$(".rise").forEach(e=>e.classList.add("in"))})}}
+{const sp=new URLSearchParams(location.search).get("shot");if(sp!==null)(window.__shot=()=>{measure();introDone=true;LBTourStarted=true;cut.classList.add("done");locked=false;$$(".rise").forEach(e=>e.classList.add("in"));$$(".fill").forEach(f=>f.style.width=f.dataset.w+"%");
+ window.scrollTo(0,Math.max(0,tops[+sp]-(+sp?40:0)));target=curY=scrollY;onScroll();if(window.LBScene)window.LBScene.f=Math.max(+sp,0)})(),addEventListener("load",()=>setTimeout(window.__shot,300))}
 </script>
 </body>
 </html>

@@ -2,23 +2,23 @@
    LBTour.start(steps, storageKey, force). Step: {title, text, target?, scrollTo?, act?(), undo?(), demo?():Promise, wait?:ms} */
 (function () {
   const css = `
-.tr-spot{position:fixed;z-index:9000;border:4px solid #ffd23f;box-shadow:0 0 0 9999px rgba(5,4,15,.78);pointer-events:none;transition:all .45s steps(8)}
+.tr-spot{position:fixed;z-index:9000;border:2px solid #d4ff3a;border-radius:12px;box-shadow:0 0 0 9999px rgba(5,4,15,.78);pointer-events:none;transition:all .5s cubic-bezier(.2,.8,.2,1)}
 .tr-spot.none{border-color:transparent;left:50%!important;top:50%!important;width:0!important;height:0!important}
-.tr-box{position:fixed;z-index:9002;width:min(380px,calc(100vw - 24px));background:#14123a;border:4px solid #f4f0ff;box-shadow:6px 6px 0 #000;padding:14px;font:15px/1.5 "Space Grotesk",system-ui,sans-serif;color:#f4f0ff}
-.tr-box h4{font:10px/1.5 "Press Start 2P",monospace;color:#5cf2c2;margin-bottom:8px}
-.tr-box .tr-n{position:absolute;right:8px;top:-14px;background:#ffd23f;color:#000;font:9px/1 "Press Start 2P",monospace;padding:6px 7px;border:3px solid #000}
+.tr-box{position:fixed;z-index:9002;width:min(380px,calc(100vw - 24px));background:rgba(18,15,46,.94);border:1px solid rgba(244,239,230,.3);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.55);padding:14px;font:15px/1.55 "Space Grotesk",system-ui,sans-serif;color:#f4efe6}
+.tr-box h4{font:10px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#d4ff3a;margin-bottom:8px}
+.tr-box .tr-n{position:absolute;right:12px;top:-12px;border-radius:99px;background:#d4ff3a;color:#0f0c2b;font:10px/1 "JetBrains Mono",ui-monospace,monospace;padding:6px 7px;border:3px solid #000}
 .tr-box .tr-bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.tr-box button{font:9px/1 "Press Start 2P",monospace;cursor:pointer;border:3px solid #f4f0ff;background:#0b0a1f;color:#f4f0ff;padding:9px 10px;box-shadow:3px 3px 0 #000}
-.tr-box button:hover{background:#ff6b81;color:#000}.tr-box button:active{transform:translate(3px,3px);box-shadow:none}
-.tr-box button.go{background:#ffd23f;color:#000;margin-left:auto}.tr-box button.go:hover{background:#5cf2c2}
-.tr-box small{display:block;margin-top:8px;color:#a49ed6;font-size:12px}
-.tr-face{float:left;width:34px;height:30px;margin:0 10px 4px 0;background:#ff4d6d;border:3px solid #000;position:relative}
+.tr-box button{border-radius:999px;font:10px/1 "JetBrains Mono",ui-monospace,monospace;cursor:pointer;border:3px solid #f4efe6;background:#0f0c2b;color:#f4efe6;padding:9px 10px;box-shadow:none}
+.tr-box button:hover{background:#ff8a6b;color:#000}.tr-box button:active{transform:translate(3px,3px);box-shadow:none}
+.tr-box button.go{background:#d4ff3a;color:#0f0c2b;margin-left:auto;border-color:#d4ff3a}.tr-box button.go:hover{background:#d4ff3a}
+.tr-box small{display:block;margin-top:8px;color:#9d95b8;font-size:12px}
+.tr-face{float:left;width:34px;height:30px;margin:0 10px 4px 0;background:#ff4d6d;border:0;position:relative}
 .tr-face::before,.tr-face::after{content:"";position:absolute;top:8px;width:6px;height:6px;background:#000}.tr-face::before{left:6px}.tr-face::after{right:6px}
 .tr-cur{position:fixed;z-index:9003;width:22px;height:22px;pointer-events:none;left:50%;top:60%;transition:left .9s ease-in-out,top .9s ease-in-out;filter:drop-shadow(2px 2px 0 #000)}
 .tr-cur svg{width:100%;height:100%;display:block}
 .tr-cur.click svg{animation:trclick .45s steps(4)}
 @keyframes trclick{50%{transform:scale(.6)}}
-.tr-cur.click::after{content:"";position:absolute;left:-8px;top:-8px;width:30px;height:30px;border:3px solid #ffd23f;border-radius:50%;animation:trring .45s steps(5) forwards}
+.tr-cur.click::after{content:"";position:absolute;left:-8px;top:-8px;width:30px;height:30px;border:3px solid #d4ff3a;border-radius:50%;animation:trring .45s steps(5) forwards}
 @keyframes trring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.tr-spot,.tr-cur{transition:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
