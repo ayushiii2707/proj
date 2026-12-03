@@ -8,11 +8,9 @@ This repository is a complete, reproducible study in simulation: the benchmark, 
 trained from scratch on top of a frozen SmolVLM2 backbone, a pre-registered set of controls, the full evaluation with confidence intervals,
 side experiments (LoRA, a learned world model, a public LIBERO baseline), a 3D results site, and an arcade that runs the real trained policies.
 
-- Related work and pre-registration: [docs/related_work.md](docs/related_work.md)
-- Claim boundaries and confirmatory decision gates: [docs/PROTOCOL.md](docs/PROTOCOL.md)
-- Embodiments, scene frame, success definition, engineering fixes: [docs/embodiments.md](docs/embodiments.md)
-- Measured results, generated from logs: [results/REPORT.md](results/REPORT.md)
-- Research summary: [docs/summary.md](docs/summary.md)
+> **Status:** the primary experiment (4 conditions × 3 seeds × 50 test scenes) is complete. The two extra controls (vision-only, matched compute) were run afterwards
+> and are filled in automatically as runs finish (see the results table). The 5- and 20-demo data-efficiency curve was **not run**.
+> Everything not reported here was not run. Numbers are generated from the logs, not typed by hand.
 
 ## Contents
 
@@ -32,7 +30,15 @@ side experiments (LoRA, a learned world model, a public LIBERO baseline), a 3D r
 14. [Repository map](#repository-map)
 15. [Checkpoints, data and what is not in git](#checkpoints-data-and-what-is-not-in-git)
 16. [The 3D site and the arcade](#the-3d-site-and-the-arcade)
-17. [Acknowledgements and licenses](#acknowledgements-and-licenses)
+17. [Deviations from the plan](#deviations-from-the-plan-and-what-changed-along-the-way)
+18. [Timeline](#timeline)
+19. [Script reference](#script-reference)
+20. [Where every result lives](#where-every-result-lives)
+21. [Compute log](#compute-log)
+22. [The site and the arcade in detail](#the-site-and-the-arcade-in-detail)
+23. [FAQ](#faq)
+24. [Citing](#citing)
+25. [Acknowledgements and licenses](#acknowledgements-and-licenses)
 
 ## Results at a glance
 
@@ -239,29 +245,6 @@ uv pip install --no-deps hf-libero==0.1.5 robosuite==1.4.0 bddl==1.0.1
 uv pip install mujoco==3.1.6 hydra-core easydict einops thop matplotlib cloudpickle opencv-python termcolor future numba gymnasium "imageio[ffmpeg]"
 ```
 
-Before running a heavyweight command, inspect the available artifacts:
-
-```bash
-python scripts/preflight.py
-```
-
-It distinguishes evidence-backed replay from a checkpoint-backed live arcade
-and reports exactly which dependencies, episodes, cached features, or weights
-are missing.
-
-Validate that the dashboard and arcade replay match the committed evidence:
-
-```bash
-python scripts/validate_artifacts.py
-```
-
-The same lightweight checks run on every GitHub push and pull request. Locally,
-use `make check` for the syntax and evidence gate, `make replay` for the
-checkpoint-free arcade, and `make arcade` once the simulator runtime is ready.
-
-For the exact folders needed to restore live policies or reproduce the sweep,
-see [docs/ARTIFACT_RECOVERY.md](docs/ARTIFACT_RECOVERY.md).
-
 | Step | Command |
 |---|---|
 | LIBERO Spatial eval (public checkpoint) | `scripts/libero_eval.sh "[0,1,2,3,4,5,6,7,8,9]" 10 results/libero/spatial_full` |
@@ -277,19 +260,6 @@ see [docs/ARTIFACT_RECOVERY.md](docs/ARTIFACT_RECOVERY.md).
 | World-model data, training, recovery eval | `python scripts/collect_wm.py` then `scripts/run_worldmodel.sh` |
 | Report, figures, README tables, site data | `python scripts/report.py && python scripts/make_figures.py && python scripts/make_dashboard_data.py && python scripts/update_readme.py` |
 | Clips / split-screen demo | `python scripts/make_clips.py`; `python scripts/make_demo.py --run <run> --layouts T033,T003` |
-| Report | `python scripts/report.py` |
-| Interactive playground (run policies, compare conditions on one scene, drive the robot yourself, audit the numbers) | `python scripts/serve.py --port 8770` serves the whole game site at http://localhost:8770/ (a short tour plays on first visit) and the arcade at /playground.html. Run it from a normal terminal (the simulator's renderer needs a GUI session). Needs the trained checkpoints (`runs/**/best.pt`, not in git) and cached text features, so reproduce them with the sweep first |
-| Evidence-backed dashboard and arcade replay (works without checkpoints) | `python scripts/serve_replay.py` then open http://localhost:8765. Watch/Versus/Audit use committed rollouts and videos; live policy and teleoperation remain unavailable until the full runtime passes `scripts/preflight.py`. |
-| Dashboard data refresh | `python scripts/make_dashboard_data.py`, then use `python scripts/serve_replay.py` |
-
-### Bundled live policies
-
-The repository now includes two seed-17 checkpoints: `joint_correct` and
-`sawyer_only`, plus their cached text features. `scripts/serve.py` copies these
-tracked artifacts into the ignored runtime layout on first launch, so the
-arcade can discover them without a manual `cp` step. This is enough for a
-two-policy live demonstration; it is **not** the complete 12-checkpoint primary
-sweep, and raw collection episodes are still required to reproduce training.
 
 The sweep pauses before each new run while `logs/PAUSE` exists (so other GPU jobs can run). Wall-clock on one M2: about 70–80 minutes per training run plus about 15–20 minutes of evaluation.
 
@@ -331,6 +301,110 @@ cp checkpoints/text.pt data/features_r384/text.pt
 - **`/playground.html` The arcade:** runs the **real simulator and the real trained policies**: watch one policy on any test layout (or custom cube positions), run several conditions head to head on the same scene, drive the robot yourself with the keyboard (judged by the same referee), and audit every headline number by recomputing it from the raw logs and checking the manifest hashes. Run `serve.py` from a normal terminal (the renderer needs a GUI session). A rollout takes tens of seconds on CPU while a training job runs, a few seconds on the GPU.
 
 The static pages also work without the server (the arcade needs it).
+
+## Deviations from the plan, and what changed along the way
+
+Stated plainly so nothing here reads as more than it is.
+
+| What | What happened |
+|---|---|
+| **First dataset discarded** | A simulator state leak (the gripper command accumulator survived `reset()`) invalidated the first data, features, runs and pilot numbers. Everything was discarded and **re-collected as data v2** (384-px frames). v1 artifacts are not used anywhere. Details: [`docs/embodiments.md`](docs/embodiments.md) item 5. |
+| **Image resolution and head size** | Chosen on **dev** layouts only (256 px → 384 px; small head → d = 384, 6 layers; 8,000 steps). A trained keypoint branch was tried and dropped (it did not help). |
+| **Sweep order** | The primary stage (4 conditions × 3 seeds) ran first. The vision-only and matched-compute controls ran afterwards. The 5- and 20-demo budgets were **not run**. |
+| **LoRA arm** | Runs on a **reduced, matched schedule** (1,500 steps, 8 Sawyer + 8 Panda frames per step) with activation checkpointing, because the full recipe does not fit on this machine. It is not directly comparable to the main sweep. |
+| **World-model recovery** | Uses one pre-registered seen task (blue → right), chosen before any test run, and the **dev-selected joint model**, not a sweep checkpoint. |
+| **Latency** | A batch-1 latency measurement exists for the world-model experiment (VLA alone p50 64 ms). A separate latency table for every sweep model was **not run**. |
+| **Compute interruptions** | One early dev run was interrupted by a power loss; the main sweep was time-sliced with the other GPU jobs (`logs/PAUSE`). Runs are resumable and the pause does not affect results. |
+| **Statistics** | The bootstrap resamples layouts, not training seeds (three seeds is too few to estimate seed variance well). |
+
+## Timeline
+
+| Date (2026) | Step |
+|---|---|
+| Dec 1 | Related-work survey and the **pre-registered differentiator**; pinned environment; public LIBERO baseline (85/100) and a small fine-tune with a fresh-process reload; benchmark and embodiment probes. |
+| Dec 1-2 | Scripted expert (200/200 readiness on both arms); first dataset; simulator-state leak found and fixed; **data v2** collected and hashed (1,040/1,040 accepted); features cached. |
+| Dec 2 | Recipe selection on dev layouts; overfit sanity check; world-model experiment (null on recovery); LoRA ablation built; the primary sweep started. |
+| Dec 2-3 | Primary sweep finished (12 runs); paired-bootstrap report; LoRA ablation finished; split-screen demo with a failure case. |
+| Dec 3 | Vision-only and matched-compute controls started; 3D results site, arcade, guided tour; two checkpoints and this README published. |
+
+## Script reference
+
+| Script | What it does |
+|---|---|
+| `scripts/collect.py` | One-command scripted-expert data collection and frozen, hashed manifests |
+| `scripts/check_expert.py` | Reachability check and expert readiness on a set of layouts, both arms |
+| `scripts/cache_features.py` | Encode every stored frame once with the frozen backbone (fp16 `.npy`) |
+| `scripts/cache_small.py` | Cache cropped frames for the (abandoned) keypoint branch |
+| `scripts/train.py` | Train one condition; checkpoint selected on dev seen-combination action error |
+| `scripts/evaluate.py` | Closed-loop evaluation, one row per rollout in `results/rollouts/*.jsonl` |
+| `scripts/sweep.sh` | Resumable, priority-ordered sweep (`primary`, `controls`, `budgets`) |
+| `scripts/latency.py` | Batch-1 inference latency after warm-up (backbone + head, and head only) |
+| `scripts/report.py` | Generate `results/REPORT.md` and plots purely from the logs |
+| `scripts/make_figures.py` | Generate the README figures from the logs |
+| `scripts/update_readme.py` | Fill the README results block from the logs |
+| `scripts/make_dashboard_data.py` | Build `dashboard/data.js` (all site numbers) from the logs |
+| `scripts/make_clips.py`, `scripts/make_demo.py` | Side-by-side clips and the split-screen demo (same scene, four instructions) |
+| `scripts/dev_summary.py` | Dev-split recipe-selection summary (seen combinations only) |
+| `scripts/diag_grasp.py`, `diag_close.py`, `diag_trace.py` | Dev diagnostics: where the gripper is when the policy first commands "close", and per-step grasp traces |
+| `scripts/train_lora.py`, `scripts/run_lora_ablation.sh` | LoRA vs frozen ablation (adapters on the vision encoder, reload check, dev closed-loop eval) |
+| `scripts/collect_wm.py`, `scripts/worldmodel.py`, `scripts/worldmodel_recovery.py`, `scripts/worldmodel_report.py`, `scripts/run_worldmodel.sh` | World-model experiment: data with mistakes and the cube-shift disturbance, dynamics model, 3-method recovery eval, report |
+| `scripts/libero_eval.sh`, `scripts/libero_finetune.sh`, `scripts/libero_param_diff.py`, `scripts/setup_libero_config.sh` | Public LIBERO baseline, small fine-tune with reload, parameter diff, project-local LIBERO config |
+| `scripts/serve.py` | Local server for the 3D site and the arcade (real simulator and policies) |
+
+## Where every result lives
+
+| Result | File |
+|---|---|
+| All tables, denominators, intervals, failure labels, latency and compute | [`results/REPORT.md`](results/REPORT.md) |
+| One line per closed-loop test rollout (condition, seed, layout, instruction, success, failure labels, state hash, latency) | `results/rollouts/test_Sawyer_red-right_b0_<condition>_s<seed>.jsonl` |
+| Dev-split rollouts (recipe selection, LoRA ablation) | `results/rollouts/dev_*.jsonl` |
+| Training curves, parameter counts, wall-clock, best step per run | `runs/**/train_log.json` |
+| Expert readiness and embodiment probes | `results/bench/*.json` |
+| LIBERO baseline, fine-tune summary and parameter diff | `results/libero/` |
+| World-model prediction metrics, recovery rollouts, latency, clips | `results/worldmodel/` |
+| Split-screen demo videos | `results/demo/` |
+| Manifests with hashes | `data/manifests/` |
+| Figures | `docs/figures/` |
+| Pre-registration and related work | [`docs/related_work.md`](docs/related_work.md) |
+| Embodiments, scene frame, success definition, engineering fixes | [`docs/embodiments.md`](docs/embodiments.md) |
+| Short research summary | [`docs/summary.md`](docs/summary.md) |
+
+## Compute log
+
+Everything was trained and evaluated on **one Apple M2 (8 GB, PyTorch MPS)**. A single 8,000-step run takes about 70-85 minutes; a 50-layout evaluation takes 15-20 minutes. The `train_log.json` files record about **23.6 hours** of training wall-clock across all runs as of 2026-12-03 (primary sweep, controls so far, dev runs and the LoRA ablation); the figure grows as the controls finish. Because 8 GB cannot host two GPU jobs at once, runs are serialised and the sweep can be paused (`logs/PAUSE`).
+
+## The site and the arcade in detail
+
+Start both with `python scripts/serve.py --port 8770` (a normal terminal; the renderer needs a GUI session). Open **http://localhost:8770/**.
+
+**The 3D lab (`/`).** A scroll-driven site built with three.js. A turntable diorama of the experiment revolves on the title screen; the Panda demonstrates *red → right*, then the Sawyer repeats it; the camera flies to a new angle for each of the 8 chapters (Prologue, The Idea, The Arena, The Controls, Side Quests, The Cinema, The Ledger, Verify It). It has an intro cut (iris and letterbox), a chapter rail and a chapter wheel (key `M`; arrow keys hop between chapters), toasts, and a guided tour that plays on first visit (replay with the Tour button). Every number, bar and video is generated from the logs by `scripts/make_dashboard_data.py`. If WebGL is unavailable the page falls back to a plain dark layout with the same content.
+
+**The arcade (`/playground.html`).** Four modes, all on the real simulator and the real trained policies:
+
+- **Watch a robot:** pick a test layout (or place the cubes yourself), an instruction and a trained run; the closed-loop rollout streams live with the referee verdict, whether it reproduces the logged result, and a score (1000 plus a speed bonus for success; high score kept locally).
+- **Versus:** run several conditions on the same scene, side by side.
+- **You drive:** keyboard control (arrows move in x and y, Q and E move up and down, Space toggles the gripper, Shift for fine control), judged by the same referee.
+- **Audit:** recount every rollout file and verify the manifest hashes against the values recorded at collection.
+
+Server endpoints (all local): `GET /api/meta`, `POST /api/preview`, `POST /api/rollout` then `GET /api/job/<id>`, `POST /api/tele/start` and `/api/tele/step`, `GET /api/audit`. A rollout takes tens of seconds on CPU while a training job is running and a few seconds on the GPU; CPU float32 runs can differ from the logged float16 results by a few steps (a live run on one layout succeeded in 119 steps vs 121 in the log).
+
+## FAQ
+
+**Is this real-robot data?** No. It is simulation with a scripted, privileged-state expert. There are no human demonstrations and no real robots.
+
+**Did the Sawyer really never see *red → right*?** At 0 target demos, no Sawyer demonstration of that combination is used for training. The 40 reserved demos exist only for the 5- and 20-demo budgets, which were not run. The Panda demonstrates it (in `joint_*` conditions).
+
+**Why can the Sawyer-only baseline score above zero on the held-out task?** It sees *red → left* and *blue → right*, so it may be able to partly recombine "red" and "right" from the other seen combinations (a hypothesis; the controls are what test it). That is why the matched controls matter.
+
+**Why compare against shuffled and blank labels?** They keep the Panda trajectories, the batch order and the update schedule identical and change only the label, so any difference is attributable to the labels rather than to extra data.
+
+**How confident is the result?** Moderately for joint-correct versus shuffled/blank; weakly for joint-correct versus Sawyer-only (inconsistent across seeds, wide interval). Three seeds and one held-out cell limit what can be claimed.
+
+**Can I run the trained policies?** Yes. Copy the checkpoints as shown above and run `scripts/serve.py`, or call `scripts/evaluate.py` on a run directory.
+
+## Citing
+
+If you use this study, please cite the repository: *LangBridge: cross-robot language transfer (Panda to Sawyer)*, https://github.com/ayushiii2707/proj. The underlying public components are SmolVLA / SmolVLM2 (Hugging Face), LeRobot, LIBERO, robosuite and MuJoCo; see [`docs/related_work.md`](docs/related_work.md) for the papers surveyed.
 
 ## Acknowledgements and licenses
 
