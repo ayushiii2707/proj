@@ -47,6 +47,7 @@ LIBERO config: run `scripts/setup_libero_config.sh` once (writes `.libero/config
 | World-model experiment (train, prediction metrics, 3-method recovery eval, latency) | `scripts/run_worldmodel.sh` |
 | Clips / split-screen demo | `python scripts/make_clips.py`; `python scripts/make_demo.py --run <run> --layouts T033,T003` |
 | Report | `python scripts/report.py` |
+| Dashboard (dark, animated, generated from the logs) | `python scripts/make_dashboard_data.py`, then serve the folder: `python -m http.server 8765 --directory dashboard` and open http://localhost:8765 |
 
 The sweep pauses before each new run while `logs/PAUSE` exists (so other GPU jobs can run); `scripts/sweep.sh` otherwise resumes where it stopped.
 Sweep recipe: 384-px features (36 tokens), head d=384 / 6 layers, 8,000 steps (`STEPS`, `ARCH` in `scripts/sweep.sh`).
