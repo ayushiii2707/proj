@@ -41,6 +41,47 @@
   [4.2, 3.0, 1.8].forEach((r, i) => { const m = new T.Mesh(new T.RingGeometry(r, r + 0.025, 120), new T.MeshBasicMaterial({ color: 0x8c7dff, transparent: true, opacity: 0.35 - i * 0.07 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.055; D.add(m); });
   for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, t = new T.Mesh(new T.BoxGeometry(i % 6 ? 0.04 : 0.09, 0.05, i % 6 ? 0.18 : 0.34), B(i % 6 ? 0x6a5acd : 0xf4efe6)); t.position.set(Math.cos(a) * 6.22, -0.1, Math.sin(a) * 6.22); t.rotation.y = -a; D.add(t); }
 
+  // ---------- night-drive route around the lab
+  // These primitive landmarks keep the research scene self-contained while
+  // giving the camera a small navigable world rather than a bare turntable.
+  const road = new T.Mesh(new T.TorusGeometry(8.35, 0.72, 10, 100), M(0x17142d, { r: 0.82, m: 0.05 })); road.rotation.x = Math.PI / 2; road.position.y = -0.13; D.add(road);
+  for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, dash = new T.Mesh(new T.BoxGeometry(0.10, 0.035, 0.28), B(0xf0e581)); dash.position.set(Math.cos(a) * 8.35, -0.07, Math.sin(a) * 8.35); dash.rotation.y = -a; D.add(dash); }
+  function palm(a, r) {
+    const g = new T.Group(), x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const trunk = new T.Mesh(new T.CylinderGeometry(0.07, 0.11, 1.6, 8), M(0x6b4b47, { r: 0.9 })); trunk.position.y = .75; g.add(trunk);
+    for (let k = 0; k < 6; k++) { const leaf = new T.Mesh(new T.ConeGeometry(.42, 1.35, 5), M(k % 2 ? 0x245f52 : 0x31755a, { r: .9 })); leaf.position.y = 1.65; leaf.rotation.z = Math.PI / 2; leaf.rotation.y = k * Math.PI / 3; g.add(leaf); }
+    g.position.set(x, 0, z); D.add(g);
+  }
+  function landmark(a, r, h, color) {
+    const g = new T.Group(), x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const base = new T.Mesh(new T.BoxGeometry(1.05, h, .82), M(color, { r: .55, m: .16, e: color, ei: .08 })); base.position.y = h / 2; g.add(base);
+    const roof = new T.Mesh(new T.ConeGeometry(.66, .52, 4), M(0x302759, { r: .65 })); roof.position.y = h + .25; roof.rotation.y = Math.PI / 4; g.add(roof);
+    const sign = new T.Mesh(new T.BoxGeometry(.72, .23, .04), B(0xd4ff3a)); sign.position.set(0, h * .55, .44); g.add(sign);
+    g.position.set(x, 0, z); g.rotation.y = -a; D.add(g);
+  }
+  function routeLabel(text, x, y, z, accent = 0xd4ff3a) {
+    const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = 512; c.height = 112;
+    g.fillStyle = "rgba(13,10,39,.94)"; g.beginPath(); g.roundRect(4, 4, 504, 104, 34); g.fill();
+    g.strokeStyle = "rgba(244,239,230,.22)"; g.lineWidth = 3; g.stroke();
+    g.fillStyle = "#" + accent.toString(16).padStart(6, "0"); g.beginPath(); g.arc(42, 56, 10, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#f4efe6"; g.font = "700 32px monospace"; g.fillText(text, 70, 68);
+    const s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); s.position.set(x, y, z); s.scale.set(3.05, .67, 1); D.add(s); return s;
+  }
+  function rickshaw() {
+    const g = new T.Group(), body = M(0x2d9b75, { r: .48, m: .22 }), canopy = M(0x172242, { r: .5, m: .15 });
+    const base = new T.Mesh(new T.BoxGeometry(1.15, .32, 1.5), body); base.position.y = .32; g.add(base);
+    const cab = new T.Mesh(new T.BoxGeometry(1.05, .72, .72), canopy); cab.position.set(0, .72, -.22); g.add(cab);
+    const roof = new T.Mesh(new T.BoxGeometry(1.22, .12, 1.1), body); roof.position.y = 1.16; g.add(roof);
+    for (const [x, z] of [[-.54,.5],[.54,.5],[0,-.68]]) { const w = new T.Mesh(new T.CylinderGeometry(.19,.19,.12,12), B(0x090816)); w.rotation.z = Math.PI / 2; w.position.set(x,.2,z); g.add(w); }
+    const lamp = new T.Mesh(new T.SphereGeometry(.09, 10, 8), B(0xd4ff3a)); lamp.position.set(0,.5,.78); g.add(lamp);
+    g.position.set(5.45, .05, 5.65); g.rotation.y = -.7; D.add(g); return g;
+  }
+  for (let i = 0; i < 11; i++) palm(i / 11 * Math.PI * 2 + .18, 10.3 + (i % 2) * .45);
+  landmark(.6, 10.8, 2.1, 0x755bd4); landmark(2.15, 10.5, 2.8, 0x356b8c); landmark(3.65, 10.7, 1.65, 0xd36554); landmark(5.05, 10.4, 2.45, 0x527b68);
+  routeLabel("01  THE LAB", -7.8, 2.1, 5.5); routeLabel("02  THE ARENA", 7.8, 2.4, 4.4, 0xff8a6b); routeLabel("03  THE LEDGER", -8.1, 2.1, -4.7, 0x8c7dff);
+  routeLabel("LANG  BRIDGE", 0, 4.8, -5.6);
+  const auto = rickshaw();
+
   function tray(x, z, glowCol) {
     const g = new T.Group(), mat = M(0xb7b0e8, { r: 0.5, m: 0.1 });
     const f = new T.Mesh(new T.BoxGeometry(2, 0.08, 2), M(0xd9d4ff, { r: 0.6 })); f.position.y = 0.08; g.add(f);
@@ -142,6 +183,7 @@
     red.position.copy(redP); red.scale.setScalar(Math.max(popS, 0.001)); red.rotation.y = redP.x === RC.x ? 0 : 0;
     pulse.material.opacity = c >= 9.1 && c < 9.9 ? (1 - ss(9.1, 9.9, c)) * 0.9 : 0; pulse.scale.setScalar(1 + ss(9.1, 9.9, c) * 5);
     dust.rotation.y += dt * 0.012;
+    auto.rotation.y = -.7 + Math.sin(clock * .4) * .08; auto.position.y = .05 + Math.sin(clock * 1.8) * .025;
     // labels
     for (const [el, arm, on, txt] of [[lbl.a, panda, c < 8.4, "PANDA · the teacher shows it"], [lbl.b, sawyer, c > 9.6 && c < 18, "SAWYER · never saw this one"]]) {
       if (!el) continue; const p = V(arm.bx, 3.9, arm.bz); D.localToWorld(p); p.project(cam);

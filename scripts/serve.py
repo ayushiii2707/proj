@@ -11,6 +11,7 @@ What it exposes (everything runs the same code as the experiments, nothing is mo
 Simulator and GL calls all happen on ONE worker thread (offscreen rendering is thread-bound).
 """
 import argparse, base64, glob, hashlib, json, os, queue, subprocess, sys, threading, time, uuid
+import shutil
 from concurrent.futures import Future
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -32,6 +33,35 @@ _state = dict(bb=None, text=None, pol={}, env={})
 JOBS, TELE = {}, {}
 LAY = json.load(open("data/manifests/eval_layouts.json"))["test"]
 LAYMAP = {L["layout_id"]: L for L in LAY}
+
+
+def hydrate_bundled_checkpoints():
+    """Make optional tracked checkpoint artifacts usable by the existing run API.
+
+    Training outputs remain ignored under ``runs/``. When a clean clone ships a
+    small set of tracked checkpoints instead, materialize only missing runtime
+    copies; never overwrite a locally trained policy.
+    """
+    bundled = glob.glob("checkpoints/*_s*_best.pt")
+    for src in bundled:
+        stem = os.path.basename(src).removesuffix("_best.pt")
+        try:
+            condition, seed = stem.rsplit("_s", 1)
+        except ValueError:
+            continue
+        dest = f"runs/red-right/b0/{condition}/s{seed}"
+        os.makedirs(dest, exist_ok=True)
+        if not os.path.exists(f"{dest}/best.pt"):
+            shutil.copy2(src, f"{dest}/best.pt")
+        log = f"checkpoints/{stem}_train_log.json"
+        if os.path.exists(log) and not os.path.exists(f"{dest}/train_log.json"):
+            shutil.copy2(log, f"{dest}/train_log.json")
+    text = "checkpoints/text.pt"
+    if os.path.exists(text):
+        os.makedirs(FEAT_DIR, exist_ok=True)
+        target = f"{FEAT_DIR}/text.pt"
+        if not os.path.exists(target):
+            shutil.copy2(text, target)
 
 
 def sim_worker():
@@ -115,10 +145,22 @@ def do_rollout(job, d):
 
 def start_job(d):
     jid = uuid.uuid4().hex[:8]; job = dict(status="queued", frames=[], step=0, result=None, recorded=None, error=None, meta=d); JOBS[jid] = job
+    # On macOS a server launched without a GUI-capable renderer can block while
+    # creating the first MuJoCo context. Do not leave the browser indefinitely
+    # stuck on "queued"; a normal terminal restart restores the worker.
+    def expire():
+        if job["status"] in {"queued", "running"}:
+            job["status"] = "error"
+            job["error"] = "Simulator startup timed out. Restart scripts/serve.py from a normal GUI terminal and try again."
+    timer = threading.Timer(50, expire)
+    timer.daemon = True
+    timer.start()
     def work():
         try: do_rollout(job, d)
         except Exception as e:  # noqa: BLE001
             job["status"], job["error"] = "error", f"{type(e).__name__}: {e}"
+        finally:
+            timer.cancel()
     on_sim(work); return jid
 
 
@@ -199,6 +241,7 @@ def main():
     global DEV
     ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8765); ap.add_argument("--device", default="auto")
     a = ap.parse_args()
+    hydrate_bundled_checkpoints()
     busy = bool(subprocess.run(["pgrep", "-f", "scripts/train.py"], capture_output=True).stdout)
     DEV = a.device if a.device != "auto" else ("cpu" if busy or not torch.backends.mps.is_available() else "mps")
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), H)
