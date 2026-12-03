@@ -17,20 +17,18 @@
 --sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
 --bg:var(--night);--bg2:var(--glass);--m:var(--lime);--y:var(--lime);--c:var(--coral);--mute:var(--ink3);--rd:var(--coral);--gr:var(--lime);--am:#ffd27a;--cy:var(--lime)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(1100px 650px at 75% 0,#2a1f6b 0,var(--night) 62%) fixed;color:var(--ink);font:15px/1.55 var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 560px at 74% 14%,#312179 0,transparent 58%),radial-gradient(1100px 650px at 75% 0,#2a1f6b 0,var(--night) 62%) fixed;color:var(--ink);font:15px/1.55 var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased}
 header,main{position:relative;z-index:1}
-header{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;padding:14px clamp(14px,3vw,34px);background:linear-gradient(180deg,rgba(15,12,43,.92),rgba(15,12,43,0));flex-wrap:wrap}
-header b{font:700 13px/1 var(--mono);letter-spacing:.14em;margin-right:auto;display:flex;gap:10px;align-items:center}
-header b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
-header a,.hs{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);padding:10px 14px;border-radius:99px}
-header a:hover{border-color:var(--lime);color:var(--lime)}.hs{color:var(--lime)}
-main{max-width:1180px;margin:0 auto;padding:18px clamp(14px,3vw,34px) 60px}
+header{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;padding:18px clamp(14px,3vw,34px);background:linear-gradient(180deg,rgba(15,12,43,.94),rgba(15,12,43,0));flex-wrap:wrap}
+.arcade-brand{display:grid;place-items:center;width:92px;height:58px;margin-right:auto;font:700 13px/1 var(--mono);letter-spacing:.08em;color:var(--lime);text-decoration:none;border:1px solid var(--line);border-radius:16px;background:rgba(12,9,34,.72);backdrop-filter:blur(14px)}
+.arcade-nav{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);overflow:hidden}.arcade-nav a,.arcade-nav .hs{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink);text-decoration:none;border:0;border-right:1px solid rgba(244,239,230,.09);background:transparent;padding:17px 14px}.arcade-nav a:last-child{border:0}.arcade-nav a:hover{color:var(--lime)}.arcade-nav .hs{color:var(--lime)}
+main{max-width:1180px;margin:0 auto;padding:30px clamp(14px,3vw,34px) 60px}.arcade-intro{max-width:700px;margin:clamp(18px,6vh,70px) 0 32px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(13,10,39,.68);backdrop-filter:blur(16px)}
 h1{font:700 clamp(40px,7vw,84px)/.95 var(--sans);letter-spacing:-.04em}
 .grad{color:var(--lime)}
 .sub{color:var(--ink2);margin:12px 0 18px;max-width:780px}
 .layout{display:grid;grid-template-columns:340px 1fr;gap:16px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(14px)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 18px 45px rgba(0,0,0,.12)}
 .card h3{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--lime);text-transform:uppercase;margin-bottom:12px}
 label{display:block;font-size:13px;color:var(--ink3);margin:10px 0 4px}
 select,input[type=range]{width:100%}
@@ -42,7 +40,7 @@ input[type=range]{accent-color:var(--lime)}
 .tab{cursor:pointer;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:var(--glass);color:var(--ink2);font:500 11px/1 var(--mono);letter-spacing:.06em;transition:.2s}
 .tab:hover{border-color:var(--lime)}.tab.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
 .view{position:relative;background:#000;border:1px solid var(--line);border-radius:14px;aspect-ratio:1;overflow:hidden}
-.view img{width:100%;height:100%;display:block;object-fit:contain}
+.view img,.view video{width:100%;height:100%;display:block;object-fit:contain}
 .badge{position:absolute;left:10px;top:10px;z-index:2;padding:6px 11px;font:500 11px/1 var(--mono);letter-spacing:.06em;background:rgba(15,12,43,.8);border:1px solid var(--line);border-radius:99px;color:var(--ink)}
 .badge.ok{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}.badge.bad{background:var(--coral);color:#2a0d05;border-color:var(--coral)}.badge.run{color:var(--lime);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.45}}
@@ -62,13 +60,14 @@ code{background:rgba(5,4,15,.6);padding:1px 6px;border-radius:5px;font:12.5px va
 .pr{height:4px;background:rgba(244,239,230,.1);border-radius:99px;margin-top:10px;overflow:hidden}
 .pr i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
 .score{font:700 14px/1.4 var(--mono);color:var(--lime);margin-top:12px}
+@media(max-width:650px){header{padding:12px}.arcade-brand{width:66px;height:48px;font-size:11px}.arcade-nav a,.arcade-nav .hs{padding:13px 9px;font-size:9px}.arcade-nav a[href="https://github.com/ayushiii2707/proj"]{display:none}.arcade-intro{margin-top:16px}}
 </style>
 </head>
 <body>
-<header><b>LANGBRIDGE · ARCADE</b><span class="hs">HI <span id="hi">0000</span></span><span class="hs">SCORE <span id="score">0000</span></span><a href="#" id="tourbtn">? TOUR</a><a href="index.html">← The lab</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">SOURCE</a></header>
+<header><a class="arcade-brand" href="index.html" aria-label="Back to LangBridge">LB·26</a><nav class="arcade-nav" aria-label="Arcade navigation"><span class="hs">HI <span id="hi">0000</span></span><span class="hs">SCORE <span id="score">0000</span></span><a href="#" id="tourbtn">Tour</a><a href="index.html">The lab</a><a href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">Source</a></nav></header>
 <main>
-<h1>The <span class="grad">arcade</span>.</h1>
-<p class="sub">Four game modes, all running the <b>real simulator and the real trained policies</b> on your machine. Watch a robot play, put conditions head to head on the same scene, grab the controls yourself, or audit every number from the raw logs. Success scores <b>1000 + speed bonus</b>.</p>
+<section class="arcade-intro"><span class="chip ok" id="runtimeBadge">CHECKING RUNTIME</span><h1>The <span class="grad">arcade</span>.</h1>
+<p class="sub" id="arcadeCopy">Four game modes, all running the <b>real simulator and the real trained policies</b> on your machine. Watch a robot play, put conditions head to head on the same scene, grab the controls yourself, or audit every number from the raw logs. Success scores <b>1000 + speed bonus</b>.</p></section>
 
 <div id="offline" class="warn hidden"><b>Playground server not running.</b> This page needs the local simulator. In the project folder run <code>python scripts/serve.py</code> and open <code>http://localhost:8770/playground.html</code>. The <a href="index.html" style="color:var(--m)">world map</a> works without it.</div>
 
@@ -111,15 +110,18 @@ code{background:rgba(5,4,15,.6);padding:1px 6px;border-radius:5px;font:12.5px va
 </div>
 </div>
 </main>
+<script src="data.js"></script>
 <script>
-const $=s=>document.querySelector(s); let META=null, mode="run", busy=false, PRE=null;
+const $=s=>document.querySelector(s); let META=null, mode="run", busy=false, PRE=null, REPLAY=false;
 async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});if(!r.ok){let e={};try{e=await r.json()}catch(_){}throw new Error(e.error||r.status)}return r.json()}
 const LBL={sawyer_only:"Sawyer only",joint_correct:"Joint · correct labels",joint_shuffled:"Joint · shuffled labels",joint_blank:"Joint · blank labels",vision_only:"Vision only",sawyer_only_matched:"Sawyer only · matched compute"};
 const name=r=>`${LBL[r.condition]||r.condition} · seed ${r.seed}`;
 const lays=()=>$("#lay").value, ins=()=>$("#ins").value;
 function payload(extra={}){const o={layout_id:lays(),instruction:ins(),...extra};if(lays()==="custom"){o.custom=true;o.red=[val("rx"),val("ry")];o.blue=[val("bx"),val("by")]}return o}
 async function init(){
- try{META=await api("/api/meta")}catch(e){$("#offline").classList.remove("hidden");return}
+ try{META=await api("/api/meta")}catch(e){return replayInit()}
+ const liveN=META.runs.length;$("#runtimeBadge").textContent=`LIVE · ${liveN} ${liveN===1?"POLICY":"POLICIES"}`;
+ $("#arcadeCopy").innerHTML=liveN<12?`The live simulator is online with <b>${liveN} restored seed-17 ${liveN===1?"policy":"policies"}</b>. Watch them on frozen scenes, compare them fairly, or take the controls yourself. The full 12-policy study remains available as <b>recorded evidence</b> until the other checkpoints and raw episodes are restored.`:`Four game modes, all running the <b>real simulator and the real trained policies</b> on your machine. Watch a robot play, put conditions head to head on the same scene, grab the controls yourself, or audit every number from the raw logs. Success scores <b>1000 + speed bonus</b>.`;
  $("#app").classList.remove("hidden");
  $("#lay").innerHTML=META.layouts.map(l=>`<option>${l.id}</option>`).join("")+"<option value='custom'>custom (place the cubes)</option>";
  $("#ins").innerHTML=META.instructions.map(i=>`<option ${i===META.heldout?"selected":""}>${i}</option>`).join("");
@@ -134,10 +136,22 @@ async function init(){
  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setMode(t.dataset.t));
  $("#go").onclick=go; $("#tstart").onclick=teleStart; upd(); note(); preview(); setMode("run");
 }
+function replayInit(){
+ REPLAY=true;const D=window.DATA, runs=D.done_runs.map(run=>{const p=run.split("/");return {run,condition:p[3],seed:+p[4].slice(1)}});
+ META={runs,layouts:[{id:"recorded-suite"}],instructions:["red->right","blue->left","blue->right","red->left"],heldout:"red->right",device:"recorded",horizon:200,training_running:false};
+ $("#runtimeBadge").className="chip";$("#runtimeBadge").textContent="REPLAY · RECORDED EVIDENCE";
+ $("#offline").classList.remove("hidden");$("#offline").innerHTML="<b>Replay mode.</b> Trained checkpoints and the local simulator are unavailable, so this arcade plays the committed recorded rollouts and reports their saved metrics. Live policy and teleoperation resume automatically when <code>scripts/serve.py</code> can start.";
+ $("#arcadeCopy").innerHTML="Explore the <b>committed research evidence</b>: recorded rollout clips, condition comparisons, and the saved evaluation summaries. Live policies and teleoperation remain clearly marked as unavailable until their model artifacts are restored.";
+ $("#app").classList.remove("hidden");$("#lay").innerHTML="<option>recorded-suite</option>";$("#ins").innerHTML=META.instructions.map(i=>`<option ${i===META.heldout?"selected":""}>${i}</option>`).join("");
+ $("#run").innerHTML=runs.map(r=>`<option value="${r.run}">${name(r)}</option>`).join("");const want=["sawyer_only","joint_correct","joint_shuffled","joint_blank"];
+ $("#cmpList").innerHTML=runs.filter(r=>r.seed===17).map(r=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink2);margin:6px 0"><input type="checkbox" value="${r.run}" ${want.includes(r.condition)?"checked":""}> ${name(r)}</label>`).join("");
+ $("#devNote").textContent="Playback uses the committed experiment clips and saved rollout summaries.";$("#teleCard").innerHTML="<h3>Live controls unavailable</h3><div class=\"note\">Teleoperation requires the local MuJoCo simulator. The recorded research evidence remains available in Watch, Versus, and Audit.</div>";
+ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setMode(t.dataset.t));$("#go").onclick=go;setMode("run");
+}
 function upd(){for(const k of ["rx","ry","bx","by"]){const e=$("#"+k);$("#"+k+"v").textContent=(e._lo+(e.value/1000)*(e._hi-e._lo)).toFixed(3)+" m"}}
 function val(id){const e=$("#"+id);return e._lo+(e.value/1000)*(e._hi-e._lo)}
 function note(){$("#custom").classList.toggle("hidden",lays()!=="custom");$("#hoNote").style.display=ins()===META.heldout?"block":"none"}
-async function preview(){try{const r=await api("/api/preview",payload());$("#img0").src="data:image/jpeg;base64,"+r.frame}catch(e){$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}}
+async function preview(){if(REPLAY)return;try{const r=await api("/api/preview",payload());$("#img0").src="data:image/jpeg;base64,"+r.frame}catch(e){$("#res0").innerHTML=`<span class="bad">${e.message}</span>`}}
 function setMode(m){mode=m;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.t===m));
  $("#pRun").classList.toggle("hidden",m==="cmp"||m==="aud");$("#pCmp").classList.toggle("hidden",m!=="cmp");$("#pAud").classList.toggle("hidden",m!=="aud");
  $("#scene").classList.toggle("hidden",m==="aud");$("#runCard").classList.toggle("hidden",m==="tele"||m==="aud");$("#teleCard").classList.toggle("hidden",m!=="tele");
@@ -148,12 +162,14 @@ function setMode(m){mode=m;document.querySelectorAll(".tab").forEach(t=>t.classL
 function runJob(body,img,badge,bar){return new Promise(async(ok,fail)=>{let r;try{r=await api("/api/rollout",body)}catch(e){return fail(e)}
  let cur=0,buf=[],done=null,last=0;badge.className="badge run";badge.textContent="queued";
  const play=setInterval(()=>{if(buf.length){img.src="data:image/jpeg;base64,"+buf.shift()}else if(done){clearInterval(play);ok(done)}},45);
+ const timeout=setTimeout(()=>{clearInterval(play);fail(new Error("Simulator did not start within 50 seconds. Restart scripts/serve.py from a normal GUI terminal, then try again."))},50000);
  (async function poll(){try{const j=await api(`/api/job/${r.job}?cursor=${cur}`);cur=j.next;buf.push(...j.frames);badge.textContent=j.status==="running"?`step ${j.step}/${META.horizon}`:j.status;if(bar)bar.style.width=(100*j.step/META.horizon)+"%";
-  if(j.status==="error"){clearInterval(play);return fail(new Error(j.error))}
-  if(j.status==="done"){done=j;return}setTimeout(poll,350)}catch(e){clearInterval(play);fail(e)}})()})}
+  if(j.status==="error"){clearTimeout(timeout);clearInterval(play);return fail(new Error(j.error))}
+  if(j.status==="done"){clearTimeout(timeout);done=j;return}setTimeout(poll,350)}catch(e){clearTimeout(timeout);clearInterval(play);fail(e)}})()})}
 function verdict(j){const r=j.result,s=r.success;let t=s?`<span class="ok"><b>Success</b></span> in ${r.steps} steps`:`<span class="bad"><b>Failed</b></span> (${r.primary.replace("_"," ")}) after ${r.steps} steps`;t+=` · ${r.seconds}s on ${r.device}`;
  if(j.recorded){const same=j.recorded.success===s;t+=`<br><span class="${same?"ok":"no"}">Recorded result in the experiment logs: ${j.recorded.success?"success":"failed ("+j.recorded.primary.replace("_"," ")+")"}, ${j.recorded.steps} steps. ${same?"Your live run reproduces it.":"Differs from the log (device/precision or the scene changed)."}</span>`}return t}
 async function go(){if(busy)return;busy=true;$("#go").disabled=true;
+ if(REPLAY){replay();busy=false;$("#go").disabled=false;return}
  try{ if(mode==="run"){const run=$("#run").value;if(!run)throw new Error("no trained run found; train one first");$("#res0").textContent="running…";
    const j=await runJob(payload({run}),$("#img0"),$("#b0"),$("#pr0"));$("#b0").className="badge "+(j.result.success?"ok":"bad");$("#b0").textContent=j.result.success?"success":"fail";$("#res0").innerHTML=verdict(j)+score(j.result)}
   else if(mode==="cmp"){const runs=[...document.querySelectorAll("#cmpList input:checked")].map(x=>x.value);if(!runs.length)throw new Error("tick at least one condition");
@@ -161,6 +177,8 @@ async function go(){if(busy)return;busy=true;$("#go").disabled=true;
    for(let i=0;i<runs.length;i++){const j=await runJob(payload({run:runs[i]}),$("#ci"+i),$("#cb"+i),$("#cp"+i));$("#cb"+i).className="badge "+(j.result.success?"ok":"bad");$("#cb"+i).textContent=j.result.success?"success":"fail";$("#cr"+i).innerHTML=verdict(j)}}
  }catch(e){const t=mode==="cmp"?$("#cmpGrid"):$("#res0");t.insertAdjacentHTML("beforeend",`<div class="res bad">${e.message}</div>`)}
  busy=false;$("#go").disabled=false}
+function replayCard(run){const p=run.split("/"),cond=p[3],seed=+p[4].slice(1),cell=window.DATA.cells[cond+"/"+seed],rate=cell?((100*cell.held/cell.held_n).toFixed(1)+"%"):"not run",ok=cond==="joint_correct",clip=ok?"demo_success.mp4":"demo_failure.mp4";return `<div class="card"><h3>${LBL[cond]||cond} · seed ${seed}</h3><div class="view" style="aspect-ratio:16/9"><video controls muted loop autoplay playsinline src="media/${clip}"></video><span class="badge ${ok?"ok":"bad"}">${ok?"recorded success":"recorded failure"}</span></div><div class="res">Held-out <b>red → right</b>: <span class="${ok?"ok":"bad"}">${rate}</span> across ${cell?.held_n||0} saved rollouts.<br><small>Representative recorded clip; it is not a fresh policy run.</small></div></div>`}
+function replay(){if(mode==="cmp"){const runs=[...document.querySelectorAll("#cmpList input:checked")].map(x=>x.value);$("#cmpGrid").innerHTML=runs.map(replayCard).join("");return}$("#pRun").innerHTML=replayCard($("#run").value)}
 // ---- teleop
 let T=null,keys=new Set(),grip=-1,tbusy=false,timer=null;
 async function teleStart(){teleStop();try{const r=await api("/api/tele/start",payload({robot:$("#trobot").value}));T=r.session;grip=-1;$("#gripk").textContent="Gripper: open (Space)";$("#img0").src="data:image/jpeg;base64,"+r.frame;$("#b0").className="badge run";$("#b0").textContent="your turn";$("#res0").textContent="Use the keys. Click the picture first.";$("#pr0").style.width="0";
@@ -174,7 +192,7 @@ addEventListener("keydown",e=>{if(mode!=="tele")return;const k=e.key.length===1?
 addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);document.querySelectorAll(`.key[data-k="${k}"]`).forEach(x=>x.classList.remove("down"))});
 document.querySelectorAll(".key").forEach(x=>{const k=x.dataset.k;if(k===" "){x.onclick=()=>{grip=grip<0?1:-1;x.textContent=grip>0?"Gripper: closed (Space)":"Gripper: open (Space)"};return}x.onpointerdown=()=>{keys.add(k);x.classList.add("down")};["pointerup","pointerleave"].forEach(ev=>x.addEventListener(ev,()=>{keys.delete(k);x.classList.remove("down")}))});
 // ---- audit
-async function audit(){const a=await api("/api/audit");const man=Object.entries(a.manifests).map(([f,h])=>{const ok=h===a.expected[f];return `<tr><td>${f}</td><td><code>${h.slice(0,24)}…</code></td><td><span class="chip ${ok?"ok":"bad"}">${ok?"matches the hash recorded at collection":"DIFFERENT"}</span></td></tr>`}).join("");
+async function audit(){if(REPLAY){const rows=Object.entries(window.DATA.cells).filter(([,v])=>v).map(([k,v])=>`<tr><td>${k}</td><td>${v.held_n+v.seen_n}</td><td><b>${v.held}/${v.held_n}</b> (${(100*v.held/v.held_n).toFixed(1)}%)</td><td>${v.seen}/${v.seen_n}</td></tr>`).join("");$("#audBody").innerHTML=`<p class="sub">Saved summary calculated from the committed rollout logs. Live checksum audit becomes available with the simulator server.</p><table><tr><th>Run / seed</th><th>Rollouts</th><th>Held-out success</th><th>Seen rollouts</th></tr>${rows}</table>`;return}const a=await api("/api/audit");const man=Object.entries(a.manifests).map(([f,h])=>{const ok=h===a.expected[f];return `<tr><td>${f}</td><td><code>${h.slice(0,24)}…</code></td><td><span class="chip ${ok?"ok":"bad"}">${ok?"matches the hash recorded at collection":"DIFFERENT"}</span></td></tr>`}).join("");
  const rows=a.rows.map(r=>{const c=r.file.replace("test_Sawyer_red-right_b0_","").replace(".jsonl","");return `<tr><td>${c}</td><td>${r.n}</td><td><b>${r.held}/${r.held_n}</b> (${(100*r.held/r.held_n).toFixed(1)}%)</td><td>${r.seen}/${r.seen_n}</td><td><code>${r.sha256}</code></td></tr>`}).join("");
  $("#audBody").innerHTML=`<p class="sub" style="margin-bottom:8px">Counted right now from <code>results/rollouts/*.jsonl</code>, one row per rollout. Compare with the report and dashboard.</p><table><tr><th>Run</th><th>Rollouts</th><th>Held-out success</th><th>Seen success</th><th>File hash</th></tr>${rows}</table><h3 style="margin:18px 0 8px">Data manifests</h3><table><tr><th>File</th><th>SHA-256</th><th>Check</th></tr>${man}</table>`}
 // score + high score

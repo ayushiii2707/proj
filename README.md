@@ -8,9 +8,11 @@ This repository is a complete, reproducible study in simulation: the benchmark, 
 trained from scratch on top of a frozen SmolVLM2 backbone, a pre-registered set of controls, the full evaluation with confidence intervals,
 side experiments (LoRA, a learned world model, a public LIBERO baseline), a 3D results site, and an arcade that runs the real trained policies.
 
-> **Status:** the primary experiment (4 conditions × 3 seeds × 50 test scenes) is complete. The two extra controls (vision-only, matched compute) were run afterwards
-> and are filled in automatically as runs finish (see the results table). The 5- and 20-demo data-efficiency curve was **not run**.
-> Everything not reported here was not run. Numbers are generated from the logs, not typed by hand.
+- Related work and pre-registration: [docs/related_work.md](docs/related_work.md)
+- Claim boundaries and confirmatory decision gates: [docs/PROTOCOL.md](docs/PROTOCOL.md)
+- Embodiments, scene frame, success definition, engineering fixes: [docs/embodiments.md](docs/embodiments.md)
+- Measured results, generated from logs: [results/REPORT.md](results/REPORT.md)
+- Research summary: [docs/summary.md](docs/summary.md)
 
 ## Contents
 
@@ -237,6 +239,29 @@ uv pip install --no-deps hf-libero==0.1.5 robosuite==1.4.0 bddl==1.0.1
 uv pip install mujoco==3.1.6 hydra-core easydict einops thop matplotlib cloudpickle opencv-python termcolor future numba gymnasium "imageio[ffmpeg]"
 ```
 
+Before running a heavyweight command, inspect the available artifacts:
+
+```bash
+python scripts/preflight.py
+```
+
+It distinguishes evidence-backed replay from a checkpoint-backed live arcade
+and reports exactly which dependencies, episodes, cached features, or weights
+are missing.
+
+Validate that the dashboard and arcade replay match the committed evidence:
+
+```bash
+python scripts/validate_artifacts.py
+```
+
+The same lightweight checks run on every GitHub push and pull request. Locally,
+use `make check` for the syntax and evidence gate, `make replay` for the
+checkpoint-free arcade, and `make arcade` once the simulator runtime is ready.
+
+For the exact folders needed to restore live policies or reproduce the sweep,
+see [docs/ARTIFACT_RECOVERY.md](docs/ARTIFACT_RECOVERY.md).
+
 | Step | Command |
 |---|---|
 | LIBERO Spatial eval (public checkpoint) | `scripts/libero_eval.sh "[0,1,2,3,4,5,6,7,8,9]" 10 results/libero/spatial_full` |
@@ -252,6 +277,19 @@ uv pip install mujoco==3.1.6 hydra-core easydict einops thop matplotlib cloudpic
 | World-model data, training, recovery eval | `python scripts/collect_wm.py` then `scripts/run_worldmodel.sh` |
 | Report, figures, README tables, site data | `python scripts/report.py && python scripts/make_figures.py && python scripts/make_dashboard_data.py && python scripts/update_readme.py` |
 | Clips / split-screen demo | `python scripts/make_clips.py`; `python scripts/make_demo.py --run <run> --layouts T033,T003` |
+| Report | `python scripts/report.py` |
+| Interactive playground (run policies, compare conditions on one scene, drive the robot yourself, audit the numbers) | `python scripts/serve.py --port 8770` serves the whole game site at http://localhost:8770/ (a short tour plays on first visit) and the arcade at /playground.html. Run it from a normal terminal (the simulator's renderer needs a GUI session). Needs the trained checkpoints (`runs/**/best.pt`, not in git) and cached text features, so reproduce them with the sweep first |
+| Evidence-backed dashboard and arcade replay (works without checkpoints) | `python scripts/serve_replay.py` then open http://localhost:8765. Watch/Versus/Audit use committed rollouts and videos; live policy and teleoperation remain unavailable until the full runtime passes `scripts/preflight.py`. |
+| Dashboard data refresh | `python scripts/make_dashboard_data.py`, then use `python scripts/serve_replay.py` |
+
+### Bundled live policies
+
+The repository now includes two seed-17 checkpoints: `joint_correct` and
+`sawyer_only`, plus their cached text features. `scripts/serve.py` copies these
+tracked artifacts into the ignored runtime layout on first launch, so the
+arcade can discover them without a manual `cp` step. This is enough for a
+two-policy live demonstration; it is **not** the complete 12-checkpoint primary
+sweep, and raw collection episodes are still required to reproduce training.
 
 The sweep pauses before each new run while `logs/PAUSE` exists (so other GPU jobs can run). Wall-clock on one M2: about 70–80 minutes per training run plus about 15–20 minutes of evaluation.
 

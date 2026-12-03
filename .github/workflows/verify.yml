@@ -1,0 +1,23 @@
+name: Verify published evidence
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile dependency-light entry points
+        run: python -m py_compile scripts/preflight.py scripts/serve_replay.py scripts/validate_artifacts.py scripts/serve.py
+      - name: Validate published dashboard evidence
+        run: python scripts/validate_artifacts.py
+      - name: Report artifact readiness
+        run: python scripts/preflight.py --json

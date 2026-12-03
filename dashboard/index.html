@@ -113,6 +113,14 @@ footer{position:relative;z-index:5;text-align:center;color:var(--ink3);font:500 
 .wclose{position:absolute;top:18px;right:18px}
 html:not(.gl) body{background:radial-gradient(1000px 600px at 70% 10%,#2b2070,var(--night))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1!important;transform:none!important}}
+/* Night-drive shell: keeps the lab's data and controls while giving the entry
+   experience the compact, map-like presentation used by the reference. */
+.top{gap:0;padding:18px clamp(14px,3vw,34px)}
+.brand{width:92px;height:58px;margin-right:auto;justify-content:center;border:1px solid var(--line);border-radius:16px;background:rgba(12,9,34,.72);backdrop-filter:blur(14px);letter-spacing:.08em;color:var(--lime)}
+.brand i{display:none}.site-nav{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);overflow:hidden}.site-nav .pill{border:0;border-right:1px solid rgba(244,239,230,.09);border-radius:0;background:transparent;padding:17px 18px}.site-nav .pill:last-child{border:0}.site-nav .pill.p{background:transparent;color:var(--ink)}.site-nav .pill.p:hover{color:var(--lime)}
+.hero{align-items:flex-end!important;padding:0 clamp(14px,5vw,80px) 9vh!important;min-height:100svh}.hero .col{max-width:455px;padding:22px;background:rgba(13,10,39,.78);border:1px solid rgba(244,239,230,.18);border-radius:16px;backdrop-filter:blur(16px);box-shadow:0 20px 80px rgba(0,0,0,.25)}.hero h1{font-size:clamp(42px,6.5vw,72px)}.hero .lede{font-size:17px}.hero .chips{padding-top:2px}.hero .eyebrow{color:var(--ink2)}.hero .eyebrow::before{width:8px;height:8px;border-radius:50%;box-shadow:0 0 14px var(--lime)}.drive-help{font:500 10px/1.55 var(--mono);letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}.drive-help kbd{margin:0 2px;padding:2px 5px}
+@media(max-width:700px){.site-nav .pill{padding:13px 10px;font-size:10px}.site-nav .pill:first-child{display:none}.brand{width:68px;height:48px;font-size:11px}.top{padding:12px}.hero{padding:0 14px 24px!important}.hero .col{padding:18px}.hero .btn{padding:13px 15px}}
+@media(min-width:821px){.rail{display:none}}
 </style>
 </head>
 <body>
@@ -121,21 +129,22 @@ html:not(.gl) body{background:radial-gradient(1000px 600px at 70% 10%,#2b2070,va
 
 <div class="cut" id="cut"><div class="cut__bar t">LANGBRIDGE · NIGHT LAB</div><div class="cut__iris"></div><div class="cut__boot"><div class="ring"></div><p>BOOTING THE LAB</p></div><div class="cut__bar b">PRESS ANY KEY TO SKIP</div></div>
 
-<div class="top"><a class="brand" href="#c0"><i></i>LANGBRIDGE</a><button class="pill" id="tourbtn">? Tour</button><button class="pill" id="wheelbtn">Chapters<kbd>M</kbd></button><a class="pill p" href="playground.html">Arcade ↗</a></div>
+<div class="top"><a class="brand" href="#c0" aria-label="LangBridge home">LB·26</a><div class="site-nav"><button class="pill" id="wheelbtn">Chapters<kbd>M</kbd></button><button class="pill" id="tourbtn">Tour</button><a class="pill p" href="playground.html">Arcade</a></div></div>
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
 <div class="read" id="read"><b id="rnum">00</b> / 07 · <span id="rname">PROLOGUE</span><div class="bar"><i id="rbar"></i></div></div>
-<div class="hint" id="hint"><i></i>SCROLL</div>
+<div class="hint" id="hint"><i></i>SCROLL TO DRIVE</div>
 <div class="toast" id="toast"><small>NOW ENTERING</small><b id="tname">–</b></div>
 <div class="wheelwrap" id="wheelwrap"><button class="pill wclose" id="wclose">Close<kbd>Esc</kbd></button><div class="wheel" id="wheel"><div class="wcenter"><small id="wsm">CHAPTERS</small><b id="wnm">Where to?</b></div></div></div>
 
 <main>
 <section class="ch hero" id="c0" data-name="Prologue" data-desc="Meet the two robots">
  <div class="col">
-  <span class="eyebrow rise" style="--d:0">Cross-robot language transfer · simulation</span>
-  <h1 class="rise" style="--d:1">Lang<br>Bridge<em>.</em></h1>
-  <p class="lede rise" style="--d:2">Can a robot learn a task it has never done by borrowing another robot's demonstrations, with <b>words</b> as the bridge? Scroll to fly through the lab.</p>
-  <div class="btns rise" style="--d:3"><a class="btn p" href="#c1">Start the story</a><a class="btn" href="playground.html">Play with the robots</a><a class="btn" href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">Source ↗</a></div>
+  <span class="eyebrow rise" style="--d:0">Simulation lab · research tour</span>
+  <h1 class="rise" style="--d:1">LangBridge<em>.</em></h1>
+  <p class="lede rise" style="--d:2">A night drive through cross-robot learning: can Sawyer complete a task it never practised by borrowing Panda's demonstrations—with <b>words</b> as the bridge?</p>
+  <div class="btns rise" style="--d:3"><a class="btn p" href="#c1">Start the story</a><a class="btn" href="playground.html">Free drive</a><a class="btn" href="https://github.com/ayushiii2707/proj" target="_blank" rel="noopener">Source</a></div>
   <div class="chips rise" style="--d:4"><span class="chip">Panda → Sawyer</span><span class="chip">robosuite · MuJoCo</span><span class="chip">3 seeds · 50 test scenes</span></div>
+  <p class="drive-help rise" style="--d:4"><kbd>W</kbd>/<kbd>S</kbd> drive · <kbd>M</kbd> chapters · <kbd>C</kbd> arcade · click the route to jump</p>
  </div>
 </section>
 
@@ -282,7 +291,9 @@ function openWheel(){$("#wheelwrap").classList.add("on")}function closeWheel(){$
 $("#wheelbtn").onclick=openWheel;$("#wclose").onclick=closeWheel;$("#wheelwrap").onclick=e=>{if(e.target.id==="wheelwrap")closeWheel()};
 addEventListener("keydown",e=>{if(locked){skipIntro();return}if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;
  if(e.key==="m"||e.key==="M")$("#wheelwrap").classList.toggle("on");else if(e.key==="Escape")closeWheel();
- else if(e.key==="ArrowRight"){e.preventDefault();goTo(tops[Math.min(cur+1,chs.length-1)]-40)}else if(e.key==="ArrowLeft"){e.preventDefault();goTo(tops[Math.max(cur-1,0)]-(cur>1?40:0))}});
+ else if(e.key==="c"||e.key==="C")location.href="playground.html";
+ else if(e.key==="ArrowRight"||e.key==="w"||e.key==="W"){e.preventDefault();goTo(tops[Math.min(cur+1,chs.length-1)]-40)}else if(e.key==="ArrowLeft"||e.key==="s"||e.key==="S"){e.preventDefault();goTo(tops[Math.max(cur-1,0)]-(cur>1?40:0))}});
+$("#gl").addEventListener("click",e=>{if(locked||e.target!==e.currentTarget)return;const i=Math.min(chs.length-1,Math.max(0,Math.round(e.clientY/innerHeight*(chs.length-1))));goTo(tops[i]-(i?40:0))});
 
 const cut=$("#cut");let introDone=false,LBTourStarted=false;
 function startTour(){LBTourStarted=true;LBTour.start(TOUR,"lb_tour_index")}
